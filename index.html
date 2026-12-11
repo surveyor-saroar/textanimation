@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI in Industries - Episode 02: Marketing (Text Animation Only)</title>
+  <title>AI in Industries - Episode 02: Marketing (Updated)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -271,6 +271,247 @@
       50% { border-color: transparent; }
     }
 
+    /* ---------------- SCENE 6: 20/20 Grey Card + Motion Texts Entering + Cycle Riding Inside ---------------- */
+    .s6-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fly-text {
+      position: absolute;
+      font-size: clamp(1rem, 2.1vw, 1.45rem);
+      font-weight: 900;
+      color: var(--ink);
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 3px 3px 0px var(--ink);
+      white-space: nowrap;
+      z-index: 4;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fly-text.hl-yellow {
+      background: var(--yellow);
+    }
+
+    .scene.active .fly-t1 {
+      animation: suckFromLeft 1.45s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0.15s forwards;
+    }
+
+    .scene.active .fly-t2 {
+      animation: suckFromRight 1.45s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0.35s forwards;
+    }
+
+    .scene.active .fly-t3 {
+      animation: suckFromTop 1.4s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0.55s forwards;
+    }
+
+    @keyframes suckFromLeft {
+      0%   { opacity: 0; transform: translate(-42vw, -12vh) scale(1.05) rotate(-6deg); }
+      25%  { opacity: 1; transform: translate(-24vw, -8vh) scale(1) rotate(-3deg); }
+      65%  { opacity: 1; transform: translate(-15vw, -3vh) scale(0.95) rotate(2deg); }
+      100% { opacity: 0; transform: translate(0, 0) scale(0.12) rotate(14deg); }
+    }
+
+    @keyframes suckFromRight {
+      0%   { opacity: 0; transform: translate(42vw, -10vh) scale(1.05) rotate(6deg); }
+      25%  { opacity: 1; transform: translate(24vw, -6vh) scale(1) rotate(3deg); }
+      65%  { opacity: 1; transform: translate(15vw, -2vh) scale(0.95) rotate(-2deg); }
+      100% { opacity: 0; transform: translate(0, 0) scale(0.12) rotate(-14deg); }
+    }
+
+    @keyframes suckFromTop {
+      0%   { opacity: 0; transform: translate(0, -38vh) scale(1.05); }
+      30%  { opacity: 1; transform: translate(0, -24vh) scale(1); }
+      65%  { opacity: 1; transform: translate(0, -16vh) scale(0.92); }
+      100% { opacity: 0; transform: translate(0, 0) scale(0.12); }
+    }
+
+    /* 20/20 Square Grey Card */
+    .grey-square-card {
+      position: relative;
+      width: min(74vw, 340px);
+      height: min(74vw, 340px);
+      aspect-ratio: 20 / 20;
+      background: linear-gradient(145deg, #d1d5db 0%, #9ca3af 100%);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 10px 10px 0px var(--ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      z-index: 2;
+      transform: scale(0.92);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene.active .grey-square-card {
+      transform: scale(1);
+      animation: cardAbsorbPulse 0.45s ease 1.45s;
+    }
+
+    @keyframes cardAbsorbPulse {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.06); box-shadow: 13px 13px 0px var(--ink); }
+      100% { transform: scale(1); }
+    }
+
+    .card-portal-ring {
+      position: absolute;
+      inset: 14px;
+      border: 2px dashed rgba(17, 19, 24, 0.28);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111318;
+    }
+
+    .card-badge {
+      background: var(--yellow);
+      border: 1.5px solid var(--ink);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .inside-absorbed-texts {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    .scene.active .inside-absorbed-texts {
+      animation: popInsideCard 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s forwards;
+    }
+
+    @keyframes popInsideCard {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .mini-chip {
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .mini-chip.y {
+      background: var(--yellow);
+    }
+
+    .cycle-track {
+      position: relative;
+      width: 100%;
+      height: 135px;
+      margin-top: auto;
+      z-index: 3;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .road-dashes {
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      width: 200%;
+      height: 3px;
+      background: repeating-linear-gradient(
+        to right,
+        #111318 0px,
+        #111318 16px,
+        transparent 16px,
+        transparent 30px
+      );
+      opacity: 0.45;
+    }
+
+    .scene.active .road-dashes {
+      animation: roadScroll 0.85s linear infinite 2.1s;
+    }
+
+    @keyframes roadScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-60px); }
+    }
+
+    .cyclist-rig {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      width: 148px;
+      height: 116px;
+      transform: translateX(-290px);
+    }
+
+    .scene.active .cyclist-rig {
+      animation: cycleEnterAndRide 4.8s cubic-bezier(0.22, 1, 0.36, 1) 1.6s forwards;
+    }
+
+    @keyframes cycleEnterAndRide {
+      0%   { transform: translateX(-310px); }
+      38%  { transform: translateX(-74px); }
+      55%  { transform: translateX(-56px) translateY(-1px); }
+      72%  { transform: translateX(-86px) translateY(0px); }
+      88%  { transform: translateX(-64px) translateY(-1px); }
+      100% { transform: translateX(-74px); }
+    }
+
+    .wheel-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .scene.active .wheel-spin {
+      animation: spinWheel 0.75s linear infinite 1.6s;
+    }
+
+    @keyframes spinWheel {
+      to { transform: rotate(360deg); }
+    }
+
+    .rider-bob {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+
+    .scene.active .rider-bob {
+      animation: bobBody 0.42s ease-in-out infinite alternate 1.6s;
+    }
+
+    @keyframes bobBody {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(-2.5px); }
+    }
+
     /* Controls */
     .hud-controls {
       position: fixed;
@@ -362,6 +603,74 @@
         <div class="type-reveal">tak reduce kiya</div>
       </div>
     </section>
+
+    <!-- Scene 6: 20/20 Grey Card + Motion Texts Entering + Cycle Riding Inside -->
+    <section class="scene" id="scene-6">
+      <div class="s6-stage">
+        <div class="fly-text fly-t1">AI Workflow</div>
+        <div class="fly-text hl-yellow fly-t2">80% Faster</div>
+        <div class="fly-text fly-t3">Auto Reports</div>
+
+        <div class="grey-square-card">
+          <div class="card-portal-ring"></div>
+
+          <div class="card-top-meta">
+            <span>CARD 20/20</span>
+            <span class="card-badge">LIVE MOTION</span>
+          </div>
+
+          <div class="inside-absorbed-texts">
+            <span class="mini-chip">AI Workflow</span>
+            <span class="mini-chip y">80% Faster</span>
+            <span class="mini-chip">Auto Reports</span>
+          </div>
+
+          <div class="cycle-track">
+            <div class="road-dashes"></div>
+            <div class="cyclist-rig">
+              <svg viewBox="0 0 160 125" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g class="wheel-spin">
+                  <circle cx="36" cy="96" r="22" stroke="#111318" stroke-width="4" fill="#F9FAFB"/>
+                  <line x1="36" y1="74" x2="36" y2="118" stroke="#111318" stroke-width="2"/>
+                  <line x1="14" y1="96" x2="58" y2="96" stroke="#111318" stroke-width="2"/>
+                  <line x1="20" y1="80" x2="52" y2="112" stroke="#4B5563" stroke-width="1.5"/>
+                  <line x1="52" y1="80" x2="20" y2="112" stroke="#4B5563" stroke-width="1.5"/>
+                  <circle cx="36" cy="96" r="4" fill="#FACC15" stroke="#111318" stroke-width="2"/>
+                </g>
+
+                <g class="wheel-spin">
+                  <circle cx="122" cy="96" r="22" stroke="#111318" stroke-width="4" fill="#F9FAFB"/>
+                  <line x1="122" y1="74" x2="122" y2="118" stroke="#111318" stroke-width="2"/>
+                  <line x1="100" y1="96" x2="144" y2="96" stroke="#111318" stroke-width="2"/>
+                  <line x1="106" y1="80" x2="138" y2="112" stroke="#4B5563" stroke-width="1.5"/>
+                  <line x1="138" y1="80" x2="106" y2="112" stroke="#4B5563" stroke-width="1.5"/>
+                  <circle cx="122" cy="96" r="4" fill="#FACC15" stroke="#111318" stroke-width="2"/>
+                </g>
+
+                <polyline points="36,96 72,96 98,64 60,64 36,96" stroke="#111318" stroke-width="4.5" stroke-linejoin="round"/>
+                <line x1="72" y1="96" x2="58" y2="54" stroke="#111318" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="122" y1="96" x2="94" y2="50" stroke="#111318" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="49" y1="53" x2="67" y2="53" stroke="#111318" stroke-width="5" stroke-linecap="round"/>
+                <path d="M88 50 L103 50 L107 58" stroke="#111318" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <g class="wheel-spin">
+                  <circle cx="72" cy="96" r="6" fill="#FACC15" stroke="#111318" stroke-width="2.5"/>
+                  <line x1="72" y1="87" x2="72" y2="105" stroke="#111318" stroke-width="3" stroke-linecap="round"/>
+                </g>
+
+                <g class="rider-bob">
+                  <polyline points="58,52 76,72 72,90" stroke="#1F2937" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M55 52 L68 28 L84 34 L70 54 Z" fill="#FACC15" stroke="#111318" stroke-width="2.5" stroke-linejoin="round"/>
+                  <polyline points="78,32 90,42 101,50" stroke="#111318" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="80" cy="18" r="9" fill="#F9FAFB" stroke="#111318" stroke-width="2.5"/>
+                  <path d="M71 16 C72 8, 88 8, 90 16 Z" fill="#111318"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <nav class="hud-controls" aria-label="Scene navigation">
@@ -370,6 +679,7 @@
     <button class="dot-btn" data-idx="2">3</button>
     <button class="dot-btn" data-idx="3">4</button>
     <button class="dot-btn" data-idx="4">5</button>
+    <button class="dot-btn" data-idx="5">6</button>
     <button class="dot-btn" id="toggle-play">Pause</button>
   </nav>
 
@@ -379,7 +689,7 @@
     const gridBg = document.getElementById('grid-bg');
     const toggleBtn = document.getElementById('toggle-play');
 
-    const durations = [3500, 3500, 3500, 3500, 3500];
+    const durations = [3500, 3500, 3500, 3500, 3500, 6500];
     let currentIdx = 0;
     let isPlaying = true;
     let timerId = null;
@@ -431,4 +741,4 @@
     showScene(0);
   </script>
 </body>
-</html>
+</html
