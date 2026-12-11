@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI in Industries - 5 Motion Styles Showcase</title>
+  <title>AI in Industries - 5 Motion Scenes (Reference Cycle in Round 3/3 Card)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -53,7 +53,6 @@
       100% { transform: translate3d(0, 0, 0); }
     }
 
-    /* Top Style Indicator Badge */
     .style-banner {
       position: fixed;
       top: 18px;
@@ -79,7 +78,6 @@
       margin-right: 6px;
     }
 
-    /* Main Stage */
     .stage {
       position: relative;
       z-index: 1;
@@ -110,7 +108,6 @@
       transform: translateY(0);
     }
 
-    /* Yellow Horizontal Highlight Wipe */
     .hl-wrap {
       position: relative;
       display: inline-block;
@@ -137,9 +134,7 @@
       transform: scaleX(1);
     }
 
-    /* =====================================================================
-       SCENE 1: KINETIC TYPOGRAPHY / TEXT MOTION GRAPHICS
-       ===================================================================== */
+    /* SCENE 1: Kinetic Typography */
     .s1-box {
       text-align: center;
       max-width: 860px;
@@ -194,9 +189,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* =====================================================================
-       SCENE 2: SHAPE / ICON MORPHING ("person" -> Person Icon)
-       ===================================================================== */
+    /* SCENE 2: Shape / Icon Morphing ("person" -> Person Icon) */
     .s2-morph-stage {
       display: flex;
       flex-direction: column;
@@ -267,9 +260,7 @@
       max-width: 720px;
     }
 
-    /* =====================================================================
-       SCENE 3: CARD / INSET CUTOUT ANIMATION (15/15 Grey Card + Cycle)
-       ===================================================================== */
+    /* SCENE 3: 15/15 Grey Card Inset */
     .s3-stage {
       position: relative;
       width: 100%;
@@ -296,7 +287,6 @@
       100% { opacity: 0; transform: translateY(90px) scale(0.18); }
     }
 
-    /* 15/15 Square Grey Card */
     .card-15-15 {
       position: relative;
       width: min(72vw, 310px);
@@ -320,10 +310,7 @@
     }
 
     @keyframes suddenCard15 {
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .card-15-header {
@@ -344,11 +331,11 @@
 
     .card-15-inner-label {
       text-align: center;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px solid var(--ink);
-      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--ink);
+      padding: 6px 14px;
       border-radius: 999px;
       align-self: center;
       opacity: 0;
@@ -363,75 +350,7 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    .card-15-track {
-      position: relative;
-      width: 100%;
-      height: 120px;
-      border-bottom: 3px solid var(--ink);
-    }
-
-    .card-15-dashes {
-      position: absolute;
-      bottom: 6px;
-      left: 0;
-      width: 200%;
-      height: 3px;
-      background: repeating-linear-gradient(
-        to right,
-        #111318 0px,
-        #111318 14px,
-        transparent 14px,
-        transparent 28px
-      );
-      opacity: 0.5;
-      animation: dashMove 0.75s linear infinite;
-    }
-
-    @keyframes dashMove {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-56px); }
-    }
-
-    .card-15-cyclist {
-      position: absolute;
-      bottom: 4px;
-      left: 50%;
-      width: 138px;
-      height: 108px;
-      transform-origin: center bottom;
-      opacity: 0;
-    }
-
-    .scene.active .card-15-cyclist {
-      animation:
-        cyclistZoomPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) 1.6s forwards,
-        cyclistCruise 2.4s ease-in-out 1.95s infinite;
-    }
-
-    @keyframes cyclistZoomPop {
-      0%   { opacity: 0; transform: translateX(-50%) scale(0.5); }
-      100% { opacity: 1; transform: translateX(-50%) scale(1.15); }
-    }
-
-    @keyframes cyclistCruise {
-      0%   { transform: translateX(calc(-50% - 26px)) scale(1.15) translateY(0px); }
-      50%  { transform: translateX(calc(-50% + 26px)) scale(1.15) translateY(-2px); }
-      100% { transform: translateX(calc(-50% - 26px)) scale(1.15) translateY(0px); }
-    }
-
-    .wheel-rot {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: wheelTurn 0.7s linear infinite;
-    }
-
-    @keyframes wheelTurn {
-      to { transform: rotate(360deg); }
-    }
-
-    /* =====================================================================
-       SCENE 4: EXPLAINER MOTION GRAPHICS (80% Time Reduction Story)
-       ===================================================================== */
+    /* SCENE 4: Explainer Motion Graphics (80% Time Saved) */
     .s4-explainer {
       width: min(92vw, 760px);
       display: flex;
@@ -503,53 +422,109 @@
     }
 
     /* =====================================================================
-       SCENE 5: COMBINED MORPH + KINETIC FINALE ("AI Workflow" -> Brain Icon)
+       SCENE 5: WORKFLOW TEXT MOTION + ROUND 3/3 CARD + REFERENCE CYCLE VIDEO
        ===================================================================== */
-    .s5-finale {
+    .s5-round-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       text-align: center;
     }
 
-    .s5-morph-wrap {
+    .s5-workflow-header {
       position: relative;
-      width: 340px;
-      height: 140px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .s5-word {
+    .s5-workflow-word {
       position: absolute;
-      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
       font-weight: 900;
       white-space: nowrap;
     }
 
-    .s5-icon {
+    .s5-workflow-badge {
       position: absolute;
-      width: 112px;
-      height: 112px;
+      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      font-weight: 900;
       background: var(--yellow);
-      border: 3px solid var(--ink);
-      box-shadow: 6px 6px 0px var(--ink);
-      border-radius: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      padding: 6px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
       opacity: 0;
-      transform: scale(0.2);
+      transform: scale(0.25);
     }
 
-    .scene.active .s5-word {
+    .scene.active .s5-workflow-word {
       animation: wordToIconMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards;
     }
 
-    .scene.active .s5-icon {
-      animation: iconFromWordMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards;
+    .scene.active .s5-workflow-badge {
+      animation: badgeMorphIn 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards;
+    }
+
+    @keyframes badgeMorphIn {
+      0%, 34% { opacity: 0; transform: scale(0.25) rotate(-10deg); }
+      48%     { opacity: 1; transform: scale(1.08) rotate(0deg); }
+      74%     { opacity: 1; transform: scale(1) rotate(0deg); }
+      88%, 100% { opacity: 0; transform: scale(0.25) rotate(10deg); }
+    }
+
+    /* Round 3/3 Card (Aspect Ratio 3 / 3) */
+    .round-card-3-3 {
+      position: relative;
+      width: min(76vw, 330px);
+      height: min(76vw, 330px);
+      aspect-ratio: 3 / 3;
+      border-radius: 50%;
+      background: #1da1f2;
+      border: 4px solid var(--ink);
+      box-shadow: 9px 9px 0px var(--ink);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.82);
+      opacity: 0;
+    }
+
+    .scene.active .round-card-3-3 {
+      animation: round33Pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s forwards;
+    }
+
+    @keyframes round33Pop {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .cycle-ref-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .round-card-label {
+      position: absolute;
+      top: 18px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 3px 10px;
+      border-radius: 999px;
+      z-index: 4;
     }
 
     .s5-sub {
@@ -557,9 +532,7 @@
       font-weight: 800;
     }
 
-    /* =====================================================================
-       BOTTOM NAVIGATION CONTROLS
-       ===================================================================== */
+    /* Bottom Controls */
     .hud-controls {
       position: fixed;
       bottom: 16px;
@@ -595,7 +568,6 @@
 <body>
   <div class="grid-canvas"></div>
 
-  <!-- Live Style Label -->
   <div class="style-banner" id="style-banner">
     <span>SCENE 1</span> KINETIC TYPOGRAPHY
   </div>
@@ -630,7 +602,7 @@
       </div>
     </section>
 
-    <!-- SCENE 3: Card / Inset Cutout Animation (15/15 Grey Card + Cycle) -->
+    <!-- SCENE 3: 15/15 Grey Card Inset -->
     <section class="scene" id="scene-3">
       <div class="s3-stage">
         <div class="s3-running-text">
@@ -642,37 +614,10 @@
             <span>CARD 15/15</span>
             <span class="card-15-tag">INSET MOTION</span>
           </div>
-
           <div class="card-15-inner-label">AI Campaign Flow</div>
-
-          <div class="card-15-track">
-            <div class="card-15-dashes"></div>
-            <div class="card-15-cyclist">
-              <svg viewBox="0 0 160 125" width="100%" height="100%" fill="none">
-                <g class="wheel-rot">
-                  <circle cx="36" cy="96" r="22" stroke="#111318" stroke-width="4" fill="#F9FAFB"/>
-                  <line x1="36" y1="74" x2="36" y2="118" stroke="#111318" stroke-width="2"/>
-                  <line x1="14" y1="96" x2="58" y2="96" stroke="#111318" stroke-width="2"/>
-                  <circle cx="36" cy="96" r="4" fill="#FACC15" stroke="#111318" stroke-width="2"/>
-                </g>
-                <g class="wheel-rot">
-                  <circle cx="122" cy="96" r="22" stroke="#111318" stroke-width="4" fill="#F9FAFB"/>
-                  <line x1="122" y1="74" x2="122" y2="118" stroke="#111318" stroke-width="2"/>
-                  <line x1="100" y1="96" x2="144" y2="96" stroke="#111318" stroke-width="2"/>
-                  <circle cx="122" cy="96" r="4" fill="#FACC15" stroke="#111318" stroke-width="2"/>
-                </g>
-                <polyline points="36,96 72,96 98,64 60,64 36,96" stroke="#111318" stroke-width="4.5" stroke-linejoin="round"/>
-                <line x1="72" y1="96" x2="58" y2="54" stroke="#111318" stroke-width="4.5" stroke-linecap="round"/>
-                <line x1="122" y1="96" x2="94" y2="50" stroke="#111318" stroke-width="4.5" stroke-linecap="round"/>
-                <line x1="49" y1="53" x2="67" y2="53" stroke="#111318" stroke-width="5" stroke-linecap="round"/>
-                <path d="M88 50 L103 50 L107 58" stroke="#111318" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <polyline points="58,52 76,72 72,90" stroke="#1F2937" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M55 52 L68 28 L84 34 L70 54 Z" fill="#FACC15" stroke="#111318" stroke-width="2.5" stroke-linejoin="round"/>
-                <polyline points="78,32 90,42 101,50" stroke="#111318" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="80" cy="18" r="9" fill="#F9FAFB" stroke="#111318" stroke-width="2.5"/>
-                <path d="M71 16 C72 8, 88 8, 90 16 Z" fill="#111318"/>
-              </svg>
-            </div>
+          <div class="card-15-header">
+            <span>REPORTING TIME</span>
+            <span>80% LESS</span>
           </div>
         </div>
       </div>
@@ -696,22 +641,22 @@
       </div>
     </section>
 
-    <!-- SCENE 5: Combined Morph + Kinetic Finale -->
+    <!-- SCENE 5: Workflow Text Motion + Round 3/3 Card + Reference Cycle Video -->
     <section class="scene" id="scene-5">
-      <div class="s5-finale">
-        <div class="s5-morph-wrap">
-          <div class="s5-word">AI Workflow</div>
-          <div class="s5-icon" aria-label="AI Workflow Icon">
-            <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-              <rect x="14" y="14" width="36" height="36" rx="8" stroke="#111318" stroke-width="4.5" fill="#FFFFFF"/>
-              <circle cx="32" cy="32" r="7" fill="#111318"/>
-              <line x1="32" y1="6" x2="32" y2="14" stroke="#111318" stroke-width="4" stroke-linecap="round"/>
-              <line x1="32" y1="50" x2="32" y2="58" stroke="#111318" stroke-width="4" stroke-linecap="round"/>
-              <line x1="6" y1="32" x2="14" y2="32" stroke="#111318" stroke-width="4" stroke-linecap="round"/>
-              <line x1="50" y1="32" x2="58" y2="32" stroke="#111318" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </div>
+      <div class="s5-round-stage">
+        <div class="s5-workflow-header">
+          <div class="s5-workflow-word">AI Workflow</div>
+          <div class="s5-workflow-badge">Auto Cycle Flow</div>
         </div>
+
+        <div class="round-card-3-3">
+          <div class="round-card-label">ROUND 3/3</div>
+          <video class="cycle-ref-video" id="cycle-video" autoplay loop muted playsinline>
+            <source src="./cycleanimation.mp4" type="video/mp4" />
+            <source src="https://surveyor-saroar.github.io/textanimation/cycleanimation.mp4" type="video/mp4" />
+          </video>
+        </div>
+
         <div class="s5-sub">
           Faster Decisions &amp; <span class="hl-wrap">Better Strategy</span>
         </div>
@@ -719,7 +664,6 @@
     </section>
   </main>
 
-  <!-- Scene Controls -->
   <nav class="hud-controls" aria-label="Scene navigation">
     <button class="dot-btn active" data-idx="0">1</button>
     <button class="dot-btn" data-idx="1">2</button>
@@ -734,16 +678,17 @@
     const buttons = Array.from(document.querySelectorAll('.dot-btn[data-idx]'));
     const banner = document.getElementById('style-banner');
     const toggleBtn = document.getElementById('toggle-play');
+    const cycleVideo = document.getElementById('cycle-video');
 
     const styleLabels = [
       '<span>SCENE 1</span> KINETIC TYPOGRAPHY',
       '<span>SCENE 2</span> SHAPE / ICON MORPHING',
-      '<span>SCENE 3</span> 15/15 CARD & CYCLE INSET',
+      '<span>SCENE 3</span> 15/15 CARD INSET',
       '<span>SCENE 4</span> EXPLAINER MOTION GRAPHICS',
-      '<span>SCENE 5</span> MORPH + KINETIC FINALE'
+      '<span>SCENE 5</span> WORKFLOW + ROUND 3/3 CYCLE'
     ];
 
-    const durations = [3800, 4800, 5200, 4200, 4800];
+    const durations = [3800, 4800, 4200, 4200, 6000];
     let currentIdx = 0;
     let isPlaying = true;
     let timerId = null;
@@ -759,6 +704,11 @@
           sc.classList.add('active');
         }
       });
+
+      if (currentIdx === 4 && cycleVideo) {
+        cycleVideo.currentTime = 0;
+        cycleVideo.play().catch(() => {});
+      }
 
       buttons.forEach((btn, i) => {
         btn.classList.toggle('active', i === currentIdx);
@@ -785,8 +735,10 @@
       isPlaying = !isPlaying;
       toggleBtn.textContent = isPlaying ? 'Pause' : 'Play';
       if (isPlaying) {
+        if (cycleVideo && currentIdx === 4) cycleVideo.play().catch(() => {});
         scheduleNext();
       } else {
+        if (cycleVideo) cycleVideo.pause();
         clearTimeout(timerId);
       }
     });
