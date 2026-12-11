@@ -3,42 +3,231 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dhaka 3D Colorful Road Motion</title>
+  <title>Dhaka 3D Road — Combined Motion & Export</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #f4f6f9;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #0f172a;
+      padding: 12px;
+      gap: 12px;
+    }
+
+    /* 9:16 Vertical Stage matching video_1.mp4 aspect ratio */
+    #stage-wrapper {
+      position: relative;
+      width: min(92vw, 420px);
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
       overflow: hidden;
-      font-family: system-ui, -apple-system, sans-serif;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      background: #f4f5f7;
     }
-    #hud {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 10;
-      background: rgba(17, 24, 39, 0.85);
+
+    canvas#three-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Subtle grid overlay inspired by video_1.mp4 */
+    #grid-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      opacity: 0.75;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 65%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 65%, transparent 100%);
+    }
+
+    /* Top editorial caption & yellow highlight bar like video_1.mp4 */
+    #editorial-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44%;
+      z-index: 3;
+      pointer-events: none;
+      padding: 26px 22px 16px;
+      background: linear-gradient(to bottom, rgba(246, 247, 249, 0.96) 72%, rgba(246, 247, 249, 0) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+
+    .headline {
+      font-size: 23px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: #0f172a;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .hl-yellow {
+      display: inline-block;
+      background: #facc15;
+      color: #0f172a;
+      padding: 1px 7px;
+      border-radius: 3px;
+    }
+
+    .hl-blue {
+      display: inline-block;
+      background: #1d4ed8;
       color: #ffffff;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border-left: 4px solid #c8ff2e;
+      padding: 1px 7px;
+      border-radius: 3px;
+    }
+
+    .subcopy {
       font-size: 13px;
-      line-height: 1.5;
-      backdrop-filter: blur(6px);
+      line-height: 1.45;
+      color: #334155;
+      font-weight: 500;
     }
-    #hud span.tag {
-      color: #c8ff2e;
-      font-weight: 700;
+
+    /* Bottom card badge matching crisp black/white card aesthetic */
+    #bottom-card {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 18px;
+      z-index: 3;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #0f172a;
+      box-shadow: 4px 4px 0px #0f172a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    #hud span.blue {
-      color: #60a5fa;
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .badge-lime {
+      background: #c8ff2e;
+      color: #0f172a;
+      border: 1.5px solid #0f172a;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* Controls & Export Bar */
+    #controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 440px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
       font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    #btn-restart {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    #btn-export {
+      background: #facc15;
+      color: #0f172a;
+    }
+
+    #btn-stop {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    #status-text {
+      width: 100%;
+      text-align: center;
+      font-size: 12px;
+      color: #cbd5e1;
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
-  <div id="hud">
-    <div><span class="tag">DHAKA 3D CORRIDOR</span> // <span class="blue">KM 02.4 • GULSHAN - HATIRJHEEL LINK</span></div>
-    <div>ক্যামেরা মোশন: Street Level → Aerial Tilt → Landmark Reveal</div>
+  <div id="stage-wrapper">
+    <canvas id="three-canvas"></canvas>
+    <div id="grid-overlay"></div>
+
+    <div id="editorial-layer">
+      <div class="kicker" id="kicker-text">DHAKA 3D MOTION • EPISODE 01</div>
+      <div class="headline" id="headline-text">
+        Dhaka City <span class="hl-yellow">3D Road</span> &amp; <span class="hl-blue">Motion</span>
+      </div>
+      <div class="subcopy" id="subcopy-text">
+        Clean architectural massing, animated flow arrows &amp; dynamic camera angles.
+      </div>
+    </div>
+
+    <div id="bottom-card">
+      <div>
+        <div class="card-title" id="card-title">Corridor View • Street → Aerial</div>
+        <div class="card-meta" id="time-display">00.0s / 60.0s</div>
+      </div>
+      <div class="badge-lime" id="mode-badge">9:16 • 30FPS</div>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button id="btn-restart">Restart (0s)</button>
+    <button id="btn-export">Export Video</button>
+    <button id="btn-stop" disabled>Stop Export</button>
+    <div id="status-text">Ready to preview or export video.</div>
   </div>
 
   <script type="importmap">
@@ -52,38 +241,53 @@
   <script type="module">
     import * as THREE from 'three';
 
-    // 1. Scene & Camera Setup
+    const TOTAL_DURATION = 60.0;
+    const EXPORT_WIDTH = 720;
+    const EXPORT_HEIGHT = 1280;
+    const FPS = 30;
+
+    const canvas = document.getElementById('three-canvas');
+    const stageWrapper = document.getElementById('stage-wrapper');
+
+    // 1. Three.js Scene, Camera & Renderer
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf7f8fa);
-    scene.fog = new THREE.FogExp2(0xf7f8fa, 0.0045);
+    scene.background = new THREE.Color(0xf5f6f8);
+    scene.fog = new THREE.FogExp2(0xf5f6f8, 0.0042);
 
-    const camera = new THREE.PerspectiveCamera(
-      48,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      400
-    );
+    const camera = new THREE.PerspectiveCamera(48, 9 / 16, 0.1, 450);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      preserveDrawingBuffer: true,
+      powerPreference: 'high-performance'
+    });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    document.body.appendChild(renderer.domElement);
 
-    // 2. Lighting (Crisp Studio + Sunlight Shadow like reference)
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xdbeafe, 1.15);
+    function syncViewportSize() {
+      const rect = stageWrapper.getBoundingClientRect();
+      camera.aspect = rect.width / rect.height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(rect.width, rect.height, false);
+    }
+    syncViewportSize();
+    window.addEventListener('resize', syncViewportSize);
+
+    // 2. Lighting
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xdbeafe, 1.2);
     hemiLight.position.set(0, 80, 0);
     scene.add(hemiLight);
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.85);
     dirLight.position.set(45, 75, 35);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.width = 2048;
     dirLight.shadow.mapSize.height = 2048;
     dirLight.shadow.camera.near = 10;
     dirLight.shadow.camera.far = 220;
-    const d = 75;
+    const d = 78;
     dirLight.shadow.camera.left = -d;
     dirLight.shadow.camera.right = d;
     dirLight.shadow.camera.top = d;
@@ -91,7 +295,7 @@
     dirLight.shadow.bias = -0.0005;
     scene.add(dirLight);
 
-    // 3. Road Curve (Dhaka-style sweeping avenue)
+    // 3. Road Curve & Ground
     const roadPoints = [
       new THREE.Vector3(0, 0.05, 65),
       new THREE.Vector3(-4, 0.05, 35),
@@ -102,19 +306,14 @@
     ];
     const roadCurve = new THREE.CatmullRomCurve3(roadPoints);
 
-    // Ground Plane
-    const groundGeo = new THREE.PlaneGeometry(320, 320);
-    const groundMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      roughness: 0.85,
-      metalness: 0.05
-    });
-    const ground = new THREE.Mesh(groundGeo, groundMat);
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(340, 340),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, metalness: 0.05 })
+    );
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     scene.add(ground);
 
-    // Road Surface Ribbon
     const roadWidth = 11;
     const roadSegments = 140;
     const roadPositions = [];
@@ -144,15 +343,14 @@
     roadGeo.setIndex(roadIndices);
     roadGeo.computeVertexNormals();
 
-    const roadMat = new THREE.MeshStandardMaterial({
-      color: 0xeef2f7,
-      roughness: 0.65
-    });
-    const roadMesh = new THREE.Mesh(roadGeo, roadMat);
+    const roadMesh = new THREE.Mesh(
+      roadGeo,
+      new THREE.MeshStandardMaterial({ color: 0xeef2f7, roughness: 0.65 })
+    );
     roadMesh.receiveShadow = true;
     scene.add(roadMesh);
 
-    // 4. Animated Blue & Lime Road Chevrons (Like reference video)
+    // 4. Animated Blue & Lime Road Chevrons + Lime Highlight Zones
     const chevrons = [];
     const chevronCount = 46;
     const blueMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.35 });
@@ -175,17 +373,14 @@
       const group = new THREE.Group();
       const leftArrow = new THREE.Mesh(chevronGeo, blueMat);
       leftArrow.position.x = -2.4;
-
       const rightArrow = new THREE.Mesh(chevronGeo, blueMat);
       rightArrow.position.x = 2.4;
-
       group.add(leftArrow, rightArrow);
       group.userData.offset = i / chevronCount;
       scene.add(group);
       chevrons.push(group);
     }
 
-    // Lime Highlight Zones along Road & Junctions
     const limeZoneGeo = new THREE.CylinderGeometry(7.5, 7.5, 0.14, 32);
     [0.25, 0.58, 0.82].forEach((u) => {
       const pos = roadCurve.getPointAt(u);
@@ -195,7 +390,7 @@
       scene.add(disc);
     });
 
-    // 5. Colorful 3D City Blocks (Dhaka Dense Urban Massing)
+    // 5. Colorful 3D City Blocks
     const whiteBuildingMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       roughness: 0.55,
@@ -204,48 +399,31 @@
 
     function createStyledBuilding(w, h, d, accentColor, accentType = 'panel') {
       const bGroup = new THREE.Group();
-
       const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), whiteBuildingMat);
       body.position.y = h / 2;
       body.castShadow = true;
       body.receiveShadow = true;
       bGroup.add(body);
 
-      const accentMat = new THREE.MeshStandardMaterial({
-        color: accentColor,
-        roughness: 0.35
-      });
+      const accentMat = new THREE.MeshStandardMaterial({ color: accentColor, roughness: 0.35 });
 
       if (accentType === 'panel') {
-        const panel = new THREE.Mesh(
-          new THREE.BoxGeometry(w * 0.42, h * 0.78, d + 0.14),
-          accentMat
-        );
+        const panel = new THREE.Mesh(new THREE.BoxGeometry(w * 0.42, h * 0.78, d + 0.14), accentMat);
         panel.position.set(-w * 0.18, h * 0.45, 0);
         panel.castShadow = true;
         bGroup.add(panel);
       } else if (accentType === 'band') {
-        const band = new THREE.Mesh(
-          new THREE.BoxGeometry(w + 0.16, Math.min(2.2, h * 0.25), d + 0.16),
-          accentMat
-        );
+        const band = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, Math.min(2.2, h * 0.25), d + 0.16), accentMat);
         band.position.set(0, h * 0.72, 0);
         band.castShadow = true;
         bGroup.add(band);
-      } else if (accentType === 'roof') {
-        const roof = new THREE.Mesh(
-          new THREE.BoxGeometry(w * 0.86, 0.45, d * 0.86),
-          accentMat
-        );
+      } else {
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, 0.45, d * 0.86), accentMat);
         roof.position.set(0, h + 0.22, 0);
         bGroup.add(roof);
       }
 
-      // Small dark graphic bar accent
-      const bar = new THREE.Mesh(
-        new THREE.BoxGeometry(w * 0.55, 0.45, d + 0.18),
-        darkMat
-      );
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(w * 0.55, 0.45, d + 0.18), darkMat);
       bar.position.set(w * 0.1, h * 0.16, 0);
       bGroup.add(bar);
 
@@ -255,9 +433,8 @@
     const accents = [0x1d4ed8, 0xc8ff2e, 0x2563eb, 0xa3e635];
     const types = ['panel', 'band', 'roof'];
 
-    // Place buildings flanking the road
-    for (let i = 0; i < 90; i++) {
-      const t = (i / 90);
+    for (let i = 0; i < 95; i++) {
+      const t = i / 95;
       const pt = roadCurve.getPointAt(t);
       const tangent = roadCurve.getTangentAt(t).normalize();
       const right = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
@@ -266,22 +443,18 @@
       const distFromRoad = 10 + ((i * 7) % 28);
       const bPos = pt.clone().addScaledVector(right, side * distFromRoad);
 
-      // Keep clear of hero landmark spot
       if (bPos.distanceTo(new THREE.Vector3(24, 0, -32)) < 14) continue;
 
       const w = 5 + ((i * 3) % 8);
       const d = 5 + ((i * 5) % 8);
       const h = 6 + ((i * 11) % 24);
-      const color = accents[i % accents.length];
-      const type = types[i % types.length];
-
-      const building = createStyledBuilding(w, h, d, color, type);
+      const building = createStyledBuilding(w, h, d, accents[i % accents.length], types[i % types.length]);
       building.position.set(bPos.x, 0, bPos.z);
       building.rotation.y = Math.atan2(tangent.x, tangent.z) + (side * 0.15);
       scene.add(building);
     }
 
-    // 6. Hero Landmark Tower (Inspired by tall spire / metro-hub landmark in video)
+    // 6. Hero Landmark Tower
     const landmarkGroup = new THREE.Group();
     landmarkGroup.position.set(24, 0, -32);
 
@@ -294,25 +467,16 @@
     baseLime.position.y = 4.2;
     landmarkGroup.add(baseLime);
 
-    const towerShaft = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.4, 4.2, 42, 8),
-      whiteBuildingMat
-    );
+    const towerShaft = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 4.2, 42, 8), whiteBuildingMat);
     towerShaft.position.y = 26;
     towerShaft.castShadow = true;
     landmarkGroup.add(towerShaft);
 
-    const towerBlueRing = new THREE.Mesh(
-      new THREE.CylinderGeometry(3.2, 3.6, 2.2, 16),
-      blueMat
-    );
+    const towerBlueRing = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.6, 2.2, 16), blueMat);
     towerBlueRing.position.y = 18;
     landmarkGroup.add(towerBlueRing);
 
-    const towerLimeRing = new THREE.Mesh(
-      new THREE.CylinderGeometry(2.1, 2.5, 2.0, 16),
-      limeMat
-    );
+    const towerLimeRing = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.5, 2.0, 16), limeMat);
     towerLimeRing.position.y = 32;
     landmarkGroup.add(towerLimeRing);
 
@@ -322,78 +486,278 @@
 
     scene.add(landmarkGroup);
 
-    // 7. Camera Motion Timeline (Looping ~20s cycle like reference video)
-    const clock = new THREE.Clock();
+    // 7. 60s Storyboard Beats (matching 60s runtime & video_1.mp4 pacing)
+    const kickerEl = document.getElementById('kicker-text');
+    const headlineEl = document.getElementById('headline-text');
+    const subcopyEl = document.getElementById('subcopy-text');
+    const cardTitleEl = document.getElementById('card-title');
+    const timeDisplayEl = document.getElementById('time-display');
 
-    function updateCameraAndMotion(elapsed) {
-      const cycleDuration = 20.0;
-      const u = (elapsed % cycleDuration) / cycleDuration;
+    const beats = [
+      {
+        start: 0, end: 15,
+        kicker: 'SEGMENT 01 • STREET FLOW',
+        headline: 'Dhaka <span class="hl-yellow">3D Corridor</span> Live',
+        subcopy: 'Street-level entry along the sweeping avenue with directional flow arrows.',
+        cardTitle: 'Phase 1 • Street Cruising'
+      },
+      {
+        start: 15, end: 35,
+        kicker: 'SEGMENT 02 • AERIAL TILT',
+        headline: 'Rising <span class="hl-blue">Isometric</span> City View',
+        subcopy: 'Smooth camera climb revealing white blocks, blue panels & lime zones.',
+        cardTitle: 'Phase 2 • Aerial Sweep'
+      },
+      {
+        start: 35, end: 50,
+        kicker: 'SEGMENT 03 • LANDMARK FOCUS',
+        headline: 'Central <span class="hl-yellow">Tower</span> Highlight',
+        subcopy: 'Camera angles shift toward the landmark spire and surrounding blocks.',
+        cardTitle: 'Phase 3 • Landmark Focus'
+      },
+      {
+        start: 50, end: 60,
+        kicker: 'SEGMENT 04 • FULL OVERVIEW',
+        headline: 'Complete <span class="hl-blue">Dhaka 3D</span> Loop',
+        subcopy: 'Seamless 60s motion cycle ready for vertical social reels & export.',
+        cardTitle: 'Phase 4 • Full Cycle'
+      }
+    ];
 
-      // Move road chevrons forward continuously
+    let currentBeatIdx = -1;
+
+    function updateScene(elapsedSec) {
+      const t = elapsedSec % TOTAL_DURATION;
+      timeDisplayEl.textContent = `${t.toFixed(1).padStart(4, '0')}s / 60.0s`;
+
+      const beatIdx = beats.findIndex((b) => t >= b.start && t < b.end);
+      if (beatIdx !== -1 && beatIdx !== currentBeatIdx) {
+        currentBeatIdx = beatIdx;
+        const b = beats[beatIdx];
+        kickerEl.textContent = b.kicker;
+        headlineEl.innerHTML = b.headline;
+        subcopyEl.textContent = b.subcopy;
+        cardTitleEl.textContent = b.cardTitle;
+      }
+
+      // Animate chevrons forward
       chevrons.forEach((ch) => {
-        const progress = (ch.userData.offset - elapsed * 0.14) % 1;
-        const normP = (progress + 1) % 1;
-        const p = roadCurve.getPointAt(normP);
-        const tan = roadCurve.getTangentAt(normP).normalize();
-
+        const progress = ((ch.userData.offset - elapsedSec * 0.14) % 1 + 1) % 1;
+        const p = roadCurve.getPointAt(progress);
+        const tan = roadCurve.getTangentAt(progress).normalize();
         ch.position.set(p.x, 0.11, p.z);
         ch.lookAt(p.x + tan.x, 0.11, p.z + tan.z);
       });
 
-      // Camera transition: Low street-level -> Rising aerial overview -> Landmark focus
+      // 60s camera choreography
+      const u = t / TOTAL_DURATION;
       let camPos, lookTarget;
 
-      if (u < 0.35) {
-        // Phase 1: Street level cruising
-        const t = u / 0.35;
-        const roadT = 0.85 - t * 0.45;
-        const p = roadCurve.getPointAt(roadT);
+      if (u < 0.25) {
+        const p = u / 0.25;
+        const roadT = 0.85 - p * 0.45;
+        const pt = roadCurve.getPointAt(roadT);
         const ahead = roadCurve.getPointAt(Math.max(0, roadT - 0.12));
-
-        camPos = new THREE.Vector3(p.x, 4.5 + t * 14, p.z);
-        lookTarget = new THREE.Vector3(ahead.x, 3.5 + t * 6, ahead.z);
-      } else if (u < 0.72) {
-        // Phase 2: High isometric / aerial sweep
-        const t = (u - 0.35) / 0.37;
-        const angle = THREE.MathUtils.lerp(-0.65, 0.35, t);
-        const radius = THREE.MathUtils.lerp(58, 66, t);
-        const height = THREE.MathUtils.lerp(24, 46, t);
-
-        camPos = new THREE.Vector3(
-          Math.sin(angle) * radius,
-          height,
-          Math.cos(angle) * radius - 10
-        );
+        camPos = new THREE.Vector3(pt.x, 4.5 + p * 14, pt.z);
+        lookTarget = new THREE.Vector3(ahead.x, 3.5 + p * 6, ahead.z);
+      } else if (u < 0.583) {
+        const p = (u - 0.25) / 0.333;
+        const angle = THREE.MathUtils.lerp(-0.65, 0.35, p);
+        const radius = THREE.MathUtils.lerp(58, 66, p);
+        const height = THREE.MathUtils.lerp(24, 46, p);
+        camPos = new THREE.Vector3(Math.sin(angle) * radius, height, Math.cos(angle) * radius - 10);
         lookTarget = new THREE.Vector3(6, 4, -22);
-      } else {
-        // Phase 3: Landmark tower focus & pan
-        const t = (u - 0.72) / 0.28;
+      } else if (u < 0.833) {
+        const p = (u - 0.583) / 0.25;
         camPos = new THREE.Vector3(
-          THREE.MathUtils.lerp(22, -16, t),
-          THREE.MathUtils.lerp(42, 26, t),
-          THREE.MathUtils.lerp(22, 12, t)
+          THREE.MathUtils.lerp(22, -16, p),
+          THREE.MathUtils.lerp(42, 26, p),
+          THREE.MathUtils.lerp(22, 12, p)
         );
         lookTarget = new THREE.Vector3(24, 22, -32);
+      } else {
+        const p = (u - 0.833) / 0.167;
+        camPos = new THREE.Vector3(
+          THREE.MathUtils.lerp(-16, 0, p),
+          THREE.MathUtils.lerp(26, 52, p),
+          THREE.MathUtils.lerp(12, 72, p)
+        );
+        lookTarget = new THREE.Vector3(4, 8, -20);
       }
 
       camera.position.lerp(camPos, 0.08);
       camera.lookAt(lookTarget);
     }
 
-    function animate() {
-      requestAnimationFrame(animate);
-      const elapsed = clock.getElapsedTime();
-      updateCameraAndMotion(elapsed);
-      renderer.render(scene, camera);
+    // 8. Export Option (Captures Stage + Overlay onto a 2D Export Canvas via MediaRecorder)
+    const btnRestart = document.getElementById('btn-restart');
+    const btnExport = document.getElementById('btn-export');
+    const btnStop = document.getElementById('btn-stop');
+    const statusText = document.getElementById('status-text');
+
+    let simTime = 0;
+    let lastFrameTime = performance.now();
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let isExporting = false;
+    let exportTimerId = null;
+
+    const exportCanvas = document.createElement('canvas');
+    exportCanvas.width = EXPORT_WIDTH;
+    exportCanvas.height = EXPORT_HEIGHT;
+    const exportCtx = exportCanvas.getContext('2d');
+
+    function drawExportFrame() {
+      exportCtx.fillStyle = '#f5f6f8';
+      exportCtx.fillRect(0, 0, EXPORT_WIDTH, EXPORT_HEIGHT);
+
+      // Draw 3D canvas scaled cleanly into 9:16 export frame
+      exportCtx.drawImage(canvas, 0, 0, EXPORT_WIDTH, EXPORT_HEIGHT);
+
+      // Subtle grid lines
+      exportCtx.strokeStyle = 'rgba(15, 23, 42, 0.06)';
+      exportCtx.lineWidth = 1;
+      for (let x = 0; x <= EXPORT_WIDTH; x += 60) {
+        exportCtx.beginPath();
+        exportCtx.moveTo(x, 0);
+        exportCtx.lineTo(x, EXPORT_HEIGHT * 0.65);
+        exportCtx.stroke();
+      }
+      for (let y = 0; y <= EXPORT_HEIGHT * 0.65; y += 60) {
+        exportCtx.beginPath();
+        exportCtx.moveTo(0, y);
+        exportCtx.lineTo(EXPORT_WIDTH, y);
+        exportCtx.stroke();
+      }
+
+      // Top header banner
+      exportCtx.fillStyle = 'rgba(246, 247, 249, 0.92)';
+      exportCtx.fillRect(0, 0, EXPORT_WIDTH, 280);
+
+      exportCtx.fillStyle = '#475569';
+      exportCtx.font = '700 20px sans-serif';
+      exportCtx.fillText(kickerEl.textContent, 36, 56);
+
+      exportCtx.fillStyle = '#0f172a';
+      exportCtx.font = '800 42px sans-serif';
+      exportCtx.fillText(headlineEl.textContent.trim(), 36, 114);
+
+      exportCtx.fillStyle = '#334155';
+      exportCtx.font = '500 24px sans-serif';
+      exportCtx.fillText(subcopyEl.textContent, 36, 162);
+
+      // Bottom card
+      const cardY = EXPORT_HEIGHT - 150;
+      exportCtx.fillStyle = '#0f172a';
+      exportCtx.fillRect(34, cardY + 6, EXPORT_WIDTH - 64, 108);
+      exportCtx.fillStyle = '#ffffff';
+      exportCtx.fillRect(30, cardY, EXPORT_WIDTH - 60, 108);
+      exportCtx.strokeStyle = '#0f172a';
+      exportCtx.lineWidth = 3;
+      exportCtx.strokeRect(30, cardY, EXPORT_WIDTH - 60, 108);
+
+      exportCtx.fillStyle = '#0f172a';
+      exportCtx.font = '800 24px sans-serif';
+      exportCtx.fillText(cardTitleEl.textContent, 50, cardY + 42);
+
+      exportCtx.fillStyle = '#475569';
+      exportCtx.font = '600 20px sans-serif';
+      exportCtx.fillText(timeDisplayEl.textContent, 50, cardY + 78);
     }
 
-    animate();
+    function pickSupportedMimeType() {
+      const candidates = [
+        'video/webm;codecs=vp9',
+        'video/webm;codecs=vp8',
+        'video/webm',
+        'video/mp4'
+      ];
+      return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || '';
+    }
 
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+    function startExport() {
+      if (isExporting || typeof MediaRecorder === 'undefined') {
+        statusText.textContent = 'MediaRecorder is not supported in this browser.';
+        return;
+      }
+
+      simTime = 0;
+      recordedChunks = [];
+      isExporting = true;
+      btnExport.disabled = true;
+      btnStop.disabled = false;
+
+      const stream = exportCanvas.captureStream(FPS);
+      const mimeType = pickSupportedMimeType();
+      mediaRecorder = mimeType
+        ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 5_000_000 })
+        : new MediaRecorder(stream, { videoBitsPerSecond: 5_000_000 });
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        clearTimeout(exportTimerId);
+        isExporting = false;
+        btnExport.disabled = false;
+        btnStop.disabled = true;
+
+        if (!recordedChunks.length) {
+          statusText.textContent = 'Export stopped with no recorded frames.';
+          return;
+        }
+
+        const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'video/webm' });
+        const ext = (mediaRecorder.mimeType || '').includes('mp4') ? 'mp4' : 'webm';
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dhaka-3d-motion-60s.${ext}`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        statusText.textContent = `Exported dhaka-3d-motion-60s.${ext}`;
+      };
+
+      mediaRecorder.start(250);
+      statusText.textContent = 'Recording 60s video... (Click "Stop Export" anytime to finish early)';
+
+      exportTimerId = setTimeout(() => {
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+      }, TOTAL_DURATION * 1000);
+    }
+
+    btnExport.addEventListener('click', startExport);
+
+    btnStop.addEventListener('click', () => {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
     });
+
+    btnRestart.addEventListener('click', () => {
+      simTime = 0;
+      currentBeatIdx = -1;
+      statusText.textContent = 'Restarted from 00.0s.';
+    });
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+      simTime += dt;
+
+      updateScene(simTime);
+      renderer.render(scene, camera);
+
+      if (isExporting) {
+        drawExportFrame();
+      }
+    }
+
+    requestAnimationFrame(animate);
   </script>
 </body>
 </html>
