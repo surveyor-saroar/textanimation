@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhaka 3D Colorful Road Motion</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f4f6f9;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 10;
+      background: rgba(17, 24, 39, 0.85);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border-left: 4px solid #c8ff2e;
+      font-size: 13px;
+      line-height: 1.5;
+      backdrop-filter: blur(6px);
+    }
+    #hud span.tag {
+      color: #c8ff2e;
+      font-weight: 700;
+    }
+    #hud span.blue {
+      color: #60a5fa;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div><span class="tag">DHAKA 3D CORRIDOR</span> // <span class="blue">KM 02.4 • GULSHAN - HATIRJHEEL LINK</span></div>
+    <div>ক্যামেরা মোশন: Street Level → Aerial Tilt → Landmark Reveal</div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // 1. Scene & Camera Setup
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf7f8fa);
+    scene.fog = new THREE.FogExp2(0xf7f8fa, 0.0045);
+
+    const camera = new THREE.PerspectiveCamera(
+      48,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      400
+    );
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.body.appendChild(renderer.domElement);
+
+    // 2. Lighting (Crisp Studio + Sunlight Shadow like reference)
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xdbeafe, 1.15);
+    hemiLight.position.set(0, 80, 0);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    dirLight.position.set(45, 75, 35);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 2048;
+    dirLight.shadow.mapSize.height = 2048;
+    dirLight.shadow.camera.near = 10;
+    dirLight.shadow.camera.far = 220;
+    const d = 75;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    dirLight.shadow.bias = -0.0005;
+    scene.add(dirLight);
+
+    // 3. Road Curve (Dhaka-style sweeping avenue)
+    const roadPoints = [
+      new THREE.Vector3(0, 0.05, 65),
+      new THREE.Vector3(-4, 0.05, 35),
+      new THREE.Vector3(6, 0.05, 5),
+      new THREE.Vector3(14, 0.05, -25),
+      new THREE.Vector3(4, 0.05, -55),
+      new THREE.Vector3(-10, 0.05, -85)
+    ];
+    const roadCurve = new THREE.CatmullRomCurve3(roadPoints);
+
+    // Ground Plane
+    const groundGeo = new THREE.PlaneGeometry(320, 320);
+    const groundMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.85,
+      metalness: 0.05
+    });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Road Surface Ribbon
+    const roadWidth = 11;
+    const roadSegments = 140;
+    const roadPositions = [];
+    const roadIndices = [];
+
+    for (let i = 0; i <= roadSegments; i++) {
+      const t = i / roadSegments;
+      const pt = roadCurve.getPointAt(t);
+      const tangent = roadCurve.getTangentAt(t).normalize();
+      const right = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
+
+      const leftPt = pt.clone().addScaledVector(right, -roadWidth / 2);
+      const rightPt = pt.clone().addScaledVector(right, roadWidth / 2);
+
+      roadPositions.push(leftPt.x, 0.08, leftPt.z);
+      roadPositions.push(rightPt.x, 0.08, rightPt.z);
+
+      if (i < roadSegments) {
+        const base = i * 2;
+        roadIndices.push(base, base + 2, base + 1);
+        roadIndices.push(base + 1, base + 2, base + 3);
+      }
+    }
+
+    const roadGeo = new THREE.BufferGeometry();
+    roadGeo.setAttribute('position', new THREE.Float32BufferAttribute(roadPositions, 3));
+    roadGeo.setIndex(roadIndices);
+    roadGeo.computeVertexNormals();
+
+    const roadMat = new THREE.MeshStandardMaterial({
+      color: 0xeef2f7,
+      roughness: 0.65
+    });
+    const roadMesh = new THREE.Mesh(roadGeo, roadMat);
+    roadMesh.receiveShadow = true;
+    scene.add(roadMesh);
+
+    // 4. Animated Blue & Lime Road Chevrons (Like reference video)
+    const chevrons = [];
+    const chevronCount = 46;
+    const blueMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.35 });
+    const limeMat = new THREE.MeshStandardMaterial({ color: 0xc8ff2e, roughness: 0.35 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.5 });
+
+    const chevronShape = new THREE.Shape();
+    chevronShape.moveTo(-1.1, -0.5);
+    chevronShape.lineTo(0, 0.6);
+    chevronShape.lineTo(1.1, -0.5);
+    chevronShape.lineTo(1.1, 0.05);
+    chevronShape.lineTo(0, 1.15);
+    chevronShape.lineTo(-1.1, 0.05);
+    chevronShape.closePath();
+
+    const chevronGeo = new THREE.ShapeGeometry(chevronShape);
+    chevronGeo.rotateX(-Math.PI / 2);
+
+    for (let i = 0; i < chevronCount; i++) {
+      const group = new THREE.Group();
+      const leftArrow = new THREE.Mesh(chevronGeo, blueMat);
+      leftArrow.position.x = -2.4;
+
+      const rightArrow = new THREE.Mesh(chevronGeo, blueMat);
+      rightArrow.position.x = 2.4;
+
+      group.add(leftArrow, rightArrow);
+      group.userData.offset = i / chevronCount;
+      scene.add(group);
+      chevrons.push(group);
+    }
+
+    // Lime Highlight Zones along Road & Junctions
+    const limeZoneGeo = new THREE.CylinderGeometry(7.5, 7.5, 0.14, 32);
+    [0.25, 0.58, 0.82].forEach((u) => {
+      const pos = roadCurve.getPointAt(u);
+      const disc = new THREE.Mesh(limeZoneGeo, limeMat);
+      disc.position.set(pos.x, 0.12, pos.z);
+      disc.receiveShadow = true;
+      scene.add(disc);
+    });
+
+    // 5. Colorful 3D City Blocks (Dhaka Dense Urban Massing)
+    const whiteBuildingMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.55,
+      metalness: 0.05
+    });
+
+    function createStyledBuilding(w, h, d, accentColor, accentType = 'panel') {
+      const bGroup = new THREE.Group();
+
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), whiteBuildingMat);
+      body.position.y = h / 2;
+      body.castShadow = true;
+      body.receiveShadow = true;
+      bGroup.add(body);
+
+      const accentMat = new THREE.MeshStandardMaterial({
+        color: accentColor,
+        roughness: 0.35
+      });
+
+      if (accentType === 'panel') {
+        const panel = new THREE.Mesh(
+          new THREE.BoxGeometry(w * 0.42, h * 0.78, d + 0.14),
+          accentMat
+        );
+        panel.position.set(-w * 0.18, h * 0.45, 0);
+        panel.castShadow = true;
+        bGroup.add(panel);
+      } else if (accentType === 'band') {
+        const band = new THREE.Mesh(
+          new THREE.BoxGeometry(w + 0.16, Math.min(2.2, h * 0.25), d + 0.16),
+          accentMat
+        );
+        band.position.set(0, h * 0.72, 0);
+        band.castShadow = true;
+        bGroup.add(band);
+      } else if (accentType === 'roof') {
+        const roof = new THREE.Mesh(
+          new THREE.BoxGeometry(w * 0.86, 0.45, d * 0.86),
+          accentMat
+        );
+        roof.position.set(0, h + 0.22, 0);
+        bGroup.add(roof);
+      }
+
+      // Small dark graphic bar accent
+      const bar = new THREE.Mesh(
+        new THREE.BoxGeometry(w * 0.55, 0.45, d + 0.18),
+        darkMat
+      );
+      bar.position.set(w * 0.1, h * 0.16, 0);
+      bGroup.add(bar);
+
+      return bGroup;
+    }
+
+    const accents = [0x1d4ed8, 0xc8ff2e, 0x2563eb, 0xa3e635];
+    const types = ['panel', 'band', 'roof'];
+
+    // Place buildings flanking the road
+    for (let i = 0; i < 90; i++) {
+      const t = (i / 90);
+      const pt = roadCurve.getPointAt(t);
+      const tangent = roadCurve.getTangentAt(t).normalize();
+      const right = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
+
+      const side = (i % 2 === 0) ? 1 : -1;
+      const distFromRoad = 10 + ((i * 7) % 28);
+      const bPos = pt.clone().addScaledVector(right, side * distFromRoad);
+
+      // Keep clear of hero landmark spot
+      if (bPos.distanceTo(new THREE.Vector3(24, 0, -32)) < 14) continue;
+
+      const w = 5 + ((i * 3) % 8);
+      const d = 5 + ((i * 5) % 8);
+      const h = 6 + ((i * 11) % 24);
+      const color = accents[i % accents.length];
+      const type = types[i % types.length];
+
+      const building = createStyledBuilding(w, h, d, color, type);
+      building.position.set(bPos.x, 0, bPos.z);
+      building.rotation.y = Math.atan2(tangent.x, tangent.z) + (side * 0.15);
+      scene.add(building);
+    }
+
+    // 6. Hero Landmark Tower (Inspired by tall spire / metro-hub landmark in video)
+    const landmarkGroup = new THREE.Group();
+    landmarkGroup.position.set(24, 0, -32);
+
+    const basePlinth = new THREE.Mesh(new THREE.BoxGeometry(14, 5, 14), whiteBuildingMat);
+    basePlinth.position.y = 2.5;
+    basePlinth.castShadow = true;
+    landmarkGroup.add(basePlinth);
+
+    const baseLime = new THREE.Mesh(new THREE.BoxGeometry(14.3, 1.4, 14.3), limeMat);
+    baseLime.position.y = 4.2;
+    landmarkGroup.add(baseLime);
+
+    const towerShaft = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.4, 4.2, 42, 8),
+      whiteBuildingMat
+    );
+    towerShaft.position.y = 26;
+    towerShaft.castShadow = true;
+    landmarkGroup.add(towerShaft);
+
+    const towerBlueRing = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.2, 3.6, 2.2, 16),
+      blueMat
+    );
+    towerBlueRing.position.y = 18;
+    landmarkGroup.add(towerBlueRing);
+
+    const towerLimeRing = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.1, 2.5, 2.0, 16),
+      limeMat
+    );
+    towerLimeRing.position.y = 32;
+    landmarkGroup.add(towerLimeRing);
+
+    const spire = new THREE.Mesh(new THREE.ConeGeometry(0.9, 12, 8), darkMat);
+    spire.position.y = 52;
+    landmarkGroup.add(spire);
+
+    scene.add(landmarkGroup);
+
+    // 7. Camera Motion Timeline (Looping ~20s cycle like reference video)
+    const clock = new THREE.Clock();
+
+    function updateCameraAndMotion(elapsed) {
+      const cycleDuration = 20.0;
+      const u = (elapsed % cycleDuration) / cycleDuration;
+
+      // Move road chevrons forward continuously
+      chevrons.forEach((ch) => {
+        const progress = (ch.userData.offset - elapsed * 0.14) % 1;
+        const normP = (progress + 1) % 1;
+        const p = roadCurve.getPointAt(normP);
+        const tan = roadCurve.getTangentAt(normP).normalize();
+
+        ch.position.set(p.x, 0.11, p.z);
+        ch.lookAt(p.x + tan.x, 0.11, p.z + tan.z);
+      });
+
+      // Camera transition: Low street-level -> Rising aerial overview -> Landmark focus
+      let camPos, lookTarget;
+
+      if (u < 0.35) {
+        // Phase 1: Street level cruising
+        const t = u / 0.35;
+        const roadT = 0.85 - t * 0.45;
+        const p = roadCurve.getPointAt(roadT);
+        const ahead = roadCurve.getPointAt(Math.max(0, roadT - 0.12));
+
+        camPos = new THREE.Vector3(p.x, 4.5 + t * 14, p.z);
+        lookTarget = new THREE.Vector3(ahead.x, 3.5 + t * 6, ahead.z);
+      } else if (u < 0.72) {
+        // Phase 2: High isometric / aerial sweep
+        const t = (u - 0.35) / 0.37;
+        const angle = THREE.MathUtils.lerp(-0.65, 0.35, t);
+        const radius = THREE.MathUtils.lerp(58, 66, t);
+        const height = THREE.MathUtils.lerp(24, 46, t);
+
+        camPos = new THREE.Vector3(
+          Math.sin(angle) * radius,
+          height,
+          Math.cos(angle) * radius - 10
+        );
+        lookTarget = new THREE.Vector3(6, 4, -22);
+      } else {
+        // Phase 3: Landmark tower focus & pan
+        const t = (u - 0.72) / 0.28;
+        camPos = new THREE.Vector3(
+          THREE.MathUtils.lerp(22, -16, t),
+          THREE.MathUtils.lerp(42, 26, t),
+          THREE.MathUtils.lerp(22, 12, t)
+        );
+        lookTarget = new THREE.Vector3(24, 22, -32);
+      }
+
+      camera.position.lerp(camPos, 0.08);
+      camera.lookAt(lookTarget);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+      updateCameraAndMotion(elapsed);
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
