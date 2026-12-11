@@ -3,163 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dhaka 3D Road — Combined Motion & Export</title>
+  <title>AI in Industries - Episode 02: Marketing (60s Motion & Export)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #0f172a;
+      background: #111317;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      color: #0f172a;
-      padding: 12px;
       gap: 12px;
+      padding: 12px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
 
-    /* 9:16 Vertical Stage matching video_1.mp4 aspect ratio */
-    #stage-wrapper {
+    /* 9:16 Vertical Stage matching 02.mp4 */
+    .stage-frame {
       position: relative;
-      width: min(92vw, 420px);
+      width: min(92vw, 390px);
       aspect-ratio: 9 / 16;
-      border-radius: 18px;
+      background: #f6f6f6;
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      background: #f4f5f7;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
-    canvas#three-canvas {
-      position: absolute;
-      inset: 0;
+    canvas#motion-canvas {
       width: 100%;
       height: 100%;
       display: block;
-      z-index: 1;
     }
 
-    /* Subtle grid overlay inspired by video_1.mp4 */
-    #grid-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-      background-size: 36px 36px;
-      opacity: 0.75;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 65%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 65%, transparent 100%);
-    }
-
-    /* Top editorial caption & yellow highlight bar like video_1.mp4 */
-    #editorial-layer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 44%;
-      z-index: 3;
-      pointer-events: none;
-      padding: 26px 22px 16px;
-      background: linear-gradient(to bottom, rgba(246, 247, 249, 0.96) 72%, rgba(246, 247, 249, 0) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      gap: 8px;
-    }
-
-    .kicker {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #475569;
-    }
-
-    .headline {
-      font-size: 23px;
-      line-height: 1.25;
-      font-weight: 800;
-      color: #0f172a;
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-
-    .hl-yellow {
-      display: inline-block;
-      background: #facc15;
-      color: #0f172a;
-      padding: 1px 7px;
-      border-radius: 3px;
-    }
-
-    .hl-blue {
-      display: inline-block;
-      background: #1d4ed8;
-      color: #ffffff;
-      padding: 1px 7px;
-      border-radius: 3px;
-    }
-
-    .subcopy {
-      font-size: 13px;
-      line-height: 1.45;
-      color: #334155;
-      font-weight: 500;
-    }
-
-    /* Bottom card badge matching crisp black/white card aesthetic */
-    #bottom-card {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 18px;
-      z-index: 3;
-      pointer-events: none;
-      background: rgba(255, 255, 255, 0.94);
-      border: 2px solid #0f172a;
-      box-shadow: 4px 4px 0px #0f172a;
-      border-radius: 10px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .card-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .card-meta {
-      font-size: 11px;
-      font-weight: 600;
-      color: #475569;
-    }
-
-    .badge-lime {
-      background: #c8ff2e;
-      color: #0f172a;
-      border: 1.5px solid #0f172a;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    /* Controls & Export Bar */
-    #controls {
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      max-width: 440px;
+      max-width: 420px;
     }
 
     button {
@@ -169,565 +51,672 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.14s ease, opacity 0.2s ease;
     }
 
     button:active { transform: scale(0.97); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    #btn-restart {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
+    #btn-play { background: #ffffff; color: #111317; }
+    #btn-restart { background: #e5e7eb; color: #111317; }
+    #btn-export { background: #facc15; color: #111317; }
+    #btn-stop { background: #ef4444; color: #ffffff; }
 
-    #btn-export {
-      background: #facc15;
-      color: #0f172a;
-    }
-
-    #btn-stop {
-      background: #ef4444;
-      color: #ffffff;
-    }
-
-    #status-text {
+    #status {
       width: 100%;
       text-align: center;
       font-size: 12px;
-      color: #cbd5e1;
+      color: #d1d5db;
       min-height: 18px;
     }
   </style>
 </head>
 <body>
-  <div id="stage-wrapper">
-    <canvas id="three-canvas"></canvas>
-    <div id="grid-overlay"></div>
-
-    <div id="editorial-layer">
-      <div class="kicker" id="kicker-text">DHAKA 3D MOTION • EPISODE 01</div>
-      <div class="headline" id="headline-text">
-        Dhaka City <span class="hl-yellow">3D Road</span> &amp; <span class="hl-blue">Motion</span>
-      </div>
-      <div class="subcopy" id="subcopy-text">
-        Clean architectural massing, animated flow arrows &amp; dynamic camera angles.
-      </div>
-    </div>
-
-    <div id="bottom-card">
-      <div>
-        <div class="card-title" id="card-title">Corridor View • Street → Aerial</div>
-        <div class="card-meta" id="time-display">00.0s / 60.0s</div>
-      </div>
-      <div class="badge-lime" id="mode-badge">9:16 • 30FPS</div>
-    </div>
+  <div class="stage-frame">
+    <canvas id="motion-canvas" width="720" height="1280"></canvas>
   </div>
 
-  <div id="controls">
-    <button id="btn-restart">Restart (0s)</button>
+  <div class="toolbar">
+    <button id="btn-play">Pause</button>
+    <button id="btn-restart">Restart (00s)</button>
     <button id="btn-export">Export Video</button>
-    <button id="btn-stop" disabled>Stop Export</button>
-    <div id="status-text">Ready to preview or export video.</div>
+    <button id="btn-stop" disabled>Stop &amp; Save</button>
+    <div id="status">Ready • 60.0s timeline synced (9:16)</div>
   </div>
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
-      }
-    }
-  </script>
-
-  <script type="module">
-    import * as THREE from 'three';
-
-    const TOTAL_DURATION = 60.0;
-    const EXPORT_WIDTH = 720;
-    const EXPORT_HEIGHT = 1280;
+  <script>
+    const W = 720;
+    const H = 1280;
+    const DURATION = 60.0;
     const FPS = 30;
 
-    const canvas = document.getElementById('three-canvas');
-    const stageWrapper = document.getElementById('stage-wrapper');
+    const canvas = document.getElementById('motion-canvas');
+    const ctx = canvas.getContext('2d');
 
-    // 1. Three.js Scene, Camera & Renderer
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf5f6f8);
-    scene.fog = new THREE.FogExp2(0xf5f6f8, 0.0042);
-
-    const camera = new THREE.PerspectiveCamera(48, 9 / 16, 0.1, 450);
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      preserveDrawingBuffer: true,
-      powerPreference: 'high-performance'
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    function syncViewportSize() {
-      const rect = stageWrapper.getBoundingClientRect();
-      camera.aspect = rect.width / rect.height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(rect.width, rect.height, false);
-    }
-    syncViewportSize();
-    window.addEventListener('resize', syncViewportSize);
-
-    // 2. Lighting
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xdbeafe, 1.2);
-    hemiLight.position.set(0, 80, 0);
-    scene.add(hemiLight);
-
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.85);
-    dirLight.position.set(45, 75, 35);
-    dirLight.castShadow = true;
-    dirLight.shadow.mapSize.width = 2048;
-    dirLight.shadow.mapSize.height = 2048;
-    dirLight.shadow.camera.near = 10;
-    dirLight.shadow.camera.far = 220;
-    const d = 78;
-    dirLight.shadow.camera.left = -d;
-    dirLight.shadow.camera.right = d;
-    dirLight.shadow.camera.top = d;
-    dirLight.shadow.camera.bottom = -d;
-    dirLight.shadow.bias = -0.0005;
-    scene.add(dirLight);
-
-    // 3. Road Curve & Ground
-    const roadPoints = [
-      new THREE.Vector3(0, 0.05, 65),
-      new THREE.Vector3(-4, 0.05, 35),
-      new THREE.Vector3(6, 0.05, 5),
-      new THREE.Vector3(14, 0.05, -25),
-      new THREE.Vector3(4, 0.05, -55),
-      new THREE.Vector3(-10, 0.05, -85)
-    ];
-    const roadCurve = new THREE.CatmullRomCurve3(roadPoints);
-
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(340, 340),
-      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, metalness: 0.05 })
-    );
-    ground.rotation.x = -Math.PI / 2;
-    ground.receiveShadow = true;
-    scene.add(ground);
-
-    const roadWidth = 11;
-    const roadSegments = 140;
-    const roadPositions = [];
-    const roadIndices = [];
-
-    for (let i = 0; i <= roadSegments; i++) {
-      const t = i / roadSegments;
-      const pt = roadCurve.getPointAt(t);
-      const tangent = roadCurve.getTangentAt(t).normalize();
-      const right = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
-
-      const leftPt = pt.clone().addScaledVector(right, -roadWidth / 2);
-      const rightPt = pt.clone().addScaledVector(right, roadWidth / 2);
-
-      roadPositions.push(leftPt.x, 0.08, leftPt.z);
-      roadPositions.push(rightPt.x, 0.08, rightPt.z);
-
-      if (i < roadSegments) {
-        const base = i * 2;
-        roadIndices.push(base, base + 2, base + 1);
-        roadIndices.push(base + 1, base + 2, base + 3);
-      }
-    }
-
-    const roadGeo = new THREE.BufferGeometry();
-    roadGeo.setAttribute('position', new THREE.Float32BufferAttribute(roadPositions, 3));
-    roadGeo.setIndex(roadIndices);
-    roadGeo.computeVertexNormals();
-
-    const roadMesh = new THREE.Mesh(
-      roadGeo,
-      new THREE.MeshStandardMaterial({ color: 0xeef2f7, roughness: 0.65 })
-    );
-    roadMesh.receiveShadow = true;
-    scene.add(roadMesh);
-
-    // 4. Animated Blue & Lime Road Chevrons + Lime Highlight Zones
-    const chevrons = [];
-    const chevronCount = 46;
-    const blueMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.35 });
-    const limeMat = new THREE.MeshStandardMaterial({ color: 0xc8ff2e, roughness: 0.35 });
-    const darkMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.5 });
-
-    const chevronShape = new THREE.Shape();
-    chevronShape.moveTo(-1.1, -0.5);
-    chevronShape.lineTo(0, 0.6);
-    chevronShape.lineTo(1.1, -0.5);
-    chevronShape.lineTo(1.1, 0.05);
-    chevronShape.lineTo(0, 1.15);
-    chevronShape.lineTo(-1.1, 0.05);
-    chevronShape.closePath();
-
-    const chevronGeo = new THREE.ShapeGeometry(chevronShape);
-    chevronGeo.rotateX(-Math.PI / 2);
-
-    for (let i = 0; i < chevronCount; i++) {
-      const group = new THREE.Group();
-      const leftArrow = new THREE.Mesh(chevronGeo, blueMat);
-      leftArrow.position.x = -2.4;
-      const rightArrow = new THREE.Mesh(chevronGeo, blueMat);
-      rightArrow.position.x = 2.4;
-      group.add(leftArrow, rightArrow);
-      group.userData.offset = i / chevronCount;
-      scene.add(group);
-      chevrons.push(group);
-    }
-
-    const limeZoneGeo = new THREE.CylinderGeometry(7.5, 7.5, 0.14, 32);
-    [0.25, 0.58, 0.82].forEach((u) => {
-      const pos = roadCurve.getPointAt(u);
-      const disc = new THREE.Mesh(limeZoneGeo, limeMat);
-      disc.position.set(pos.x, 0.12, pos.z);
-      disc.receiveShadow = true;
-      scene.add(disc);
-    });
-
-    // 5. Colorful 3D City Blocks
-    const whiteBuildingMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      roughness: 0.55,
-      metalness: 0.05
-    });
-
-    function createStyledBuilding(w, h, d, accentColor, accentType = 'panel') {
-      const bGroup = new THREE.Group();
-      const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), whiteBuildingMat);
-      body.position.y = h / 2;
-      body.castShadow = true;
-      body.receiveShadow = true;
-      bGroup.add(body);
-
-      const accentMat = new THREE.MeshStandardMaterial({ color: accentColor, roughness: 0.35 });
-
-      if (accentType === 'panel') {
-        const panel = new THREE.Mesh(new THREE.BoxGeometry(w * 0.42, h * 0.78, d + 0.14), accentMat);
-        panel.position.set(-w * 0.18, h * 0.45, 0);
-        panel.castShadow = true;
-        bGroup.add(panel);
-      } else if (accentType === 'band') {
-        const band = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, Math.min(2.2, h * 0.25), d + 0.16), accentMat);
-        band.position.set(0, h * 0.72, 0);
-        band.castShadow = true;
-        bGroup.add(band);
-      } else {
-        const roof = new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, 0.45, d * 0.86), accentMat);
-        roof.position.set(0, h + 0.22, 0);
-        bGroup.add(roof);
-      }
-
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(w * 0.55, 0.45, d + 0.18), darkMat);
-      bar.position.set(w * 0.1, h * 0.16, 0);
-      bGroup.add(bar);
-
-      return bGroup;
-    }
-
-    const accents = [0x1d4ed8, 0xc8ff2e, 0x2563eb, 0xa3e635];
-    const types = ['panel', 'band', 'roof'];
-
-    for (let i = 0; i < 95; i++) {
-      const t = i / 95;
-      const pt = roadCurve.getPointAt(t);
-      const tangent = roadCurve.getTangentAt(t).normalize();
-      const right = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
-
-      const side = (i % 2 === 0) ? 1 : -1;
-      const distFromRoad = 10 + ((i * 7) % 28);
-      const bPos = pt.clone().addScaledVector(right, side * distFromRoad);
-
-      if (bPos.distanceTo(new THREE.Vector3(24, 0, -32)) < 14) continue;
-
-      const w = 5 + ((i * 3) % 8);
-      const d = 5 + ((i * 5) % 8);
-      const h = 6 + ((i * 11) % 24);
-      const building = createStyledBuilding(w, h, d, accents[i % accents.length], types[i % types.length]);
-      building.position.set(bPos.x, 0, bPos.z);
-      building.rotation.y = Math.atan2(tangent.x, tangent.z) + (side * 0.15);
-      scene.add(building);
-    }
-
-    // 6. Hero Landmark Tower
-    const landmarkGroup = new THREE.Group();
-    landmarkGroup.position.set(24, 0, -32);
-
-    const basePlinth = new THREE.Mesh(new THREE.BoxGeometry(14, 5, 14), whiteBuildingMat);
-    basePlinth.position.y = 2.5;
-    basePlinth.castShadow = true;
-    landmarkGroup.add(basePlinth);
-
-    const baseLime = new THREE.Mesh(new THREE.BoxGeometry(14.3, 1.4, 14.3), limeMat);
-    baseLime.position.y = 4.2;
-    landmarkGroup.add(baseLime);
-
-    const towerShaft = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 4.2, 42, 8), whiteBuildingMat);
-    towerShaft.position.y = 26;
-    towerShaft.castShadow = true;
-    landmarkGroup.add(towerShaft);
-
-    const towerBlueRing = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.6, 2.2, 16), blueMat);
-    towerBlueRing.position.y = 18;
-    landmarkGroup.add(towerBlueRing);
-
-    const towerLimeRing = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.5, 2.0, 16), limeMat);
-    towerLimeRing.position.y = 32;
-    landmarkGroup.add(towerLimeRing);
-
-    const spire = new THREE.Mesh(new THREE.ConeGeometry(0.9, 12, 8), darkMat);
-    spire.position.y = 52;
-    landmarkGroup.add(spire);
-
-    scene.add(landmarkGroup);
-
-    // 7. 60s Storyboard Beats (matching 60s runtime & video_1.mp4 pacing)
-    const kickerEl = document.getElementById('kicker-text');
-    const headlineEl = document.getElementById('headline-text');
-    const subcopyEl = document.getElementById('subcopy-text');
-    const cardTitleEl = document.getElementById('card-title');
-    const timeDisplayEl = document.getElementById('time-display');
-
-    const beats = [
-      {
-        start: 0, end: 15,
-        kicker: 'SEGMENT 01 • STREET FLOW',
-        headline: 'Dhaka <span class="hl-yellow">3D Corridor</span> Live',
-        subcopy: 'Street-level entry along the sweeping avenue with directional flow arrows.',
-        cardTitle: 'Phase 1 • Street Cruising'
-      },
-      {
-        start: 15, end: 35,
-        kicker: 'SEGMENT 02 • AERIAL TILT',
-        headline: 'Rising <span class="hl-blue">Isometric</span> City View',
-        subcopy: 'Smooth camera climb revealing white blocks, blue panels & lime zones.',
-        cardTitle: 'Phase 2 • Aerial Sweep'
-      },
-      {
-        start: 35, end: 50,
-        kicker: 'SEGMENT 03 • LANDMARK FOCUS',
-        headline: 'Central <span class="hl-yellow">Tower</span> Highlight',
-        subcopy: 'Camera angles shift toward the landmark spire and surrounding blocks.',
-        cardTitle: 'Phase 3 • Landmark Focus'
-      },
-      {
-        start: 50, end: 60,
-        kicker: 'SEGMENT 04 • FULL OVERVIEW',
-        headline: 'Complete <span class="hl-blue">Dhaka 3D</span> Loop',
-        subcopy: 'Seamless 60s motion cycle ready for vertical social reels & export.',
-        cardTitle: 'Phase 4 • Full Cycle'
-      }
-    ];
-
-    let currentBeatIdx = -1;
-
-    function updateScene(elapsedSec) {
-      const t = elapsedSec % TOTAL_DURATION;
-      timeDisplayEl.textContent = `${t.toFixed(1).padStart(4, '0')}s / 60.0s`;
-
-      const beatIdx = beats.findIndex((b) => t >= b.start && t < b.end);
-      if (beatIdx !== -1 && beatIdx !== currentBeatIdx) {
-        currentBeatIdx = beatIdx;
-        const b = beats[beatIdx];
-        kickerEl.textContent = b.kicker;
-        headlineEl.innerHTML = b.headline;
-        subcopyEl.textContent = b.subcopy;
-        cardTitleEl.textContent = b.cardTitle;
-      }
-
-      // Animate chevrons forward
-      chevrons.forEach((ch) => {
-        const progress = ((ch.userData.offset - elapsedSec * 0.14) % 1 + 1) % 1;
-        const p = roadCurve.getPointAt(progress);
-        const tan = roadCurve.getTangentAt(progress).normalize();
-        ch.position.set(p.x, 0.11, p.z);
-        ch.lookAt(p.x + tan.x, 0.11, p.z + tan.z);
-      });
-
-      // 60s camera choreography
-      const u = t / TOTAL_DURATION;
-      let camPos, lookTarget;
-
-      if (u < 0.25) {
-        const p = u / 0.25;
-        const roadT = 0.85 - p * 0.45;
-        const pt = roadCurve.getPointAt(roadT);
-        const ahead = roadCurve.getPointAt(Math.max(0, roadT - 0.12));
-        camPos = new THREE.Vector3(pt.x, 4.5 + p * 14, pt.z);
-        lookTarget = new THREE.Vector3(ahead.x, 3.5 + p * 6, ahead.z);
-      } else if (u < 0.583) {
-        const p = (u - 0.25) / 0.333;
-        const angle = THREE.MathUtils.lerp(-0.65, 0.35, p);
-        const radius = THREE.MathUtils.lerp(58, 66, p);
-        const height = THREE.MathUtils.lerp(24, 46, p);
-        camPos = new THREE.Vector3(Math.sin(angle) * radius, height, Math.cos(angle) * radius - 10);
-        lookTarget = new THREE.Vector3(6, 4, -22);
-      } else if (u < 0.833) {
-        const p = (u - 0.583) / 0.25;
-        camPos = new THREE.Vector3(
-          THREE.MathUtils.lerp(22, -16, p),
-          THREE.MathUtils.lerp(42, 26, p),
-          THREE.MathUtils.lerp(22, 12, p)
-        );
-        lookTarget = new THREE.Vector3(24, 22, -32);
-      } else {
-        const p = (u - 0.833) / 0.167;
-        camPos = new THREE.Vector3(
-          THREE.MathUtils.lerp(-16, 0, p),
-          THREE.MathUtils.lerp(26, 52, p),
-          THREE.MathUtils.lerp(12, 72, p)
-        );
-        lookTarget = new THREE.Vector3(4, 8, -20);
-      }
-
-      camera.position.lerp(camPos, 0.08);
-      camera.lookAt(lookTarget);
-    }
-
-    // 8. Export Option (Captures Stage + Overlay onto a 2D Export Canvas via MediaRecorder)
+    const btnPlay = document.getElementById('btn-play');
     const btnRestart = document.getElementById('btn-restart');
     const btnExport = document.getElementById('btn-export');
     const btnStop = document.getElementById('btn-stop');
-    const statusText = document.getElementById('status-text');
+    const statusEl = document.getElementById('status');
 
-    let simTime = 0;
-    let lastFrameTime = performance.now();
-    let mediaRecorder = null;
-    let recordedChunks = [];
-    let isExporting = false;
-    let exportTimerId = null;
+    // Easing & timing helpers
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+    const easeInOutCubic = (t) => {
+      const x = clamp01(t);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    };
+    const segP = (t, start, end) => clamp01((t - start) / Math.max(0.0001, end - start));
 
-    const exportCanvas = document.createElement('canvas');
-    exportCanvas.width = EXPORT_WIDTH;
-    exportCanvas.height = EXPORT_HEIGHT;
-    const exportCtx = exportCanvas.getContext('2d');
+    // Draw graph-paper grid band like 02.mp4
+    function drawGridBand(yCenter, height, alpha = 0.24, offsetX = 0, offsetY = 0) {
+      const cell = 36;
+      const top = yCenter - height / 2;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, top, W, height);
+      ctx.clip();
 
-    function drawExportFrame() {
-      exportCtx.fillStyle = '#f5f6f8';
-      exportCtx.fillRect(0, 0, EXPORT_WIDTH, EXPORT_HEIGHT);
+      ctx.strokeStyle = `rgba(120, 126, 136, ${alpha})`;
+      ctx.lineWidth = 1.5;
 
-      // Draw 3D canvas scaled cleanly into 9:16 export frame
-      exportCtx.drawImage(canvas, 0, 0, EXPORT_WIDTH, EXPORT_HEIGHT);
-
-      // Subtle grid lines
-      exportCtx.strokeStyle = 'rgba(15, 23, 42, 0.06)';
-      exportCtx.lineWidth = 1;
-      for (let x = 0; x <= EXPORT_WIDTH; x += 60) {
-        exportCtx.beginPath();
-        exportCtx.moveTo(x, 0);
-        exportCtx.lineTo(x, EXPORT_HEIGHT * 0.65);
-        exportCtx.stroke();
-      }
-      for (let y = 0; y <= EXPORT_HEIGHT * 0.65; y += 60) {
-        exportCtx.beginPath();
-        exportCtx.moveTo(0, y);
-        exportCtx.lineTo(EXPORT_WIDTH, y);
-        exportCtx.stroke();
+      const startX = ((offsetX % cell) + cell) % cell - cell;
+      for (let x = startX; x <= W + cell; x += cell) {
+        ctx.beginPath();
+        ctx.moveTo(x, top);
+        ctx.lineTo(x, top + height);
+        ctx.stroke();
       }
 
-      // Top header banner
-      exportCtx.fillStyle = 'rgba(246, 247, 249, 0.92)';
-      exportCtx.fillRect(0, 0, EXPORT_WIDTH, 280);
-
-      exportCtx.fillStyle = '#475569';
-      exportCtx.font = '700 20px sans-serif';
-      exportCtx.fillText(kickerEl.textContent, 36, 56);
-
-      exportCtx.fillStyle = '#0f172a';
-      exportCtx.font = '800 42px sans-serif';
-      exportCtx.fillText(headlineEl.textContent.trim(), 36, 114);
-
-      exportCtx.fillStyle = '#334155';
-      exportCtx.font = '500 24px sans-serif';
-      exportCtx.fillText(subcopyEl.textContent, 36, 162);
-
-      // Bottom card
-      const cardY = EXPORT_HEIGHT - 150;
-      exportCtx.fillStyle = '#0f172a';
-      exportCtx.fillRect(34, cardY + 6, EXPORT_WIDTH - 64, 108);
-      exportCtx.fillStyle = '#ffffff';
-      exportCtx.fillRect(30, cardY, EXPORT_WIDTH - 60, 108);
-      exportCtx.strokeStyle = '#0f172a';
-      exportCtx.lineWidth = 3;
-      exportCtx.strokeRect(30, cardY, EXPORT_WIDTH - 60, 108);
-
-      exportCtx.fillStyle = '#0f172a';
-      exportCtx.font = '800 24px sans-serif';
-      exportCtx.fillText(cardTitleEl.textContent, 50, cardY + 42);
-
-      exportCtx.fillStyle = '#475569';
-      exportCtx.font = '600 20px sans-serif';
-      exportCtx.fillText(timeDisplayEl.textContent, 50, cardY + 78);
+      const startY = top + (((offsetY % cell) + cell) % cell) - cell;
+      for (let y = startY; y <= top + height + cell; y += cell) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
-    function pickSupportedMimeType() {
-      const candidates = [
+    // Draw yellow highlight bar behind text
+    function drawYellowHighlight(x, y, w, h, progress = 1, angleDeg = -1.2) {
+      const p = easeOutCubic(progress);
+      if (p <= 0) return;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((angleDeg * Math.PI) / 180);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(0, 0, w * p, h);
+      ctx.restore();
+    }
+
+    // Draw small yellow doodle sparks / arrow accent
+    function drawYellowSpark(cx, cy, scale = 1, p = 1) {
+      const s = easeOutCubic(p) * scale;
+      if (s <= 0.01) return;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(s, s);
+      ctx.strokeStyle = '#eab308';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      for (let i = -1; i <= 1; i++) {
+        ctx.save();
+        ctx.rotate(i * 0.48);
+        ctx.beginPath();
+        ctx.moveTo(0, -8);
+        ctx.lineTo(0, -24);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // Draw torn/cut-out monochrome card frame
+    function drawCutoutCard(x, y, w, h, title = '', subtitle = '', accent = 'none') {
+      ctx.save();
+      // Drop shadow
+      ctx.fillStyle = 'rgba(17, 19, 23, 0.14)';
+      ctx.fillRect(x + 6, y + 8, w, h);
+
+      // Dark rough border backing
+      ctx.fillStyle = '#181a1f';
+      ctx.fillRect(x - 4, y - 4, w + 8, h + 8);
+
+      // Crisp off-white card face
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x, y, w, h);
+
+      // Top bar inside card
+      ctx.fillStyle = '#23272f';
+      ctx.fillRect(x + 12, y + 12, w - 24, 22);
+
+      // Mini chart lines & bars inside card
+      ctx.strokeStyle = '#374151';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x + 28, y + h - 38);
+      ctx.lineTo(x + w * 0.35, y + h - 72);
+      ctx.lineTo(x + w * 0.62, y + h - 54);
+      ctx.lineTo(x + w - 32, y + h - 92);
+      ctx.stroke();
+
+      // Yellow trend arrow if requested
+      if (accent === 'yellow-arrow') {
+        ctx.strokeStyle = '#eab308';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(x + 34, y + h - 44);
+        ctx.lineTo(x + w - 36, y + h - 98);
+        ctx.stroke();
+      }
+
+      if (title) {
+        ctx.fillStyle = '#111317';
+        ctx.font = '800 22px sans-serif';
+        ctx.fillText(title, x + 18, y + 66);
+      }
+      if (subtitle) {
+        ctx.fillStyle = '#4b5563';
+        ctx.font = '600 17px sans-serif';
+        ctx.fillText(subtitle, x + 18, y + 92);
+      }
+      ctx.restore();
+    }
+
+    // Draw stylized marketer + AI robot / dashboard scene
+    function drawSceneIllustration(mode, t, enterP) {
+      const p = easeOutCubic(enterP);
+      if (p <= 0) return;
+
+      ctx.save();
+      ctx.translate(0, (1 - p) * 60);
+      ctx.globalAlpha = p;
+
+      if (mode === 'analyst') {
+        // 07-10s: Marketer thinking in front of charts & laptop
+        drawCutoutCard(110, 560, 500, 320, 'CAMPAIGN METRICS', 'CTR • ROAS • REACH', 'yellow-arrow');
+        // Person silhouette
+        ctx.fillStyle = '#1f242d';
+        ctx.beginPath();
+        ctx.arc(245, 790, 38, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(195, 830, 100, 150);
+        // Laptop
+        ctx.fillStyle = '#374151';
+        ctx.fillRect(295, 915, 150, 14);
+        ctx.fillRect(320, 845, 110, 70);
+      } else if (mode === 'charts') {
+        // 10-14s: Torn chart collage + yellow ring
+        drawCutoutCard(105, 220, 440, 210, 'ANALYTICS REPORT', 'Channel Comparison', 'yellow-arrow');
+        drawCutoutCard(140, 410, 230, 175, 'SHARE', '42% / 58%');
+        drawCutoutCard(380, 430, 235, 170, 'CONVERSIONS', '+Trend');
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.ellipse(515, 390, 54, 40, 0.25, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (mode === 'team') {
+        // 15-17s & 44-46s: Two team members reviewing dashboard
+        drawCutoutCard(95, 240, 530, 260, 'LIVE DASHBOARD', 'Multi-Channel Performance', 'yellow-arrow');
+        drawYellowSpark(565, 225, 1.1, p);
+        ctx.fillStyle = '#1f242d';
+        ctx.beginPath();
+        ctx.arc(235, 415, 28, 0, Math.PI * 2);
+        ctx.arc(465, 410, 30, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(195, 445, 80, 55);
+        ctx.fillRect(425, 442, 80, 58);
+      } else if (mode === 'sources') {
+        // 18-26s: Funnel & platform report cards (Meta Ads, Google Ads, Dashboards, Spreadsheets)
+        drawCutoutCard(85, 250, 550, 210, 'DATA PIPELINE', 'Raw Feeds → Filter → Output', 'yellow-arrow');
+        const cards = [
+          { y: 210, label: 'Meta Ads', d: 0.0 },
+          { y: 450, label: 'Google Ads', d: 0.15 },
+          { y: 690, label: 'Analytics Dashboards', d: 0.3 },
+          { y: 930, label: 'Spreadsheets', d: 0.45 }
+        ];
+        cards.forEach((c) => {
+          const cp = easeOutCubic(clamp01((p - c.d) / 0.55));
+          if (cp > 0) {
+            ctx.save();
+            ctx.translate((1 - cp) * 90, 0);
+            ctx.globalAlpha = cp;
+            drawCutoutCard(150, c.y, 420, 145, c.label, 'Campaign Telemetry');
+            ctx.restore();
+          }
+        });
+      } else if (mode === 'workflow') {
+        // 27-35s: AI Brain workflow & ready-to-share reports
+        drawCutoutCard(80, 260, 220, 340, 'SOURCES', 'DB • Sheets • Cloud');
+        drawCutoutCard(305, 340, 120, 130, 'AI', 'Core');
+        drawCutoutCard(435, 250, 215, 360, 'CLEAN REPORT', 'Auto-Generated', 'yellow-arrow');
+        // Connecting yellow lines
+        ctx.strokeStyle = '#eab308';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(300, 405);
+        ctx.lineTo(435, 405);
+        ctx.stroke();
+      } else if (mode === 'clock') {
+        // 37-40s: Paper stack + analog clock showing time saved
+        drawCutoutCard(85, 760, 360, 250, 'MANUAL STACK', 'Hours of Prep');
+        const cx = 535, cy = 720, r = 95;
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#181a1f';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Yellow speed sector
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.45)';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r - 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 0.65);
+        ctx.closePath();
+        ctx.fill();
+
+        // Clock hands
+        const angle = -Math.PI / 2 + t * 2.2;
+        ctx.strokeStyle = '#111317';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(angle) * 65, cy + Math.sin(angle) * 65);
+        ctx.stroke();
+      } else if (mode === 'robot-human') {
+        // 47-52s: Marketer with friendly AI robot & halo
+        drawCutoutCard(80, 740, 560, 320, 'HUMAN + AI COLLABORATION', 'Strategy + Automation', 'yellow-arrow');
+        // Halo above human
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.ellipse(235, 765, 48, 12, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Cute AI robot box
+        ctx.fillStyle = '#1f242d';
+        ctx.fillRect(425, 815, 110, 95);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(460, 855, 10, 0, Math.PI * 2);
+        ctx.arc(500, 855, 10, 0, Math.PI * 2);
+        ctx.fill();
+        drawYellowSpark(548, 800, 0.9, p);
+      } else if (mode === 'outro-card') {
+        // 53-56s: Instagram profile card (aleait_solutions)
+        drawCutoutCard(85, 220, 550, 440, 'aleait_solutions', '178 posts • 9k followers • 455 following');
+        ctx.fillStyle = '#2563eb';
+        ctx.fillRect(120, 545, 145, 52);
+        ctx.fillStyle = '#e5e7eb';
+        ctx.fillRect(280, 545, 155, 52);
+        ctx.fillRect(450, 545, 145, 52);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 20px sans-serif';
+        ctx.fillText('Follow', 162, 578);
+        ctx.fillStyle = '#111317';
+        ctx.fillText('Message', 318, 578);
+        ctx.fillText('Email', 498, 578);
+      } else if (mode === 'logo-end') {
+        // 57-60s: Brand logo (Aea) + contact details
+        ctx.save();
+        const lp = easeOutCubic(clamp01(p * 1.2));
+        ctx.fillStyle = '#5b78b8';
+        ctx.font = '900 132px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.globalAlpha = lp;
+        ctx.fillText('Aea', W / 2, 620);
+
+        ctx.fillStyle = '#374151';
+        ctx.font = '600 22px sans-serif';
+        ctx.fillText('+91-9784040359  |  +15204132627', W / 2, 710);
+        ctx.fillText('w w w . a l e a i t s o l u t i o n s . c o m', W / 2, 760);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    // Draw caption lines with optional yellow highlight box
+    function drawHeadlineBlock(lines, baseY, t) {
+      lines.forEach((item) => {
+        const p = segP(t, item.start, item.start + 0.45);
+        if (p <= 0) return;
+        const slideY = (1 - easeOutCubic(p)) * 22;
+        const y = item.y ?? baseY;
+
+        ctx.save();
+        ctx.globalAlpha = easeOutCubic(p);
+
+        if (item.hl) {
+          const hlP = segP(t, item.hlStart ?? item.start + 0.15, (item.hlStart ?? item.start + 0.15) + 0.35);
+          drawYellowHighlight(
+            item.hlX,
+            y - 44 + slideY,
+            item.hlW,
+            item.hlH ?? 56,
+            hlP,
+            item.tilt ?? -1
+          );
+        }
+
+        ctx.fillStyle = '#111317';
+        ctx.font = item.font || '800 44px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(item.text, item.x ?? 88, y + slideY);
+        ctx.restore();
+      });
+    }
+
+    // Master 60-second timeline renderer matching 02.mp4
+    function renderTimeline(t) {
+      const time = ((t % DURATION) + DURATION) % DURATION;
+
+      // Base clean off-white background
+      ctx.fillStyle = '#f6f6f6';
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle top/bottom vignette
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, 'rgba(235, 237, 240, 0.65)');
+      grad.addColorStop(0.5, 'rgba(246, 246, 246, 0)');
+      grad.addColorStop(1, 'rgba(225, 228, 232, 0.75)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Grid band placement shifts across scenes like 02.mp4
+      let gridY = 640;
+      if (time >= 11 && time < 27) gridY = 760;
+      else if (time >= 30 && time < 42) gridY = 480;
+      else if (time >= 42 && time < 53) gridY = 620;
+      else if (time >= 53) gridY = 820;
+
+      drawGridBand(gridY, 260, 0.25, time * 14, Math.sin(time * 0.7) * 18);
+
+      // 00s - 07s: Intro grid & play cursor
+      if (time < 7.2) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+        ctx.beginPath();
+        ctx.moveTo(335, 595);
+        ctx.lineTo(335, 685);
+        ctx.lineTo(405, 640);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        if (time > 4.8) {
+          const cp = easeOutCubic(segP(time, 4.8, 5.6));
+          ctx.save();
+          ctx.translate(lerp(560, 375, cp), lerp(680, 640, cp));
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#111317';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, 14, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // 07s - 10.5s: Welcome to AI in Industries - Episode 02: Marketing
+      if (time >= 6.8 && time < 10.8) {
+        drawSceneIllustration('analyst', time, segP(time, 7.2, 8.2));
+        drawHeadlineBlock([
+          { start: 6.9, x: 115, y: 405, font: '600 34px sans-serif', text: 'Welcome to' },
+          { start: 7.4, x: 115, y: 468, font: '900 54px sans-serif', text: 'AI in Industries' },
+          { start: 8.3, x: 115, y: 525, font: '700 38px sans-serif', text: 'Episode 02: Marketing', hl: true, hlStart: 9.2, hlX: 335, hlW: 215, hlH: 48 }
+        ], 420, time);
+      }
+
+      // 10.8s - 14.2s: Aaj dekhte hain kaise AI ne campaign reporting time ko
+      if (time >= 10.8 && time < 14.2) {
+        drawSceneIllustration('charts', time, segP(time, 10.8, 11.4));
+        drawHeadlineBlock([
+          { start: 10.9, x: 225, y: 695, font: '700 38px sans-serif', text: 'Aaj dekhte hain kaise' },
+          { start: 11.5, x: 225, y: 755, font: '900 48px sans-serif', text: 'AI ne campaign', hl: true, hlStart: 11.7, hlX: 220, hlW: 115, hlH: 56 },
+          { start: 12.4, x: 225, y: 810, font: '600 34px sans-serif', text: 'reporting time ko' }
+        ], 700, time);
+      }
+
+      // 14.2s - 15.3s: 80% tak reduce kiya
+      if (time >= 14.2 && time < 15.3) {
+        drawHeadlineBlock([
+          { start: 14.2, x: 215, y: 650, font: '900 68px sans-serif', text: '80%', hl: true, hlStart: 14.2, hlX: 205, hlW: 180, hlH: 76 },
+          { start: 14.4, x: 215, y: 715, font: '700 42px sans-serif', text: 'tak reduce kiya' }
+        ], 650, time);
+      }
+
+      // 15.3s - 17.8s: Marketing teams ko har campaign ke baad
+      if (time >= 15.3 && time < 17.8) {
+        drawSceneIllustration('team', time, segP(time, 15.3, 15.9));
+        drawHeadlineBlock([
+          { start: 15.4, x: 95, y: 590, font: '800 46px sans-serif', text: 'Marketing teams' },
+          { start: 15.9, x: 95, y: 645, font: '700 38px sans-serif', text: 'ko har campaign', hl: true, hlStart: 16.3, hlX: 225, hlW: 235, hlH: 52 },
+          { start: 16.7, x: 95, y: 700, font: '700 38px sans-serif', text: 'ke baad' }
+        ], 590, time);
+      }
+
+      // 17.8s - 20.0s: alag-alag platforms se data nikalna
+      if (time >= 17.8 && time < 20.0) {
+        drawSceneIllustration('sources', time, segP(time, 17.8, 18.4));
+        drawHeadlineBlock([
+          { start: 17.9, x: 215, y: 695, font: '700 38px sans-serif', text: 'alag-alag platforms se' },
+          { start: 18.5, x: 215, y: 755, font: '900 48px sans-serif', text: 'data nikalna', hl: true, hlStart: 18.7, hlX: 210, hlW: 165, hlH: 56 }
+        ], 695, time);
+      }
+
+      // 20.0s - 26.8s: Meta Ads, Google Ads, Dashboards, Spreadsheets + manually data collect karna time-consuming
+      if (time >= 20.0 && time < 26.8) {
+        drawSceneIllustration('sources', time, 1);
+        if (time >= 23.6) {
+          drawHeadlineBlock([
+            { start: 23.6, x: 105, y: 235, font: '700 38px sans-serif', text: 'sab jagah se', hl: true, hlStart: 23.7, hlX: 100, hlW: 115, hlH: 48 },
+            { start: 24.2, x: 105, y: 298, font: '900 50px sans-serif', text: 'manually data', hl: true, hlStart: 24.4, hlX: 100, hlW: 340, hlH: 58 },
+            { start: 25.0, x: 105, y: 356, font: '700 38px sans-serif', text: 'collect karna' },
+            { start: 25.6, x: 105, y: 412, font: '800 42px sans-serif', text: 'time-consuming tha' }
+          ], 235, time);
+        }
+      }
+
+      // 26.8s - 30.0s: Phir AI ne reporting workflow ko automate karna start kiya
+      if (time >= 26.8 && time < 30.0) {
+        drawSceneIllustration('workflow', time, segP(time, 26.8, 27.5));
+        drawHeadlineBlock([
+          { start: 27.0, x: 95, y: 705, font: '700 38px sans-serif', text: 'Phir AI ne' },
+          { start: 27.5, x: 95, y: 765, font: '900 48px sans-serif', text: 'reporting workflow', hl: true, hlStart: 27.7, hlX: 90, hlW: 455, hlH: 56 },
+          { start: 28.3, x: 95, y: 820, font: '700 36px sans-serif', text: 'ko automate karna start kiya' }
+        ], 705, time);
+      }
+
+      // 30.0s - 33.8s: AI automatically data collect karta hai usse clean karta hai
+      if (time >= 30.0 && time < 33.8) {
+        drawSceneIllustration('workflow', time, segP(time, 30.0, 30.7));
+        drawHeadlineBlock([
+          { start: 30.2, x: 85, y: 315, font: '900 46px sans-serif', text: 'AI automatically', hl: true, hlStart: 30.3, hlX: 80, hlW: 165, hlH: 54 },
+          { start: 31.1, x: 85, y: 372, font: '800 42px sans-serif', text: 'data collect karta hai', hl: true, hlStart: 31.3, hlX: 80, hlW: 215, hlH: 50 },
+          { start: 32.0, x: 85, y: 428, font: '700 38px sans-serif', text: 'usse clean karta hai' }
+        ], 315, time);
+      }
+
+      // 33.8s - 35.8s: aur ready-to-share reports generate karta hai
+      if (time >= 33.8 && time < 35.8) {
+        drawSceneIllustration('workflow', time, segP(time, 33.8, 34.4));
+        drawHeadlineBlock([
+          { start: 33.9, x: 105, y: 735, font: '700 38px sans-serif', text: 'aur ready-to-share', hl: true, hlStart: 34.2, hlX: 185, hlW: 410, hlH: 52 },
+          { start: 34.7, x: 105, y: 790, font: '700 36px sans-serif', text: 'reports generate karta hai' }
+        ], 735, time);
+      }
+
+      // 35.8s - 37.0s: Result?
+      if (time >= 35.8 && time < 37.0) {
+        drawHeadlineBlock([
+          { start: 35.9, x: 245, y: 655, font: '900 54px sans-serif', text: 'Result?', hl: true, hlStart: 35.9, hlX: 238, hlW: 235, hlH: 64 }
+        ], 655, time);
+      }
+
+      // 37.0s - 40.8s: Reporting ka kaam jo pehle hours leta tha, ab woh kaafi faster ho gaya
+      if (time >= 37.0 && time < 40.8) {
+        drawSceneIllustration('clock', time, segP(time, 37.0, 37.7));
+        drawHeadlineBlock([
+          { start: 37.1, x: 85, y: 270, font: '700 36px sans-serif', text: 'Reporting ka kaam jo' },
+          { start: 37.7, x: 85, y: 330, font: '900 50px sans-serif', text: 'pehle hours', hl: true, hlStart: 37.9, hlX: 80, hlW: 325, hlH: 58 },
+          { start: 38.4, x: 85, y: 385, font: '700 36px sans-serif', text: 'leta tha, ab woh kaafi' },
+          { start: 39.1, x: 85, y: 442, font: '800 42px sans-serif', text: 'faster ho gaya' }
+        ], 270, time);
+      }
+
+      // 40.8s - 42.2s: up to 80%
+      if (time >= 40.8 && time < 42.2) {
+        drawHeadlineBlock([
+          { start: 40.8, x: 230, y: 625, font: '700 38px sans-serif', text: 'up to' },
+          { start: 41.0, x: 230, y: 695, font: '900 68px sans-serif', text: '80%', hl: true, hlStart: 41.0, hlX: 222, hlW: 195, hlH: 76 }
+        ], 625, time);
+      }
+
+      // 42.2s - 46.8s: Ab team ka zyada time campaign optimization aur strategy mein lagta hai
+      if (time >= 42.2 && time < 46.8) {
+        drawSceneIllustration('team', time, segP(time, 43.8, 44.5));
+        drawHeadlineBlock([
+          { start: 42.4, x: 95, y: 245, font: '700 36px sans-serif', text: 'Ab team ka zyada time' },
+          { start: 43.0, x: 95, y: 300, font: '800 40px sans-serif', text: 'campaign optimization', hl: true, hlStart: 44.7, hlX: 90, hlW: 245, hlH: 52 },
+          { start: 45.2, x: 95, y: 356, font: '800 40px sans-serif', text: 'aur strategy mein lagta hai' }
+        ], 245, time);
+      }
+
+      // 46.8s - 49.0s: AI marketers ko replace nahi karta
+      if (time >= 46.8 && time < 49.0) {
+        drawSceneIllustration('robot-human', time, segP(time, 46.8, 47.5));
+        drawHeadlineBlock([
+          { start: 47.0, x: 105, y: 545, font: '900 48px sans-serif', text: 'AI marketers ko', hl: true, hlStart: 47.2, hlX: 100, hlW: 455, hlH: 58 },
+          { start: 47.8, x: 105, y: 602, font: '800 42px sans-serif', text: 'replace nahi karta' }
+        ], 545, time);
+      }
+
+      // 49.0s - 52.8s: AI repetitive work hata kar unhe better decisions lene ke liye time deta hai
+      if (time >= 49.0 && time < 52.8) {
+        drawSceneIllustration('robot-human', time, segP(time, 49.0, 49.6));
+        drawHeadlineBlock([
+          { start: 49.1, x: 85, y: 265, font: '900 46px sans-serif', text: 'AI repetitive', hl: true, hlStart: 49.3, hlX: 80, hlW: 365, hlH: 56 },
+          { start: 49.8, x: 85, y: 322, font: '800 40px sans-serif', text: 'work hata kar' },
+          { start: 50.6, x: 85, y: 382, font: '800 40px sans-serif', text: 'unhe better decisions', hl: true, hlStart: 50.9, hlX: 80, hlW: 245, hlH: 52 },
+          { start: 51.4, x: 85, y: 438, font: '700 36px sans-serif', text: 'lene ke liye time deta hai' }
+        ], 265, time);
+      }
+
+      // 52.8s - 56.8s: Outro profile card (aleait_solutions) + for the next episode of AI in Industries
+      if (time >= 52.8 && time < 56.8) {
+        drawSceneIllustration('outro-card', time, segP(time, 53.0, 53.8));
+        drawHeadlineBlock([
+          { start: 54.6, x: 115, y: 745, font: '700 36px sans-serif', text: 'for the next episode of' },
+          { start: 55.2, x: 115, y: 805, font: '900 46px sans-serif', text: 'AI in Industries', hl: true, hlStart: 55.3, hlX: 110, hlW: 465, hlH: 56 }
+        ], 745, time);
+      }
+
+      // 56.8s - 60.0s: Final logo (Aea) & contact details
+      if (time >= 56.8) {
+        drawSceneIllustration('logo-end', time, segP(time, 56.8, 57.6));
+      }
+
+      // Subtle timeline progress bar at bottom edge
+      ctx.fillStyle = 'rgba(17, 19, 23, 0.12)';
+      ctx.fillRect(0, H - 8, W, 8);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(0, H - 8, W * (time / DURATION), 8);
+    }
+
+    // Animation & Export loop
+    let simTime = 0;
+    let isPlaying = true;
+    let lastTs = performance.now();
+
+    let mediaRecorder = null;
+    let chunks = [];
+    let isExporting = false;
+    let exportTimeout = null;
+
+    function pickMimeType() {
+      const types = [
         'video/webm;codecs=vp9',
         'video/webm;codecs=vp8',
         'video/webm',
         'video/mp4'
       ];
-      return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || '';
+      return types.find((m) => MediaRecorder.isTypeSupported(m)) || '';
     }
 
     function startExport() {
       if (isExporting || typeof MediaRecorder === 'undefined') {
-        statusText.textContent = 'MediaRecorder is not supported in this browser.';
+        statusEl.textContent = 'MediaRecorder is not supported in this browser.';
         return;
       }
 
       simTime = 0;
-      recordedChunks = [];
+      isPlaying = true;
+      btnPlay.textContent = 'Pause';
+      chunks = [];
       isExporting = true;
       btnExport.disabled = true;
       btnStop.disabled = false;
 
-      const stream = exportCanvas.captureStream(FPS);
-      const mimeType = pickSupportedMimeType();
+      const stream = canvas.captureStream(FPS);
+      const mimeType = pickMimeType();
       mediaRecorder = mimeType
-        ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 5_000_000 })
-        : new MediaRecorder(stream, { videoBitsPerSecond: 5_000_000 });
+        ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 6_000_000 })
+        : new MediaRecorder(stream, { videoBitsPerSecond: 6_000_000 });
 
       mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        if (e.data && e.data.size > 0) chunks.push(e.data);
       };
 
       mediaRecorder.onstop = () => {
-        clearTimeout(exportTimerId);
+        clearTimeout(exportTimeout);
         isExporting = false;
         btnExport.disabled = false;
         btnStop.disabled = true;
 
-        if (!recordedChunks.length) {
-          statusText.textContent = 'Export stopped with no recorded frames.';
+        if (!chunks.length) {
+          statusEl.textContent = 'Export stopped with no recorded data.';
           return;
         }
 
-        const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'video/webm' });
+        const blob = new Blob(chunks, { type: mediaRecorder.mimeType || 'video/webm' });
         const ext = (mediaRecorder.mimeType || '').includes('mp4') ? 'mp4' : 'webm';
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `dhaka-3d-motion-60s.${ext}`;
+        a.download = `ai-in-industries-ep02-60s.${ext}`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
-        statusText.textContent = `Exported dhaka-3d-motion-60s.${ext}`;
+        statusEl.textContent = `Downloaded ai-in-industries-ep02-60s.${ext}`;
       };
 
       mediaRecorder.start(250);
-      statusText.textContent = 'Recording 60s video... (Click "Stop Export" anytime to finish early)';
+      statusEl.textContent = 'Recording 60.0s video... Click "Stop & Save" anytime.';
 
-      exportTimerId = setTimeout(() => {
+      exportTimeout = setTimeout(() => {
         if (mediaRecorder && mediaRecorder.state !== 'inactive') {
           mediaRecorder.stop();
         }
-      }, TOTAL_DURATION * 1000);
+      }, DURATION * 1000);
     }
+
+    btnPlay.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      btnPlay.textContent = isPlaying ? 'Pause' : 'Play';
+      lastTs = performance.now();
+    });
+
+    btnRestart.addEventListener('click', () => {
+      simTime = 0;
+      lastTs = performance.now();
+      renderTimeline(0);
+      statusEl.textContent = 'Restarted at 00.0s';
+    });
 
     btnExport.addEventListener('click', startExport);
 
@@ -737,27 +726,25 @@
       }
     });
 
-    btnRestart.addEventListener('click', () => {
-      simTime = 0;
-      currentBeatIdx = -1;
-      statusText.textContent = 'Restarted from 00.0s.';
-    });
+    function loop(now) {
+      const dt = Math.min(0.1, (now - lastTs) / 1000);
+      lastTs = now;
 
-    function animate(now) {
-      requestAnimationFrame(animate);
-      const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
-      lastFrameTime = now;
-      simTime += dt;
-
-      updateScene(simTime);
-      renderer.render(scene, camera);
-
-      if (isExporting) {
-        drawExportFrame();
+      if (isPlaying) {
+        simTime += dt;
+        if (!isExporting) {
+          simTime = simTime % DURATION;
+        } else if (simTime >= DURATION) {
+          simTime = DURATION;
+        }
       }
+
+      renderTimeline(simTime);
+      requestAnimationFrame(loop);
     }
 
-    requestAnimationFrame(animate);
+    renderTimeline(0);
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
