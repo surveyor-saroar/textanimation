@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI in Industries - 7 Motion Scenes (Full Sequence + Cycle + Chip Morph)</title>
+  <title>AI in Industries - 8 Motion Scenes (Off-White Gradient + Scene 8 Safe Morph)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -16,7 +16,8 @@
 
     :root {
       --bg-base: #f7f7f5;
-      --grid-line: rgba(17, 24, 39, 0.065);
+      --bg-center: #ffffff;
+      --grid-line: rgba(17, 24, 39, 0.055);
       --ink: #111318;
       --muted: #4b5563;
       --yellow: #facc15;
@@ -32,25 +33,31 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
-    /* Fullscreen Light Graph Grid */
-    .grid-canvas {
+    /* Unified Off-White + Soft Center Gradient + Subtle Graph Grid across ALL scenes */
+    .unified-bg {
       position: fixed;
-      inset: -40px;
+      inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-color: var(--bg-base);
+      background:
+        radial-gradient(circle at 50% 50%, var(--bg-center) 0%, rgba(247, 247, 245, 0.72) 48%, #ecece7 100%);
+    }
+
+    .unified-bg::after {
+      content: "";
+      position: absolute;
+      inset: -40px;
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to right, rgba(17, 24, 39, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17, 24, 39, 0.03) 1px, transparent 1px);
-      background-size: 40px 40px, 40px 40px, 10px 10px, 10px 10px;
-      animation: gridDrift 16s linear infinite;
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.55;
+      animation: gridDrift 18s linear infinite;
     }
 
     @keyframes gridDrift {
       0% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(-14px, 14px, 0); }
+      50% { transform: translate3d(-12px, 12px, 0); }
       100% { transform: translate3d(0, 0, 0); }
     }
 
@@ -135,14 +142,8 @@
       transform: scaleX(1);
     }
 
-    /* =====================================================================
-       SCENE 1: Kinetic Typography
-       ===================================================================== */
-    .s1-box {
-      text-align: center;
-      max-width: 860px;
-    }
-
+    /* SCENE 1: Kinetic Typography */
+    .s1-box { text-align: center; max-width: 860px; }
     .s1-welcome {
       font-family: 'Caveat', cursive;
       font-size: clamp(2.5rem, 5vw, 4rem);
@@ -150,7 +151,6 @@
       opacity: 0;
       transform: translateX(-40px);
     }
-
     .s1-main {
       font-size: clamp(2.8rem, 7.2vw, 5.8rem);
       font-weight: 900;
@@ -160,88 +160,31 @@
       opacity: 0;
       transform: scale(0.72);
     }
-
     .s1-sub {
       font-size: clamp(1.35rem, 3.2vw, 2.3rem);
       font-weight: 800;
       opacity: 0;
       transform: translateY(24px);
     }
+    .scene.active .s1-welcome { animation: kineticSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
+    .scene.active .s1-main { animation: kineticPopScale 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards; }
+    .scene.active .s1-sub { animation: kineticRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards; }
 
-    .scene.active .s1-welcome {
-      animation: kineticSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-    }
+    @keyframes kineticSlideIn { to { opacity: 1; transform: translateX(0); } }
+    @keyframes kineticPopScale { to { opacity: 1; transform: scale(1); } }
+    @keyframes kineticRise { to { opacity: 1; transform: translateY(0); } }
 
-    .scene.active .s1-main {
-      animation: kineticPopScale 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
-    }
-
-    .scene.active .s1-sub {
-      animation: kineticRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
-    }
-
-    @keyframes kineticSlideIn {
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes kineticPopScale {
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    @keyframes kineticRise {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =====================================================================
-       SCENE 2: Shape / Icon Morphing ("person" -> Person Icon)
-       ===================================================================== */
-    .s2-morph-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      text-align: center;
-    }
-
-    .morph-box {
-      position: relative;
-      width: 280px;
-      height: 150px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .morph-word {
-      position: absolute;
-      font-size: clamp(3.2rem, 6.5vw, 4.8rem);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      color: var(--ink);
-    }
-
+    /* SCENE 2: Shape / Icon Morphing ("person" -> Person Icon) */
+    .s2-morph-stage { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+    .morph-box { position: relative; width: 280px; height: 150px; display: flex; align-items: center; justify-content: center; }
+    .morph-word { position: absolute; font-size: clamp(3.2rem, 6.5vw, 4.8rem); font-weight: 900; letter-spacing: -0.04em; color: var(--ink); }
     .morph-icon {
-      position: absolute;
-      width: 118px;
-      height: 118px;
-      background: var(--yellow);
-      border: 3px solid var(--ink);
-      box-shadow: 6px 6px 0px var(--ink);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transform: scale(0.2) rotate(-25deg);
+      position: absolute; width: 118px; height: 118px; background: var(--yellow);
+      border: 3px solid var(--ink); box-shadow: 6px 6px 0px var(--ink); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.2) rotate(-25deg);
     }
-
-    .scene.active .morph-word {
-      animation: wordToIconMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards;
-    }
-
-    .scene.active .morph-icon {
-      animation: iconFromWordMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards;
-    }
+    .scene.active .morph-word { animation: wordToIconMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards; }
+    .scene.active .morph-icon { animation: iconFromWordMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards; }
 
     @keyframes wordToIconMorph {
       0%   { opacity: 1; transform: scale(1) skewX(0deg); filter: blur(0px); }
@@ -258,521 +201,328 @@
       72%     { opacity: 1; transform: scale(1) rotate(0deg); border-radius: 50%; }
       86%, 100% { opacity: 0; transform: scale(0.2) rotate(25deg); border-radius: 18px; }
     }
+    .s2-caption { font-size: clamp(1.5rem, 3.6vw, 2.5rem); font-weight: 800; max-width: 720px; }
 
-    .s2-caption {
-      font-size: clamp(1.5rem, 3.6vw, 2.5rem);
-      font-weight: 800;
-      max-width: 720px;
-    }
-
-    /* =====================================================================
-       SCENE 3: 15/15 Grey Card Inset
-       ===================================================================== */
-    .s3-stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-    }
-
-    .s3-running-text {
-      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
-      font-weight: 900;
-      text-align: center;
-    }
-
-    .scene.active .s3-running-text {
-      animation: diveInto15Card 1.1s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0.45s forwards;
-    }
-
+    /* SCENE 3: 15/15 Grey Card Inset */
+    .s3-stage { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+    .s3-running-text { font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-weight: 900; text-align: center; }
+    .scene.active .s3-running-text { animation: diveInto15Card 1.1s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0.45s forwards; }
     @keyframes diveInto15Card {
       0%   { opacity: 1; transform: translateY(0) scale(1); }
       100% { opacity: 0; transform: translateY(90px) scale(0.18); }
     }
-
     .card-15-15 {
-      position: relative;
-      width: min(72vw, 310px);
-      height: min(72vw, 310px);
-      aspect-ratio: 15 / 15;
+      position: relative; width: min(72vw, 310px); height: min(72vw, 310px); aspect-ratio: 15 / 15;
       background: linear-gradient(145deg, #d1d5db 0%, #9ca3af 100%);
-      border: 3px solid var(--ink);
-      border-radius: 20px;
-      box-shadow: 9px 9px 0px var(--ink);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px;
-      opacity: 0;
-      transform: scale(0.55);
+      border: 3px solid var(--ink); border-radius: 20px; box-shadow: 9px 9px 0px var(--ink);
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 16px;
+      opacity: 0; transform: scale(0.55);
     }
-
-    .scene.active .card-15-15 {
-      animation: suddenCard15 0.35s cubic-bezier(0.16, 1, 0.3, 1) 1.25s forwards;
-    }
-
-    @keyframes suddenCard15 {
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .card-15-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-    }
-
-    .card-15-tag {
-      background: var(--yellow);
-      border: 1.5px solid var(--ink);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
+    .scene.active .card-15-15 { animation: suddenCard15 0.35s cubic-bezier(0.16, 1, 0.3, 1) 1.25s forwards; }
+    @keyframes suddenCard15 { to { opacity: 1; transform: scale(1); } }
+    .card-15-header { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 900; letter-spacing: 0.06em; }
+    .card-15-tag { background: var(--yellow); border: 1.5px solid var(--ink); padding: 2px 8px; border-radius: 999px; }
     .card-15-inner-label {
-      text-align: center;
-      font-size: 15px;
-      font-weight: 900;
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid var(--ink);
-      padding: 6px 14px;
-      border-radius: 999px;
-      align-self: center;
-      opacity: 0;
-      transform: scale(0.4);
+      text-align: center; font-size: 15px; font-weight: 900; background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--ink); padding: 6px 14px; border-radius: 999px; align-self: center;
+      opacity: 0; transform: scale(0.4);
     }
+    .scene.active .card-15-inner-label { animation: innerChipPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s forwards; }
+    @keyframes innerChipPop { to { opacity: 1; transform: scale(1); } }
 
-    .scene.active .card-15-inner-label {
-      animation: innerChipPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s forwards;
-    }
-
-    @keyframes innerChipPop {
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    /* =====================================================================
-       SCENE 4: Explainer Motion Graphics (80% Time Saved)
-       ===================================================================== */
-    .s4-explainer {
-      width: min(92vw, 760px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      text-align: center;
-    }
-
-    .s4-stat {
-      font-size: clamp(4.2rem, 12vw, 8.2rem);
-      font-weight: 900;
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-    }
-
-    .s4-desc {
-      font-size: clamp(1.35rem, 3vw, 2.1rem);
-      font-weight: 800;
-      color: var(--ink);
-    }
-
+    /* SCENE 4: Explainer Motion Graphics */
+    .s4-explainer { width: min(92vw, 760px); display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+    .s4-stat { font-size: clamp(4.2rem, 12vw, 8.2rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; }
+    .s4-desc { font-size: clamp(1.35rem, 3vw, 2.1rem); font-weight: 800; color: var(--ink); }
     .explainer-bars {
-      width: 100%;
-      max-width: 560px;
-      background: #ffffff;
-      border: 2.5px solid var(--ink);
-      box-shadow: 6px 6px 0px var(--ink);
-      border-radius: 14px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      text-align: left;
+      width: 100%; max-width: 560px; background: #ffffff; border: 2.5px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink); border-radius: 14px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 14px; text-align: left;
     }
+    .bar-row { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800; }
+    .bar-track { width: 100%; height: 16px; background: #e5e7eb; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+    .bar-fill-manual { height: 100%; width: 100%; background: #374151; }
+    .bar-fill-ai { height: 100%; width: 100%; background: var(--yellow); transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s; }
+    .scene.active .bar-fill-ai { width: 20%; }
 
-    .bar-row {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 16px;
-      background: #e5e7eb;
-      border: 1.5px solid var(--ink);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill-manual {
-      height: 100%;
-      width: 100%;
-      background: #374151;
-    }
-
-    .bar-fill-ai {
-      height: 100%;
-      width: 100%;
-      background: var(--yellow);
-      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
-    }
-
-    .scene.active .bar-fill-ai {
-      width: 20%;
-    }
-
-    /* =====================================================================
-       SCENE 5: Workflow Text Motion + Round 3/3 Card
-       ===================================================================== */
-    .s5-round-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      text-align: center;
-    }
-
-    .s5-workflow-header {
-      position: relative;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .s5-workflow-word {
-      position: absolute;
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
+    /* SCENE 5: Workflow + Round 3/3 Card */
+    .s5-round-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+    .s5-workflow-header { position: relative; height: 68px; display: flex; align-items: center; justify-content: center; }
+    .s5-workflow-word { position: absolute; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900; white-space: nowrap; }
     .s5-workflow-badge {
-      position: absolute;
-      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
-      font-weight: 900;
-      background: var(--yellow);
-      border: 2.5px solid var(--ink);
-      box-shadow: 4px 4px 0px var(--ink);
-      padding: 6px 18px;
-      border-radius: 999px;
-      white-space: nowrap;
-      opacity: 0;
-      transform: scale(0.25);
+      position: absolute; font-size: clamp(1.35rem, 2.8vw, 1.9rem); font-weight: 900; background: var(--yellow);
+      border: 2.5px solid var(--ink); box-shadow: 4px 4px 0px var(--ink); padding: 6px 18px; border-radius: 999px;
+      white-space: nowrap; opacity: 0; transform: scale(0.25);
     }
-
-    .scene.active .s5-workflow-word {
-      animation: wordToIconMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards;
-    }
-
-    .scene.active .s5-workflow-badge {
-      animation: badgeMorphIn 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards;
-    }
-
+    .scene.active .s5-workflow-word { animation: wordToIconMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards; }
+    .scene.active .s5-workflow-badge { animation: badgeMorphIn 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards; }
     @keyframes badgeMorphIn {
       0%, 34% { opacity: 0; transform: scale(0.25) rotate(-10deg); }
       48%     { opacity: 1; transform: scale(1.08) rotate(0deg); }
       74%     { opacity: 1; transform: scale(1) rotate(0deg); }
       88%, 100% { opacity: 0; transform: scale(0.25) rotate(10deg); }
     }
-
     .round-card-3-3 {
-      position: relative;
-      width: min(74vw, 310px);
-      height: min(74vw, 310px);
-      aspect-ratio: 3 / 3;
-      border-radius: 50%;
-      background: #1da1f2;
-      border: 4px solid var(--ink);
-      box-shadow: 9px 9px 0px var(--ink);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: scale(0.82);
-      opacity: 0;
+      position: relative; width: min(74vw, 310px); height: min(74vw, 310px); aspect-ratio: 3 / 3;
+      border-radius: 50%; background: #1da1f2; border: 4px solid var(--ink); box-shadow: 9px 9px 0px var(--ink);
+      overflow: hidden; display: flex; align-items: center; justify-content: center; transform: scale(0.82); opacity: 0;
     }
-
-    .scene.active .round-card-3-3 {
-      animation: round33Pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s forwards;
-    }
-
-    @keyframes round33Pop {
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .cycle-ref-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .scene.active .round-card-3-3 { animation: round33Pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s forwards; }
+    @keyframes round33Pop { to { opacity: 1; transform: scale(1); } }
+    .cycle-ref-video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .round-card-label {
-      position: absolute;
-      top: 18px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: var(--yellow);
-      color: var(--ink);
-      border: 1.5px solid var(--ink);
-      padding: 3px 10px;
-      border-radius: 999px;
-      z-index: 4;
+      position: absolute; top: 18px; font-size: 11px; font-weight: 900; letter-spacing: 0.08em;
+      text-transform: uppercase; background: var(--yellow); color: var(--ink);
+      border: 1.5px solid var(--ink); padding: 3px 10px; border-radius: 999px; z-index: 4;
     }
+    .s5-sub { font-size: clamp(1.3rem, 3vw, 2.1rem); font-weight: 800; }
 
-    .s5-sub {
-      font-size: clamp(1.3rem, 3vw, 2.1rem);
-      font-weight: 800;
-    }
-
-    /* =====================================================================
-       SCENE 6: Square Cycle Card Morph (Text -> Square Cycle -> 5s -> Text)
-       ===================================================================== */
-    .s6-morph-stage {
-      position: relative;
-      width: min(88vw, 480px);
-      height: min(88vw, 480px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .s6-initial-text {
-      position: absolute;
-      font-size: clamp(2.3rem, 6.5vw, 4.2rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      text-align: center;
-      color: var(--ink);
-      z-index: 4;
-    }
-
-    .scene.active .s6-initial-text {
-      animation: textToCardOut 1.1s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0s forwards;
-    }
-
+    /* SCENE 6: Square Cycle Card Morph */
+    .s6-morph-stage { position: relative; width: min(88vw, 480px); height: min(88vw, 480px); display: flex; align-items: center; justify-content: center; }
+    .s6-initial-text { position: absolute; font-size: clamp(2.3rem, 6.5vw, 4.2rem); font-weight: 900; letter-spacing: -0.03em; text-align: center; color: var(--ink); z-index: 4; }
+    .scene.active .s6-initial-text { animation: textToCardOut 1.1s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0s forwards; }
     @keyframes textToCardOut {
       0%   { opacity: 1; transform: scale(1) skewX(0deg); filter: blur(0px); }
       65%  { opacity: 1; transform: scale(1.12) skewX(-8deg); filter: blur(1px); }
       100% { opacity: 0; transform: scale(0.25) skewX(14deg); filter: blur(8px); visibility: hidden; }
     }
-
     .s6-square-card {
-      position: relative;
-      width: min(74vw, 330px);
-      height: min(74vw, 330px);
-      aspect-ratio: 1 / 1;
-      border-radius: 24px;
-      border: 3.5px solid var(--ink);
-      box-shadow: 9px 9px 0px var(--ink);
-      background: #1da1f2;
-      overflow: hidden;
-      opacity: 0;
-      transform: scale(1.45);
-      z-index: 3;
+      position: relative; width: min(74vw, 330px); height: min(74vw, 330px); aspect-ratio: 1 / 1;
+      border-radius: 24px; border: 3.5px solid var(--ink); box-shadow: 9px 9px 0px var(--ink);
+      background: #1da1f2; overflow: hidden; opacity: 0; transform: scale(1.45); z-index: 3;
     }
-
     .scene.active .s6-square-card {
       animation:
         cardShrinkIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards,
         cardMorphBackAt5s 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55) 5.0s forwards;
     }
-
-    @keyframes cardShrinkIn {
-      0%   { opacity: 0; transform: scale(1.45); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
+    @keyframes cardShrinkIn { 0% { opacity: 0; transform: scale(1.45); } 100% { opacity: 1; transform: scale(1); } }
     @keyframes cardMorphBackAt5s {
       0%   { opacity: 1; transform: scale(1) rotate(0deg); border-radius: 24px; filter: blur(0px); }
       100% { opacity: 0; transform: scale(0.25) rotate(-8deg); border-radius: 999px; filter: blur(8px); visibility: hidden; }
     }
-
     .s6-final-text {
-      position: absolute;
-      font-size: clamp(2.2rem, 6.2vw, 3.8rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      text-align: center;
-      color: var(--ink);
-      opacity: 0;
-      transform: scale(0.35);
-      filter: blur(8px);
-      z-index: 5;
+      position: absolute; font-size: clamp(2.2rem, 6.2vw, 3.8rem); font-weight: 900; letter-spacing: -0.03em;
+      text-align: center; color: var(--ink); opacity: 0; transform: scale(0.35); filter: blur(8px); z-index: 5;
     }
+    .scene.active .s6-final-text { animation: cycleToTextIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 5.1s forwards; }
+    @keyframes cycleToTextIn { 0% { opacity: 0; transform: scale(0.35); filter: blur(8px); } 100% { opacity: 1; transform: scale(1); filter: blur(0px); } }
 
-    .scene.active .s6-final-text {
-      animation: cycleToTextIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 5.1s forwards;
-    }
-
-    @keyframes cycleToTextIn {
-      0%   { opacity: 0; transform: scale(0.35); filter: blur(8px); }
-      100% { opacity: 1; transform: scale(1); filter: blur(0px); }
-    }
-
-    /* =====================================================================
-       SCENE 7: NEW COBALT CHIP -> "m" -> DOT MORPH SCENE (From video_1.mp4)
-       ===================================================================== */
-    .s7-chip-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
-      text-align: center;
-    }
-
+    /* SCENE 7: Cobalt Chip -> "m" -> Dot Morph */
+    .s7-chip-stage { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
     .cobalt-chip-card {
-      position: relative;
-      width: min(74vw, 320px);
-      height: min(74vw, 320px);
-      aspect-ratio: 1 / 1;
-      border-radius: 28px;
-      background: var(--cobalt);
-      border: 3.5px solid var(--ink);
-      box-shadow: 9px 9px 0px var(--ink);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative; width: min(74vw, 320px); height: min(74vw, 320px); aspect-ratio: 1 / 1;
+      border-radius: 28px; background: var(--cobalt); border: 3.5px solid var(--ink); box-shadow: 9px 9px 0px var(--ink);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
-
-    /* Subtle circuit trace lines inside the cobalt card */
-    .circuit-bg-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.35;
-      pointer-events: none;
-    }
-
-    /* Morphing white core: Chip -> "m" -> Dot -> Chip */
+    .circuit-bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.35; pointer-events: none; }
     .chip-morph-core {
-      position: relative;
-      z-index: 3;
-      width: 126px;
-      height: 126px;
-      background: #f8fafc;
-      border-radius: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative; z-index: 3; width: 126px; height: 126px; background: #f8fafc;
+      border-radius: 22px; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
     }
-
-    .scene.active .chip-morph-core {
-      animation: chipToMToDotMorph 5.6s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s infinite;
-    }
-
+    .scene.active .chip-morph-core { animation: chipToMToDotMorph 5.6s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s infinite; }
     @keyframes chipToMToDotMorph {
       0%, 18%  { width: 126px; height: 126px; border-radius: 22px; transform: scale(1) rotate(0deg); }
       32%, 48% { width: 112px; height: 112px; border-radius: 20px; transform: scale(1.06) rotate(0deg); }
       60%, 74% { width: 68px;  height: 68px;  border-radius: 50%;  transform: scale(0.92) rotate(90deg); }
       88%, 100%{ width: 126px; height: 126px; border-radius: 22px; transform: scale(1) rotate(0deg); }
     }
-
-    /* Chip pins */
-    .chip-pins {
-      position: absolute;
-      inset: -14px;
-      pointer-events: none;
-    }
-
-    .scene.active .chip-pins {
-      animation: pinsFadeMorph 5.6s ease 0.2s infinite;
-    }
-
+    .chip-pins { position: absolute; inset: -14px; pointer-events: none; }
+    .scene.active .chip-pins { animation: pinsFadeMorph 5.6s ease 0.2s infinite; }
     @keyframes pinsFadeMorph {
       0%, 16%  { opacity: 1; transform: scale(1); }
       26%, 78% { opacity: 0; transform: scale(0.6); }
       88%, 100%{ opacity: 1; transform: scale(1); }
     }
-
-    /* "m" glyph inside core during middle phase */
-    .chip-m-glyph {
-      position: absolute;
-      font-size: 62px;
-      font-weight: 900;
-      color: var(--cobalt);
-      line-height: 1;
-      opacity: 0;
-      transform: scale(0.3);
-    }
-
-    .scene.active .chip-m-glyph {
-      animation: mGlyphShow 5.6s ease 0.2s infinite;
-    }
-
+    .chip-m-glyph { position: absolute; font-size: 62px; font-weight: 900; color: var(--cobalt); line-height: 1; opacity: 0; transform: scale(0.3); }
+    .scene.active .chip-m-glyph { animation: mGlyphShow 5.6s ease 0.2s infinite; }
     @keyframes mGlyphShow {
       0%, 24%  { opacity: 0; transform: scale(0.3); }
       32%, 48% { opacity: 1; transform: scale(1); }
       56%, 100%{ opacity: 0; transform: scale(0.3); }
     }
-
-    /* Center dot hole during circle phase */
-    .chip-dot-hole {
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--cobalt);
-      opacity: 0;
-      transform: scale(0);
-    }
-
-    .scene.active .chip-dot-hole {
-      animation: dotHoleShow 5.6s ease 0.2s infinite;
-    }
-
+    .chip-dot-hole { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--cobalt); opacity: 0; transform: scale(0); }
+    .scene.active .chip-dot-hole { animation: dotHoleShow 5.6s ease 0.2s infinite; }
     @keyframes dotHoleShow {
       0%, 54%  { opacity: 0; transform: scale(0); }
       62%, 74% { opacity: 1; transform: scale(1); }
       82%, 100%{ opacity: 0; transform: scale(0); }
     }
+    .chip-inner-die { width: 74px; height: 74px; border-radius: 10px; background: #e2e8f0; border-top: 6px solid #cbd5e1; border-left: 6px solid #cbd5e1; }
+    .scene.active .chip-inner-die { animation: pinsFadeMorph 5.6s ease 0.2s infinite; }
+    .s7-title { font-size: clamp(1.6rem, 3.8vw, 2.6rem); font-weight: 900; line-height: 1.2; }
 
-    /* Inner chip die square */
-    .chip-inner-die {
-      width: 74px;
-      height: 74px;
-      border-radius: 10px;
-      background: #e2e8f0;
-      border-top: 6px solid #cbd5e1;
-      border-left: 6px solid #cbd5e1;
+    /* =====================================================================
+       SCENE 8: Safe Morph -> "Saroar alam" Type -> Stand Aside + Safe Drops to Ground -> 3s Later Text-to-Safe Morph
+       ===================================================================== */
+    .s8-stage {
+      position: relative;
+      width: min(94vw, 900px);
+      height: min(76vh, 520px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 56px;
     }
 
-    .scene.active .chip-inner-die {
-      animation: pinsFadeMorph 5.6s ease 0.2s infinite;
+    /* Ground / Field Line */
+    .s8-ground-line {
+      position: absolute;
+      bottom: 42px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--ink);
+      border-radius: 999px;
+      z-index: 2;
     }
 
-    .s7-title {
-      font-size: clamp(1.6rem, 3.8vw, 2.6rem);
+    .s8-ground-strip {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 42px;
+      background: linear-gradient(to bottom, rgba(17, 19, 24, 0.08), rgba(17, 19, 24, 0.02));
+      z-index: 1;
+    }
+
+    /* Row that shifts to one side after morph + typing */
+    .s8-content-row {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
+    .scene.active .s8-content-row {
+      animation: shiftAsideAfterType 6.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+
+    @keyframes shiftAsideAfterType {
+      0%, 34%  { transform: translateX(0); justify-content: center; }
+      48%, 74% { transform: translateX(-18vw); justify-content: flex-start; }
+      82%, 100%{ transform: translateX(0); justify-content: center; }
+    }
+
+    /* Safe Icon (Morphs into text, then drops to ground, then morphs back from text after 3s) */
+    .s8-safe-box {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .safe-visual {
+      width: 104px;
+      height: 104px;
+      background: #ffffff;
+      border: 3.5px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scene.active .safe-visual {
+      animation: safeMorphDropAndReturn 6.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+
+    @keyframes safeMorphDropAndReturn {
+      0%   { opacity: 1; transform: translateY(0) scale(1); }
+      14%  { opacity: 0; transform: translateY(-10px) scale(0.35) rotate(-12deg); }
+      46%  { opacity: 0; transform: translateY(-10px) scale(0.35); }
+      /* Safe drops down onto the ground line */
+      52%  { opacity: 1; transform: translateY(52px) scale(1.06); }
+      58%  { opacity: 1; transform: translateY(44px) scale(0.98); }
+      /* Stays on ground for ~3 seconds */
+      76%  { opacity: 1; transform: translateY(44px) scale(1); }
+      /* 3s later: text morphs back into Safe */
+      86%, 100% { opacity: 1; transform: translateY(0) scale(1.08); background: var(--yellow); }
+    }
+
+    /* Typed "Saroar alam" text with cursor */
+    .s8-text-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .s8-typed-text {
+      font-size: clamp(2rem, 5vw, 3.6rem);
       font-weight: 900;
-      line-height: 1.2;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      border-right: 4px solid var(--ink);
+    }
+
+    .scene.active .s8-typed-text {
+      animation:
+        s8TypeReveal 1.15s steps(11, end) 0.85s forwards,
+        s8CursorBlink 0.6s step-end infinite,
+        s8TextHideAtMorphBack 0.35s ease 5.05s forwards;
+    }
+
+    @keyframes s8TypeReveal {
+      from { width: 0; }
+      to   { width: 11.2ch; }
+    }
+
+    @keyframes s8CursorBlink {
+      50% { border-color: transparent; }
+    }
+
+    @keyframes s8TextHideAtMorphBack {
+      to { opacity: 0; transform: scale(0.6); }
+    }
+
+    /* Text-to-Safe morph overlay appearing ~3s after ground drop */
+    .s8-back-to-safe-label {
+      position: absolute;
+      left: 0;
+      font-size: clamp(1.35rem, 3vw, 2.1rem);
+      font-weight: 900;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      padding: 4px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: scale(0.4);
+      pointer-events: none;
+    }
+
+    .scene.active .s8-back-to-safe-label {
+      animation: backToSafeBadge 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) 5.05s forwards;
+    }
+
+    @keyframes backToSafeBadge {
+      0%   { opacity: 0; transform: scale(0.4); }
+      45%  { opacity: 1; transform: scale(1.06); }
+      100% { opacity: 0; transform: scale(0.2); }
     }
 
     /* Bottom Controls */
     .hud-controls {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 30;
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.94);
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.95);
       border: 2px solid var(--ink);
       box-shadow: 4px 4px 0px var(--ink);
       padding: 6px 12px;
@@ -790,31 +540,27 @@
       cursor: pointer;
     }
 
-    .dot-btn.active {
-      background: var(--yellow);
-    }
+    .dot-btn.active { background: var(--yellow); }
   </style>
 </head>
 <body>
-  <div class="grid-canvas"></div>
+  <div class="unified-bg"></div>
 
   <div class="style-banner" id="style-banner">
     <span>SCENE 1</span> KINETIC TYPOGRAPHY
   </div>
 
   <main class="stage">
-    <!-- SCENE 1: Kinetic Typography -->
+    <!-- SCENE 1 -->
     <section class="scene active" id="scene-1">
       <div class="s1-box">
         <div class="s1-welcome">Welcome to</div>
         <h1 class="s1-main">AI in Industries</h1>
-        <div class="s1-sub">
-          Episode 02: <span class="hl-wrap">Marketing</span>
-        </div>
+        <div class="s1-sub">Episode 02: <span class="hl-wrap">Marketing</span></div>
       </div>
     </section>
 
-    <!-- SCENE 2: Shape / Icon Morphing ("person" -> Person Icon) -->
+    <!-- SCENE 2 -->
     <section class="scene" id="scene-2">
       <div class="s2-morph-stage">
         <div class="morph-box">
@@ -826,34 +572,23 @@
             </svg>
           </div>
         </div>
-        <div class="s2-caption">
-          AI marketers ko <span class="hl-wrap">replace nahi karta</span>
-        </div>
+        <div class="s2-caption">AI marketers ko <span class="hl-wrap">replace nahi karta</span></div>
       </div>
     </section>
 
-    <!-- SCENE 3: 15/15 Grey Card Inset -->
+    <!-- SCENE 3 -->
     <section class="scene" id="scene-3">
       <div class="s3-stage">
-        <div class="s3-running-text">
-          Aaj dekhte hain kaise <span class="hl-wrap">AI ne campaign</span>
-        </div>
-
+        <div class="s3-running-text">Aaj dekhte hain kaise <span class="hl-wrap">AI ne campaign</span></div>
         <div class="card-15-15">
-          <div class="card-15-header">
-            <span>CARD 15/15</span>
-            <span class="card-15-tag">INSET MOTION</span>
-          </div>
+          <div class="card-15-header"><span>CARD 15/15</span><span class="card-15-tag">INSET MOTION</span></div>
           <div class="card-15-inner-label">AI Campaign Flow</div>
-          <div class="card-15-header">
-            <span>REPORTING TIME</span>
-            <span>80% LESS</span>
-          </div>
+          <div class="card-15-header"><span>REPORTING TIME</span><span>80% LESS</span></div>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 4: Explainer Motion Graphics (80% Time Saved) -->
+    <!-- SCENE 4 -->
     <section class="scene" id="scene-4">
       <div class="s4-explainer">
         <div class="s4-stat"><span class="hl-wrap">80%</span></div>
@@ -871,14 +606,13 @@
       </div>
     </section>
 
-    <!-- SCENE 5: Workflow Text Motion + Round 3/3 Card -->
+    <!-- SCENE 5 -->
     <section class="scene" id="scene-5">
       <div class="s5-round-stage">
         <div class="s5-workflow-header">
           <div class="s5-workflow-word">AI Workflow</div>
           <div class="s5-workflow-badge">Auto Cycle Flow</div>
         </div>
-
         <div class="round-card-3-3">
           <div class="round-card-label">ROUND 3/3</div>
           <video class="cycle-ref-video" id="cycle-video-5" autoplay loop muted playsinline>
@@ -886,34 +620,25 @@
             <source src="https://surveyor-saroar.github.io/textanimation/cycleanimation.mp4" type="video/mp4" />
           </video>
         </div>
-
-        <div class="s5-sub">
-          Faster Decisions &amp; <span class="hl-wrap">Better Strategy</span>
-        </div>
+        <div class="s5-sub">Faster Decisions &amp; <span class="hl-wrap">Better Strategy</span></div>
       </div>
     </section>
 
-    <!-- SCENE 6: Square Cycle Card Morph (Text -> Square Cycle -> 5s -> Text) -->
+    <!-- SCENE 6 -->
     <section class="scene" id="scene-6">
       <div class="s6-morph-stage">
-        <div class="s6-initial-text">
-          <span class="hl-wrap">AI Workflow</span>
-        </div>
-
+        <div class="s6-initial-text"><span class="hl-wrap">AI Workflow</span></div>
         <div class="s6-square-card">
           <video class="cycle-ref-video" id="cycle-video-6" autoplay loop muted playsinline>
             <source src="./cycleanimation.mp4" type="video/mp4" />
             <source src="https://surveyor-saroar.github.io/textanimation/cycleanimation.mp4" type="video/mp4" />
           </video>
         </div>
-
-        <div class="s6-final-text">
-          80% <span class="hl-wrap">Faster</span>
-        </div>
+        <div class="s6-final-text">80% <span class="hl-wrap">Faster</span></div>
       </div>
     </section>
 
-    <!-- SCENE 7: Cobalt Microchip -> "m" -> Dot Morph Scene -->
+    <!-- SCENE 7 -->
     <section class="scene" id="scene-7">
       <div class="s7-chip-stage">
         <div class="cobalt-chip-card">
@@ -928,41 +653,49 @@
           </svg>
 
           <div class="chip-morph-core">
-            <!-- Chip Pins -->
             <svg class="chip-pins" viewBox="0 0 154 154" fill="none">
               <g fill="#F8FAFC">
-                <rect x="34" y="0" width="8" height="14" rx="4"/>
-                <rect x="54" y="0" width="8" height="14" rx="4"/>
-                <rect x="74" y="0" width="8" height="14" rx="4"/>
-                <rect x="94" y="0" width="8" height="14" rx="4"/>
-                <rect x="114" y="0" width="8" height="14" rx="4"/>
-                <rect x="34" y="140" width="8" height="14" rx="4"/>
-                <rect x="54" y="140" width="8" height="14" rx="4"/>
-                <rect x="74" y="140" width="8" height="14" rx="4"/>
-                <rect x="94" y="140" width="8" height="14" rx="4"/>
-                <rect x="114" y="140" width="8" height="14" rx="4"/>
-                <rect x="0" y="34" width="14" height="8" rx="4"/>
-                <rect x="0" y="54" width="14" height="8" rx="4"/>
-                <rect x="0" y="74" width="14" height="8" rx="4"/>
-                <rect x="0" y="94" width="14" height="8" rx="4"/>
-                <rect x="0" y="114" width="14" height="8" rx="4"/>
-                <rect x="140" y="34" width="14" height="8" rx="4"/>
-                <rect x="140" y="54" width="14" height="8" rx="4"/>
-                <rect x="140" y="74" width="14" height="8" rx="4"/>
-                <rect x="140" y="94" width="14" height="8" rx="4"/>
-                <rect x="140" y="114" width="14" height="8" rx="4"/>
+                <rect x="34" y="0" width="8" height="14" rx="4"/><rect x="54" y="0" width="8" height="14" rx="4"/><rect x="74" y="0" width="8" height="14" rx="4"/><rect x="94" y="0" width="8" height="14" rx="4"/><rect x="114" y="0" width="8" height="14" rx="4"/>
+                <rect x="34" y="140" width="8" height="14" rx="4"/><rect x="54" y="140" width="8" height="14" rx="4"/><rect x="74" y="140" width="8" height="14" rx="4"/><rect x="94" y="140" width="8" height="14" rx="4"/><rect x="114" y="140" width="8" height="14" rx="4"/>
+                <rect x="0" y="34" width="14" height="8" rx="4"/><rect x="0" y="54" width="14" height="8" rx="4"/><rect x="0" y="74" width="14" height="8" rx="4"/><rect x="0" y="94" width="14" height="8" rx="4"/><rect x="0" y="114" width="14" height="8" rx="4"/>
+                <rect x="140" y="34" width="14" height="8" rx="4"/><rect x="140" y="54" width="14" height="8" rx="4"/><rect x="140" y="74" width="14" height="8" rx="4"/><rect x="140" y="94" width="14" height="8" rx="4"/><rect x="140" y="114" width="14" height="8" rx="4"/>
               </g>
             </svg>
-
             <div class="chip-inner-die"></div>
             <div class="chip-m-glyph">m</div>
             <div class="chip-dot-hole"></div>
           </div>
         </div>
+        <div class="s7-title">AI Engine &bull; <span class="hl-wrap">Marketing Morph</span></div>
+      </div>
+    </section>
 
-        <div class="s7-title">
-          AI Engine &bull; <span class="hl-wrap">Marketing Morph</span>
+    <!-- SCENE 8: Safe Morph -> "Saroar alam" Type -> Stand Aside + Safe Drops to Ground -> 3s Later Text-to-Safe Morph -->
+    <section class="scene" id="scene-8">
+      <div class="s8-stage">
+        <div class="s8-content-row">
+          <div class="s8-safe-box">
+            <div class="safe-visual" aria-label="Safe Icon">
+              <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+                <rect x="10" y="10" width="44" height="44" rx="7" stroke="#111318" stroke-width="4" fill="#F8FAFC"/>
+                <rect x="18" y="17" width="24" height="30" rx="4" stroke="#111318" stroke-width="3" fill="#E2E8F0"/>
+                <circle cx="30" cy="32" r="7" stroke="#111318" stroke-width="3" fill="#FACC15"/>
+                <line x1="30" y1="27" x2="30" y2="37" stroke="#111318" stroke-width="2.5"/>
+                <line x1="25" y1="32" x2="35" y2="32" stroke="#111318" stroke-width="2.5"/>
+                <rect x="15" y="54" width="6" height="5" rx="2" fill="#111318"/>
+                <rect x="43" y="54" width="6" height="5" rx="2" fill="#111318"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="s8-text-wrap">
+            <div class="s8-typed-text">Saroar alam</div>
+            <div class="s8-back-to-safe-label">Text &rarr; Safe Morph</div>
+          </div>
         </div>
+
+        <div class="s8-ground-line"></div>
+        <div class="s8-ground-strip"></div>
       </div>
     </section>
   </main>
@@ -975,6 +708,7 @@
     <button class="dot-btn" data-idx="4">5</button>
     <button class="dot-btn" data-idx="5">6</button>
     <button class="dot-btn" data-idx="6">7</button>
+    <button class="dot-btn" data-idx="7">8</button>
     <button class="dot-btn" id="toggle-play">Pause</button>
   </nav>
 
@@ -993,10 +727,11 @@
       '<span>SCENE 4</span> EXPLAINER MOTION GRAPHICS',
       '<span>SCENE 5</span> WORKFLOW + ROUND 3/3 CYCLE',
       '<span>SCENE 6</span> SQUARE CYCLE MORPH (5S)',
-      '<span>SCENE 7</span> CHIP &rarr; M &rarr; DOT MORPH'
+      '<span>SCENE 7</span> CHIP &rarr; M &rarr; DOT MORPH',
+      '<span>SCENE 8</span> SAFE &rarr; SAROAR ALAM &rarr; GROUND &rarr; SAFE'
     ];
 
-    const durations = [3800, 4800, 4200, 4200, 5000, 6500, 5800];
+    const durations = [3800, 4800, 4200, 4200, 5000, 6500, 5800, 6800];
     let currentIdx = 0;
     let isPlaying = true;
     let timerId = null;
