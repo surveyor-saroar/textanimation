@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI in Industries - 13 Combined Motion Scenes</title>
+  <title>AI in Industries - 13 Scenes + 6 Motion Tile Transitions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -64,26 +64,36 @@
       100% { transform: translate3d(0, 0, 0); }
     }
 
-    /* Top Telemetry Bar: Scene Number | Time | Total Time | Animation Type */
+    /* =====================================================================
+       TOP TELEMETRY HUD (Scene Number, Time, Total Time, Animation Type & Motion Tile Info)
+       ===================================================================== */
     .top-telemetry {
       position: fixed;
-      top: 14px;
+      top: 10px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 40;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: min(96vw, 1060px);
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      padding: 8px 12px;
+      border-radius: 16px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .tele-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      max-width: 96vw;
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid var(--ink);
-      box-shadow: 4px 4px 0px var(--ink);
-      padding: 6px 12px;
-      border-radius: 16px;
-      font-size: 11.5px;
-      font-weight: 800;
+      gap: 6px;
+      width: 100%;
     }
 
     .tele-chip {
@@ -107,6 +117,52 @@
       font-weight: 900;
     }
 
+    .tele-chip.tile-active-pill {
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 900;
+    }
+
+    /* 6 Motion Tile Types Strip */
+    .tile-catalog {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(17, 24, 39, 0.25);
+      width: 100%;
+      font-size: 10.5px;
+    }
+
+    .tile-catalog-title {
+      font-weight: 900;
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    .tile-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(17, 24, 39, 0.35);
+      background: #ffffff;
+      color: var(--muted);
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .tile-badge.current {
+      background: var(--ink);
+      color: var(--yellow);
+      border-color: var(--ink);
+      font-weight: 900;
+      transform: scale(1.04);
+    }
+
+    /* =====================================================================
+       STAGE & 6 MOTION TILE TRANSITION CLASSES
+       ===================================================================== */
     .stage {
       position: relative;
       z-index: 1;
@@ -115,6 +171,36 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      perspective: 1200px;
+      overflow: hidden;
+    }
+
+    /* Motion Tile Mirror Grid Flash Overlay during scene transition */
+    .motion-tile-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      pointer-events: none;
+      opacity: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+    }
+
+    .motion-tile-flash div {
+      border: 1.5px solid rgba(17, 24, 39, 0.16);
+      background: rgba(250, 204, 21, 0.12);
+      backdrop-filter: blur(2px);
+    }
+
+    .motion-tile-flash.run {
+      animation: tileGridPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes tileGridPulse {
+      0%   { opacity: 0; transform: scale(1.18); }
+      35%  { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.96); }
     }
 
     .scene {
@@ -124,17 +210,72 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(20px, 5vw, 60px);
+      padding: clamp(95px, 14vh, 130px) clamp(20px, 5vw, 60px) clamp(64px, 10vh, 90px);
       opacity: 0;
       visibility: hidden;
-      transform: translateY(20px);
-      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
+      will-change: transform, opacity, filter;
     }
 
     .scene.active {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0);
+    }
+
+    /* 1. Slide & Mirror Tile Transition */
+    .scene.active.tile-slide-mirror {
+      animation: tileSlideMirrorIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tileSlideMirrorIn {
+      0%   { opacity: 0; transform: translateX(100%) scaleX(-0.85); filter: blur(6px); }
+      60%  { opacity: 1; transform: translateX(-2%) scaleX(1.02); filter: blur(0px); }
+      100% { opacity: 1; transform: translateX(0) scaleX(1); filter: blur(0px); }
+    }
+
+    /* 2. Whip Pan Tile Transition */
+    .scene.active.tile-whip-pan {
+      animation: tileWhipPanIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes tileWhipPanIn {
+      0%   { opacity: 0; transform: translateX(-110%) skewX(-18deg); filter: blur(12px); }
+      70%  { opacity: 1; transform: translateX(1.5%) skewX(3deg); filter: blur(1px); }
+      100% { opacity: 1; transform: translateX(0) skewX(0deg); filter: blur(0px); }
+    }
+
+    /* 3. Zoom-In Tile Transition */
+    .scene.active.tile-zoom-in {
+      animation: tileZoomIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tileZoomIn {
+      0%   { opacity: 0; transform: scale(0.32); filter: blur(8px); }
+      75%  { opacity: 1; transform: scale(1.03); filter: blur(0px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+    }
+
+    /* 4. Zoom-Out Tile Transition */
+    .scene.active.tile-zoom-out {
+      animation: tileZoomOut 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tileZoomOut {
+      0%   { opacity: 0; transform: scale(1.75); filter: blur(8px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+    }
+
+    /* 5. 3D Flip Tile Transition */
+    .scene.active.tile-flip-3d {
+      animation: tileFlip3d 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tileFlip3d {
+      0%   { opacity: 0; transform: rotateY(-85deg) scale(0.82); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+
+    /* 6. Diagonal Wipe Tile Transition */
+    .scene.active.tile-diagonal {
+      animation: tileDiagonalIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tileDiagonalIn {
+      0%   { opacity: 0; transform: translate(65%, -65%) rotate(6deg) scale(0.8); filter: blur(6px); }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); filter: blur(0px); }
     }
 
     .hl-wrap {
@@ -370,7 +511,7 @@
        SCENE 8: Safe Morph -> "Saroar alam" Type -> Stand Aside + Safe Drops to Ground -> 3s Later Safe Morph Back
        ===================================================================== */
     .s8-stage {
-      position: relative; width: min(94vw, 900px); height: min(76vh, 520px);
+      position: relative; width: min(94vw, 900px); height: min(72vh, 490px);
       display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 56px;
     }
     .s8-ground-line { position: absolute; bottom: 42px; left: 0; width: 100%; height: 4px; background: var(--ink); border-radius: 999px; z-index: 2; }
@@ -420,328 +561,96 @@
     @keyframes backToSafeBadge { 0% { opacity: 0; transform: scale(0.4); } 45% { opacity: 1; transform: scale(1.06); } 100% { opacity: 0; transform: scale(0.2); } }
 
     /* =====================================================================
-       SHARED BOT MASCOT BADGE (From Morph 8.mp4)
+       SHARED BOT MASCOT BADGE & SCENES 9-13
        ===================================================================== */
     .bot-headset-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: #090d16;
-      border: 3px solid var(--ink);
-      box-shadow: 4px 4px 0px rgba(17, 19, 24, 0.25);
-      position: relative;
-      vertical-align: middle;
+      display: inline-flex; align-items: center; justify-content: center; width: 68px; height: 68px;
+      border-radius: 50%; background: #090d16; border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px rgba(17, 19, 24, 0.25); position: relative; vertical-align: middle;
     }
+    .s9-stage { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+    .s9-line { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: clamp(2.1rem, 5.2vw, 3.8rem); font-weight: 900; letter-spacing: -0.03em; }
+    .scene.active .s9-bot { animation: botPopBounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards; opacity: 0; transform: scale(0.2); }
+    @keyframes botPopBounce { to { opacity: 1; transform: scale(1); } }
 
-    /* =====================================================================
-       SCENE 9: "Give your [Bot] a phone" Morph
-       ===================================================================== */
-    .s9-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
-      text-align: center;
-    }
-
-    .s9-line {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: clamp(2.1rem, 5.2vw, 3.8rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-    }
-
-    .scene.active .s9-bot {
-      animation: botPopBounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
-      opacity: 0;
-      transform: scale(0.2);
-    }
-
-    @keyframes botPopBounce {
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    /* =====================================================================
-       SCENE 10: "Its own [Green Call Pill] number" Morph
-       ===================================================================== */
-    .s10-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      text-align: center;
-    }
-
-    .s10-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: clamp(2.1rem, 5.2vw, 3.8rem);
-      font-weight: 900;
-    }
-
+    .s10-stage { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+    .s10-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: clamp(2.1rem, 5.2vw, 3.8rem); font-weight: 900; }
     .call-pill-green {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--green);
-      color: #ffffff;
-      border: 3px solid var(--ink);
-      box-shadow: 4px 4px 0px var(--ink);
-      padding: 8px 20px;
-      border-radius: 999px;
-      transform: scale(0.3);
-      opacity: 0;
+      display: inline-flex; align-items: center; gap: 10px; background: var(--green); color: #ffffff;
+      border: 3px solid var(--ink); box-shadow: 4px 4px 0px var(--ink); padding: 8px 20px; border-radius: 999px;
+      transform: scale(0.3); opacity: 0;
     }
+    .scene.active .call-pill-green { animation: pillExpandIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s forwards; }
+    @keyframes pillExpandIn { to { opacity: 1; transform: scale(1); } }
 
-    .scene.active .call-pill-green {
-      animation: pillExpandIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s forwards;
-    }
-
-    @keyframes pillExpandIn {
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    /* =====================================================================
-       SCENE 11: "Answers your calls" + Phone Call Forwarding UI
-       ===================================================================== */
-    .s11-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      text-align: center;
-    }
-
-    .s11-heading {
-      font-size: clamp(2rem, 4.8vw, 3.4rem);
-      font-weight: 900;
-    }
-
+    .s11-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+    .s11-heading { font-size: clamp(2rem, 4.8vw, 3.4rem); font-weight: 900; }
     .phone-frame-card {
-      width: min(86vw, 340px);
-      background: #111318;
-      color: #ffffff;
-      border-radius: 32px;
-      padding: 16px;
-      border: 3px solid var(--ink);
-      box-shadow: 8px 8px 0px rgba(17, 19, 24, 0.25);
-      transform: translateY(28px);
-      opacity: 0;
+      width: min(86vw, 340px); background: #111318; color: #ffffff; border-radius: 32px; padding: 16px;
+      border: 3px solid var(--ink); box-shadow: 8px 8px 0px rgba(17, 19, 24, 0.25); transform: translateY(28px); opacity: 0;
     }
-
-    .scene.active .phone-frame-card {
-      animation: phoneSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
-    }
-
-    @keyframes phoneSlideUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    .scene.active .phone-frame-card { animation: phoneSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+    @keyframes phoneSlideUp { to { opacity: 1; transform: translateY(0); } }
     .dynamic-island-bar {
-      background: #000000;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      background: #000000; border: 1.5px solid rgba(255, 255, 255, 0.16); border-radius: 999px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
     }
-
     .di-title { font-size: 12px; font-weight: 800; line-height: 1.25; text-align: left; }
     .di-sub { font-size: 11px; color: #86efac; }
-
-    .phone-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 8px;
-      background: #1f2937;
-      border-radius: 20px;
-    }
-
-    .mini-app-tile {
-      height: 46px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 900;
-      color: #ffffff;
-      background: #374151;
-    }
-
+    .phone-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 8px; background: #1f2937; border-radius: 20px; }
+    .mini-app-tile { height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: #ffffff; background: #374151; }
     .mini-app-tile.g { background: #16a34a; }
     .mini-app-tile.b { background: #2563eb; }
     .mini-app-tile.y { background: #eab308; color: #111318; }
 
-    /* =====================================================================
-       SCENE 12: "Text your customers" + Quote Bubble & Call-Back List UI
-       ===================================================================== */
-    .s12-stage {
-      width: min(92vw, 720px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      text-align: center;
-    }
-
-    .s12-title {
-      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
-      font-weight: 900;
-    }
-
+    .s12-stage { width: min(92vw, 720px); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+    .s12-title { font-size: clamp(1.9rem, 4.5vw, 3.2rem); font-weight: 900; }
     .chat-preview-panel {
-      width: 100%;
-      max-width: 520px;
-      background: #ffffff;
-      border: 2.5px solid var(--ink);
-      box-shadow: 7px 7px 0px var(--ink);
-      border-radius: 20px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: left;
+      width: 100%; max-width: 520px; background: #ffffff; border: 2.5px solid var(--ink);
+      box-shadow: 7px 7px 0px var(--ink); border-radius: 20px; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px; text-align: left;
     }
-
-    .bubble-green {
-      align-self: flex-start;
-      background: var(--green);
-      color: #ffffff;
-      padding: 10px 14px;
-      border-radius: 16px 16px 16px 4px;
-      font-size: 13px;
-      font-weight: 800;
-      opacity: 0;
-      transform: translateY(12px);
-    }
-
-    .quote-card-box {
-      background: #f8fafc;
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 6px;
-    }
-
+    .bubble-green { align-self: flex-start; background: var(--green); color: #ffffff; padding: 10px 14px; border-radius: 16px 16px 16px 4px; font-size: 13px; font-weight: 800; opacity: 0; transform: translateY(12px); }
+    .quote-card-box { background: #f8fafc; color: var(--ink); border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; margin-top: 6px; }
     .quote-price { font-size: 22px; font-weight: 900; }
-
-    .bubble-gray {
-      align-self: flex-start;
-      background: #f3f4f6;
-      color: var(--ink);
-      border: 1.5px solid #d1d5db;
-      padding: 9px 13px;
-      border-radius: 14px;
-      font-size: 12.5px;
-      font-weight: 800;
-      opacity: 0;
-      transform: translateY(12px);
-    }
-
-    .bubble-dark {
-      align-self: flex-end;
-      background: #111318;
-      color: #ffffff;
-      padding: 8px 13px;
-      border-radius: 14px 14px 4px 14px;
-      font-size: 12.5px;
-      font-weight: 800;
-      opacity: 0;
-      transform: translateY(12px);
-    }
-
+    .bubble-gray { align-self: flex-start; background: #f3f4f6; color: var(--ink); border: 1.5px solid #d1d5db; padding: 9px 13px; border-radius: 14px; font-size: 12.5px; font-weight: 800; opacity: 0; transform: translateY(12px); }
+    .bubble-dark { align-self: flex-end; background: #111318; color: #ffffff; padding: 8px 13px; border-radius: 14px 14px 4px 14px; font-size: 12.5px; font-weight: 800; opacity: 0; transform: translateY(12px); }
     .scene.active .b1 { animation: bubbleShow 0.45s ease 0.25s forwards; }
     .scene.active .b2 { animation: bubbleShow 0.45s ease 0.65s forwards; }
     .scene.active .b3 { animation: bubbleShow 0.45s ease 1.05s forwards; }
+    @keyframes bubbleShow { to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes bubbleShow {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =====================================================================
-       SCENE 13: "Connect Allo to [Bot] Grok Bot" Morph Finale
-       ===================================================================== */
     .s13-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      text-align: center;
-      padding: 28px;
-      border-radius: 28px;
-      background: var(--dark-green);
-      color: #ffffff;
-      border: 3.5px solid var(--ink);
-      box-shadow: 10px 10px 0px rgba(17, 19, 24, 0.25);
-      width: min(92vw, 760px);
+      display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
+      padding: 28px; border-radius: 28px; background: var(--dark-green); color: #ffffff;
+      border: 3.5px solid var(--ink); box-shadow: 10px 10px 0px rgba(17, 19, 24, 0.25); width: min(92vw, 760px);
     }
-
     .allo-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--yellow);
-      color: var(--ink);
-      border: 2.5px solid var(--ink);
-      padding: 8px 18px;
-      border-radius: 16px;
-      font-size: clamp(1.5rem, 3.6vw, 2.3rem);
-      font-weight: 900;
-      transform: scale(0.5);
-      opacity: 0;
+      display: inline-flex; align-items: center; gap: 10px; background: var(--yellow); color: var(--ink);
+      border: 2.5px solid var(--ink); padding: 8px 18px; border-radius: 16px;
+      font-size: clamp(1.5rem, 3.6vw, 2.3rem); font-weight: 900; transform: scale(0.5); opacity: 0;
     }
+    .scene.active .allo-badge { animation: alloPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards; }
+    @keyframes alloPop { to { opacity: 1; transform: scale(1); } }
+    .s13-connect-line { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; font-size: clamp(1.7rem, 4.2vw, 3rem); font-weight: 900; }
 
-    .scene.active .allo-badge {
-      animation: alloPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
-    }
-
-    @keyframes alloPop {
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .s13-connect-line {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: clamp(1.7rem, 4.2vw, 3rem);
-      font-weight: 900;
-    }
-
-    /* Bottom Navigation Controls */
+    /* Bottom Controls */
     .hud-controls {
       position: fixed;
-      bottom: 14px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 40;
+      z-index: 50;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
       gap: 4px;
       max-width: 96vw;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       border: 2px solid var(--ink);
       box-shadow: 4px 4px 0px var(--ink);
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
     }
 
@@ -749,9 +658,9 @@
       border: 1.5px solid var(--ink);
       background: #ffffff;
       color: var(--ink);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -764,17 +673,37 @@
 <body>
   <div class="grid-canvas"></div>
 
-  <!-- TOP TELEMETRY: Scene Number | Time | Total Time | Animation Type -->
-  <header class="top-telemetry" aria-label="Scene Telemetry">
-    <div class="tele-chip scene-pill" id="tele-scene">SCENE 1 / 13</div>
-    <div class="tele-chip" id="tele-time">TIME: 0.0s / 3.8s</div>
-    <div class="tele-chip" id="tele-total-time">TOTAL TIME: 0.0s / 64.6s</div>
-    <div class="tele-chip type-pill" id="tele-type">TYPE: KINETIC TYPOGRAPHY</div>
+  <!-- Motion Tile Grid Overlay (Pulses between scenes) -->
+  <div class="motion-tile-flash" id="motion-tile-flash" aria-hidden="true">
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+  </div>
+
+  <!-- TOP TELEMETRY HUD -->
+  <header class="top-telemetry" aria-label="Scene Telemetry and Motion Tiles">
+    <div class="tele-row">
+      <div class="tele-chip scene-pill" id="tele-scene">SCENE 1 / 13</div>
+      <div class="tele-chip" id="tele-time">TIME: 0.0s / 3.8s</div>
+      <div class="tele-chip" id="tele-total-time">TOTAL TIME: 0.0s / 64.6s</div>
+      <div class="tele-chip type-pill" id="tele-type">ANIMATION: KINETIC TYPOGRAPHY</div>
+      <div class="tele-chip tile-active-pill" id="tele-active-tile">MOTION TILE: 1. SLIDE &amp; MIRROR TILE</div>
+    </div>
+
+    <div class="tile-catalog" id="tile-catalog">
+      <span class="tile-catalog-title">TOTAL 6 MOTION TILE TYPES:</span>
+      <span class="tile-badge" data-tile="tile-slide-mirror">1. Slide &amp; Mirror</span>
+      <span class="tile-badge" data-tile="tile-whip-pan">2. Whip Pan</span>
+      <span class="tile-badge" data-tile="tile-zoom-in">3. Zoom-In</span>
+      <span class="tile-badge" data-tile="tile-zoom-out">4. Zoom-Out</span>
+      <span class="tile-badge" data-tile="tile-flip-3d">5. 3D Flip</span>
+      <span class="tile-badge" data-tile="tile-diagonal">6. Diagonal Wipe</span>
+    </div>
   </header>
 
   <main class="stage">
     <!-- SCENE 1 -->
-    <section class="scene active" id="scene-1">
+    <section class="scene active tile-slide-mirror" id="scene-1">
       <div class="s1-box">
         <div class="s1-welcome">Welcome to</div>
         <h1 class="s1-main">AI in Industries</h1>
@@ -918,7 +847,7 @@
       </div>
     </section>
 
-    <!-- SCENE 9: "Give your [Bot] a phone" -->
+    <!-- SCENE 9 -->
     <section class="scene" id="scene-9">
       <div class="s9-stage">
         <div class="s9-line">
@@ -937,7 +866,7 @@
       </div>
     </section>
 
-    <!-- SCENE 10: "Its own [Call Pill] number" -->
+    <!-- SCENE 10 -->
     <section class="scene" id="scene-10">
       <div class="s10-stage">
         <div class="s10-row">
@@ -953,7 +882,7 @@
       </div>
     </section>
 
-    <!-- SCENE 11: "Answers your calls" + Phone Call Forwarding UI -->
+    <!-- SCENE 11 -->
     <section class="scene" id="scene-11">
       <div class="s11-stage">
         <div class="s11-heading"><span class="hl-wrap">Answers your calls</span></div>
@@ -986,7 +915,7 @@
       </div>
     </section>
 
-    <!-- SCENE 12: "Text your customers" + Quote Bubble & Call-Back List UI -->
+    <!-- SCENE 12 -->
     <section class="scene" id="scene-12">
       <div class="s12-stage">
         <div class="s12-title"><span class="hl-wrap">Text your customers</span> &amp; callback list</div>
@@ -1008,7 +937,7 @@
       </div>
     </section>
 
-    <!-- SCENE 13: "Connect Allo to [Bot] Grok Bot" Morph Finale -->
+    <!-- SCENE 13 -->
     <section class="scene" id="scene-13">
       <div class="s13-stage">
         <div class="allo-badge">
@@ -1051,6 +980,8 @@
   <script>
     const scenes = Array.from(document.querySelectorAll('.scene'));
     const buttons = Array.from(document.querySelectorAll('.dot-btn[data-idx]'));
+    const tileBadges = Array.from(document.querySelectorAll('.tile-badge'));
+    const tileFlash = document.getElementById('motion-tile-flash');
     const toggleBtn = document.getElementById('toggle-play');
     const vid5 = document.getElementById('cycle-video-5');
     const vid6 = document.getElementById('cycle-video-6');
@@ -1059,21 +990,31 @@
     const teleTime = document.getElementById('tele-time');
     const teleTotalTime = document.getElementById('tele-total-time');
     const teleType = document.getElementById('tele-type');
+    const teleActiveTile = document.getElementById('tele-active-tile');
+
+    const allTileClasses = [
+      'tile-slide-mirror',
+      'tile-whip-pan',
+      'tile-zoom-in',
+      'tile-zoom-out',
+      'tile-flip-3d',
+      'tile-diagonal'
+    ];
 
     const sceneMeta = [
-      { type: 'KINETIC TYPOGRAPHY', duration: 3800 },
-      { type: 'SHAPE / ICON MORPHING', duration: 4800 },
-      { type: '15/15 CARD INSET MOTION', duration: 4200 },
-      { type: 'EXPLAINER BAR MOTION', duration: 4200 },
-      { type: 'WORKFLOW + ROUND 3/3 CYCLE', duration: 5000 },
-      { type: 'SQUARE CYCLE MORPH (5S)', duration: 6500 },
-      { type: 'CHIP -> M -> DOT MORPH', duration: 5800 },
-      { type: 'SAFE -> SAROAR ALAM -> GROUND', duration: 6800 },
-      { type: 'BOT MASCOT MORPH', duration: 4000 },
-      { type: 'CALL PILL NUMBER MORPH', duration: 4000 },
-      { type: 'CALL FORWARDING UI MOTION', duration: 4800 },
-      { type: 'QUOTE CHAT & CALLBACK UI', duration: 5400 },
-      { type: 'ALLO + GROK BOT MORPH', duration: 5000 }
+      { type: 'KINETIC TYPOGRAPHY', duration: 3800, tileClass: 'tile-slide-mirror', tileLabel: '1. SLIDE & MIRROR TILE' },
+      { type: 'SHAPE / ICON MORPHING', duration: 4800, tileClass: 'tile-whip-pan', tileLabel: '2. WHIP PAN TILE' },
+      { type: '15/15 CARD INSET MOTION', duration: 4200, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN TILE' },
+      { type: 'EXPLAINER BAR MOTION', duration: 4200, tileClass: 'tile-zoom-out', tileLabel: '4. ZOOM-OUT TILE' },
+      { type: 'WORKFLOW + ROUND 3/3 CYCLE', duration: 5000, tileClass: 'tile-flip-3d', tileLabel: '5. 3D FLIP TILE' },
+      { type: 'SQUARE CYCLE MORPH (5S)', duration: 6500, tileClass: 'tile-diagonal', tileLabel: '6. DIAGONAL WIPE TILE' },
+      { type: 'CHIP -> M -> DOT MORPH', duration: 5800, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN TILE' },
+      { type: 'SAFE -> SAROAR ALAM -> GROUND', duration: 6800, tileClass: 'tile-slide-mirror', tileLabel: '1. SLIDE & MIRROR TILE' },
+      { type: 'BOT MASCOT MORPH', duration: 4000, tileClass: 'tile-whip-pan', tileLabel: '2. WHIP PAN TILE' },
+      { type: 'CALL PILL NUMBER MORPH', duration: 4000, tileClass: 'tile-flip-3d', tileLabel: '5. 3D FLIP TILE' },
+      { type: 'CALL FORWARDING UI MOTION', duration: 4800, tileClass: 'tile-zoom-out', tileLabel: '4. ZOOM-OUT TILE' },
+      { type: 'QUOTE CHAT & CALLBACK UI', duration: 5400, tileClass: 'tile-diagonal', tileLabel: '6. DIAGONAL WIPE TILE' },
+      { type: 'ALLO + GROK BOT MORPH', duration: 5000, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN TILE' }
     ];
 
     const totalDurationMs = sceneMeta.reduce((acc, s) => acc + s.duration, 0);
@@ -1085,7 +1026,6 @@
     let sceneElapsedMs = 0;
     let isPlaying = true;
     let nextSceneTimer = null;
-    let tickInterval = null;
     let lastTickTime = performance.now();
 
     function formatSec(ms) {
@@ -1100,7 +1040,18 @@
       teleScene.textContent = `SCENE ${currentIdx + 1} / ${scenes.length}`;
       teleTime.textContent = `TIME: ${formatSec(clampedSceneMs)} / ${formatSec(meta.duration)}`;
       teleTotalTime.textContent = `TOTAL TIME: ${formatSec(totalElapsedMs)} / ${formatSec(totalDurationMs)}`;
-      teleType.textContent = `TYPE: ${meta.type}`;
+      teleType.textContent = `ANIMATION: ${meta.type}`;
+      teleActiveTile.textContent = `MOTION TILE: ${meta.tileLabel}`;
+
+      tileBadges.forEach((badge) => {
+        badge.classList.toggle('current', badge.dataset.tile === meta.tileClass);
+      });
+    }
+
+    function triggerTileGridFlash() {
+      tileFlash.classList.remove('run');
+      void tileFlash.offsetWidth;
+      tileFlash.classList.add('run');
     }
 
     function showScene(index) {
@@ -1108,11 +1059,14 @@
       sceneElapsedMs = 0;
       lastTickTime = performance.now();
 
+      const activeTileClass = sceneMeta[currentIdx].tileClass;
+      triggerTileGridFlash();
+
       scenes.forEach((sc, i) => {
-        sc.classList.remove('active');
+        sc.classList.remove('active', ...allTileClasses);
         if (i === currentIdx) {
           void sc.offsetWidth;
-          sc.classList.add('active');
+          sc.classList.add('active', activeTileClass);
         }
       });
 
@@ -1141,7 +1095,7 @@
       }, sceneMeta[currentIdx].duration);
     }
 
-    tickInterval = setInterval(() => {
+    setInterval(() => {
       const now = performance.now();
       if (isPlaying) {
         sceneElapsedMs += now - lastTickTime;
