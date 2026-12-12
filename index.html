@@ -3,55 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI in Industries - 31 Combined Motion Scenes (12 Motion Tile Types)</title>
+  <title>AI in Industries - 46 Combined Motion Scenes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg-base: #f7f7f5;
-      --bg-center: #ffffff;
-      --grid-line: rgba(17, 24, 39, 0.06);
-      --ink: #111318;
-      --muted: #4b5563;
-      --yellow: #facc15;
-      --cobalt: #3b5bfd;
-      --apple-blue: #1684fc;
-      --green: #16a34a;
-      --dark-green: #06281e;
-      --coral: #f97316;
-      --violet: #7c3aed;
+      --bg-base: #f7f7f5; --bg-center: #ffffff; --grid-line: rgba(17, 24, 39, 0.06);
+      --ink: #111318; --muted: #4b5563; --yellow: #facc15; --cobalt: #3b5bfd;
+      --apple-blue: #1684fc; --green: #16a34a; --dark-green: #06281e;
+      --coral: #f97316; --violet: #7c3aed;
     }
-
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: var(--bg-base);
-      color: var(--ink);
+      width: 100%; height: 100%; overflow: hidden;
+      background-color: var(--bg-base); color: var(--ink);
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
-
-    /* Unified Off-White + Soft Center Gradient + Light Graph Grid */
     .grid-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 50%, var(--bg-center) 0%, rgba(247, 247, 245, 0.82) 52%, #ecece7 100%);
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, var(--bg-center) 0%, rgba(247, 247, 245, 0.82) 52%, #ecece7 100%);
     }
-
     .grid-canvas::after {
-      content: "";
-      position: absolute;
-      inset: -40px;
+      content: ""; position: absolute; inset: -40px;
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
@@ -60,253 +34,155 @@
       background-size: 40px 40px, 40px 40px, 10px 10px, 10px 10px;
       animation: gridDrift 16s linear infinite;
     }
-
     @keyframes gridDrift {
       0% { transform: translate3d(0, 0, 0); }
       50% { transform: translate3d(-14px, 14px, 0); }
       100% { transform: translate3d(0, 0, 0); }
     }
 
-    /* =====================================================================
-       TOP TELEMETRY HUD
-       ===================================================================== */
     .top-telemetry {
-      position: fixed;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      width: min(97vw, 1160px);
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid var(--ink);
-      box-shadow: 4px 4px 0px var(--ink);
-      padding: 6px 10px;
-      border-radius: 14px;
-      font-size: 10.5px;
-      font-weight: 800;
+      position: fixed; top: 6px; left: 50%; transform: translateX(-50%); z-index: 50;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      width: min(98vw, 1200px); background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--ink); box-shadow: 4px 4px 0px var(--ink);
+      padding: 5px 8px; border-radius: 14px; font-size: 10px; font-weight: 800;
     }
-
-    .tele-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      width: 100%;
-    }
-
+    .tele-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; width: 100%; }
     .tele-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1.5px solid var(--ink);
-      background: #f9fafb;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px;
+      border-radius: 999px; border: 1.5px solid var(--ink); background: #f9fafb; white-space: nowrap;
     }
-
     .tele-chip.scene-pill { background: var(--yellow); font-weight: 900; }
     .tele-chip.type-pill { background: #eef2ff; font-weight: 900; }
     .tele-chip.tile-active-pill { background: #dcfce7; color: #14532d; font-weight: 900; }
-
     .tile-catalog {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding-top: 3px;
-      border-top: 1px dashed rgba(17, 24, 39, 0.25);
-      width: 100%;
-      font-size: 9.5px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px;
+      padding-top: 2px; border-top: 1px dashed rgba(17, 24, 39, 0.25); width: 100%; font-size: 9px;
     }
-
     .tile-catalog-title { font-weight: 900; color: var(--ink); margin-right: 3px; }
-
     .tile-badge {
-      padding: 1.5px 6px;
-      border-radius: 999px;
-      border: 1px solid rgba(17, 24, 39, 0.35);
-      background: #ffffff;
-      color: var(--muted);
-      font-weight: 700;
-      transition: all 0.2s ease;
+      padding: 1px 5px; border-radius: 999px; border: 1px solid rgba(17, 24, 39, 0.35);
+      background: #ffffff; color: var(--muted); font-weight: 700; transition: all 0.2s ease;
     }
+    .tile-badge.current { background: var(--ink); color: var(--yellow); border-color: var(--ink); font-weight: 900; }
 
-    .tile-badge.current {
-      background: var(--ink);
-      color: var(--yellow);
-      border-color: var(--ink);
-      font-weight: 900;
-    }
-
-    /* =====================================================================
-       STAGE & 12 MOTION TILE TRANSITION CLASSES
-       ===================================================================== */
     .stage {
-      position: relative;
-      z-index: 1;
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 1200px;
-      overflow: hidden;
+      position: relative; z-index: 1; width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1200px; overflow: hidden;
     }
-
     .motion-tile-flash {
-      position: fixed;
-      inset: 0;
-      z-index: 35;
-      pointer-events: none;
-      opacity: 0;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(3, 1fr);
+      position: fixed; inset: 0; z-index: 35; pointer-events: none; opacity: 0;
+      display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr);
     }
-
-    .motion-tile-flash div {
-      border: 1.5px solid rgba(17, 24, 39, 0.14);
-      background: rgba(250, 204, 21, 0.11);
-      backdrop-filter: blur(1.5px);
-    }
-
-    .motion-tile-flash.run {
-      animation: tileGridPulse 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
+    .motion-tile-flash div { border: 1.5px solid rgba(17, 24, 39, 0.14); background: rgba(250, 204, 21, 0.11); backdrop-filter: blur(1.5px); }
+    .motion-tile-flash.run { animation: tileGridPulse 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileGridPulse {
-      0%   { opacity: 0; transform: scale(1.15); }
-      35%  { opacity: 1; transform: scale(1); }
+      0% { opacity: 0; transform: scale(1.15); }
+      35% { opacity: 1; transform: scale(1); }
       100% { opacity: 0; transform: scale(0.97); }
     }
 
     .scene {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(102px, 15vh, 136px) clamp(20px, 5vw, 60px) clamp(68px, 11vh, 92px);
-      opacity: 0;
-      visibility: hidden;
-      will-change: transform, opacity, filter, clip-path;
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: clamp(104px, 15vh, 138px) clamp(18px, 5vw, 56px) clamp(74px, 12vh, 96px);
+      opacity: 0; visibility: hidden; will-change: transform, opacity, filter, clip-path;
     }
-
     .scene.active { opacity: 1; visibility: visible; }
 
-    /* Tiles 1-12 */
+    /* 12 Motion Tiles */
     .scene.active.tile-slide-mirror { animation: tileSlideMirrorIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileSlideMirrorIn {
-      0%   { opacity: 0; transform: translateX(100%) scaleX(-0.85); filter: blur(6px); }
-      60%  { opacity: 1; transform: translateX(-2%) scaleX(1.02); filter: blur(0px); }
+      0% { opacity: 0; transform: translateX(100%) scaleX(-0.85); filter: blur(6px); }
+      60% { opacity: 1; transform: translateX(-2%) scaleX(1.02); filter: blur(0px); }
       100% { opacity: 1; transform: translateX(0) scaleX(1); filter: blur(0px); }
     }
-
     .scene.active.tile-whip-pan { animation: tileWhipPanIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes tileWhipPanIn {
-      0%   { opacity: 0; transform: translateX(-110%) skewX(-18deg); filter: blur(12px); }
-      70%  { opacity: 1; transform: translateX(1.5%) skewX(3deg); filter: blur(1px); }
+      0% { opacity: 0; transform: translateX(-110%) skewX(-18deg); filter: blur(12px); }
+      70% { opacity: 1; transform: translateX(1.5%) skewX(3deg); filter: blur(1px); }
       100% { opacity: 1; transform: translateX(0) skewX(0deg); filter: blur(0px); }
     }
-
     .scene.active.tile-zoom-in { animation: tileZoomIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileZoomIn {
-      0%   { opacity: 0; transform: scale(0.32); filter: blur(8px); }
-      75%  { opacity: 1; transform: scale(1.03); filter: blur(0px); }
+      0% { opacity: 0; transform: scale(0.32); filter: blur(8px); }
+      75% { opacity: 1; transform: scale(1.03); filter: blur(0px); }
       100% { opacity: 1; transform: scale(1); filter: blur(0px); }
     }
-
     .scene.active.tile-zoom-out { animation: tileZoomOut 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileZoomOut {
-      0%   { opacity: 0; transform: scale(1.75); filter: blur(8px); }
+      0% { opacity: 0; transform: scale(1.75); filter: blur(8px); }
       100% { opacity: 1; transform: scale(1); filter: blur(0px); }
     }
-
     .scene.active.tile-flip-3d { animation: tileFlip3d 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileFlip3d {
-      0%   { opacity: 0; transform: rotateY(-85deg) scale(0.82); }
+      0% { opacity: 0; transform: rotateY(-85deg) scale(0.82); }
       100% { opacity: 1; transform: rotateY(0deg) scale(1); }
     }
-
     .scene.active.tile-diagonal { animation: tileDiagonalIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileDiagonalIn {
-      0%   { opacity: 0; transform: translate(65%, -65%) rotate(6deg) scale(0.8); filter: blur(6px); }
+      0% { opacity: 0; transform: translate(65%, -65%) rotate(6deg) scale(0.8); filter: blur(6px); }
       100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); filter: blur(0px); }
     }
-
     .scene.active.tile-split-shutter { animation: tileSplitShutterIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileSplitShutterIn {
-      0%   { opacity: 0; clip-path: inset(0 48% 0 48%); transform: scale(1.08); }
+      0% { opacity: 0; clip-path: inset(0 48% 0 48%); transform: scale(1.08); }
       100% { opacity: 1; clip-path: inset(0 0% 0 0%); transform: scale(1); }
     }
-
     .scene.active.tile-elastic-bounce { animation: tileElasticBounceIn 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
     @keyframes tileElasticBounceIn {
-      0%   { opacity: 0; transform: translateY(-75%) scale(0.75); }
+      0% { opacity: 0; transform: translateY(-75%) scale(0.75); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-
     .scene.active.tile-skew-warp { animation: tileSkewWarpIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileSkewWarpIn {
-      0%   { opacity: 0; transform: translateX(80%) skewY(12deg) scale(0.86); filter: blur(5px); }
+      0% { opacity: 0; transform: translateX(80%) skewY(12deg) scale(0.86); filter: blur(5px); }
       100% { opacity: 1; transform: translateX(0) skewY(0deg) scale(1); filter: blur(0px); }
     }
-
     .scene.active.tile-iris-mask { animation: tileIrisMaskIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileIrisMaskIn {
-      0%   { opacity: 0; clip-path: circle(8% at 50% 50%); transform: scale(0.9); }
+      0% { opacity: 0; clip-path: circle(8% at 50% 50%); transform: scale(0.9); }
       100% { opacity: 1; clip-path: circle(85% at 50% 50%); transform: scale(1); }
     }
-
     .scene.active.tile-pendulum { animation: tilePendulumIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform-origin: top center; }
     @keyframes tilePendulumIn {
-      0%   { opacity: 0; transform: rotate(-22deg) translateY(-20%); }
-      65%  { opacity: 1; transform: rotate(6deg) translateY(0); }
+      0% { opacity: 0; transform: rotate(-22deg) translateY(-20%); }
+      65% { opacity: 1; transform: rotate(6deg) translateY(0); }
       100% { opacity: 1; transform: rotate(0deg) translateY(0); }
     }
-
     .scene.active.tile-glitch-slice { animation: tileGlitchSliceIn 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes tileGlitchSliceIn {
-      0%   { opacity: 0; transform: translateX(-35%) scaleX(1.15); filter: contrast(1.4) blur(4px); }
-      45%  { opacity: 1; transform: translateX(12%) scaleX(0.96); }
+      0% { opacity: 0; transform: translateX(-35%) scaleX(1.15); filter: contrast(1.4) blur(4px); }
+      45% { opacity: 1; transform: translateX(12%) scaleX(0.96); }
       100% { opacity: 1; transform: translateX(0) scaleX(1); filter: contrast(1) blur(0px); }
     }
 
-    .hl-wrap {
-      position: relative;
-      display: inline-block;
-      padding: 0 10px;
-      z-index: 1;
-    }
+    /* 7 New Transitions */
+    .scene.active.tr-cross-fade { animation: trCrossFadeIn 0.78s ease-out forwards; }
+    @keyframes trCrossFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+    .scene.active.tr-blur-dissolve { animation: trBlurDissolveIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes trBlurDissolveIn { 0% { opacity: 0; filter: blur(18px); transform: scale(1.06); } 100% { opacity: 1; filter: blur(0px); transform: scale(1); } }
+    .scene.active.tr-clip-reveal { animation: trClipRevealIn 0.74s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes trClipRevealIn { 0% { opacity: 0; clip-path: polygon(50% 0%, 50% 0%, 50% 100%, 50% 100%); } 100% { opacity: 1; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); } }
+    .scene.active.tr-slide-push { animation: trSlidePushIn 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes trSlidePushIn { 0% { opacity: 0; transform: translateY(85%); } 100% { opacity: 1; transform: translateY(0%); } }
+    .scene.active.tr-dive-zoom { animation: trDiveZoomIn 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes trDiveZoomIn { 0% { opacity: 0; transform: scale(0.45); } 100% { opacity: 1; transform: scale(1); } }
+    .scene.active.tr-color-flash { animation: trColorFlashIn 0.72s ease-out forwards; }
+    @keyframes trColorFlashIn { 0% { opacity: 0; filter: brightness(1.7) hue-rotate(110deg); } 45% { opacity: 1; filter: brightness(1.25) hue-rotate(45deg); } 100% { opacity: 1; filter: brightness(1) hue-rotate(0deg); } }
+    .scene.active.tr-bubble-cascade { animation: trBubbleCascadeIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes trBubbleCascadeIn { 0% { opacity: 0; transform: translateY(34px) scale(0.88); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 
+    .hl-wrap { position: relative; display: inline-block; padding: 0 10px; z-index: 1; }
     .hl-wrap::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 10%;
-      width: 100%;
-      height: 84%;
-      background: var(--yellow);
-      z-index: -1;
-      border-radius: 4px;
-      transform: scaleX(0);
-      transform-origin: left center;
+      content: ""; position: absolute; left: 0; top: 10%; width: 100%; height: 84%;
+      background: var(--yellow); z-index: -1; border-radius: 4px;
+      transform: scaleX(0); transform-origin: left center;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
     }
-
     .scene.active .hl-wrap::before { transform: scaleX(1); }
 
-    /* =====================================================================
-       SCENES 1-26 STYLES (UNCHANGED)
-       ===================================================================== */
     .s1-box { text-align: center; max-width: 860px; }
     .s1-welcome { font-family: 'Caveat', cursive; font-size: clamp(2.5rem, 5vw, 4rem); color: var(--muted); opacity: 0; transform: translateX(-40px); }
     .s1-main { font-size: clamp(2.8rem, 7.2vw, 5.8rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; margin: 8px 0 18px; opacity: 0; transform: scale(0.72); }
@@ -318,315 +194,29 @@
     @keyframes kineticPopScale { to { opacity: 1; transform: scale(1); } }
     @keyframes kineticRise { to { opacity: 1; transform: translateY(0); } }
 
-    .s2-morph-stage { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
-    .morph-box { position: relative; width: 280px; height: 150px; display: flex; align-items: center; justify-content: center; }
-    .morph-word { position: absolute; font-size: clamp(3.2rem, 6.5vw, 4.8rem); font-weight: 900; letter-spacing: -0.04em; color: var(--ink); }
-    .morph-icon {
-      position: absolute; width: 118px; height: 118px; background: var(--yellow);
-      border: 3px solid var(--ink); box-shadow: 6px 6px 0px var(--ink); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.2) rotate(-25deg);
-    }
-    .scene.active .morph-word { animation: wordToIconMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards; }
-    .scene.active .morph-icon { animation: iconFromWordMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards; }
-    @keyframes wordToIconMorph {
-      0%   { opacity: 1; transform: scale(1) skewX(0deg); filter: blur(0px); }
-      28%  { opacity: 1; transform: scale(1.12) skewX(-8deg); filter: blur(0px); }
-      42%  { opacity: 0; transform: scale(0.25) skewX(18deg); filter: blur(8px); }
-      78%  { opacity: 0; transform: scale(0.25) skewX(-18deg); filter: blur(8px); }
-      92%  { opacity: 1; transform: scale(1.06) skewX(0deg); filter: blur(0px); }
-      100% { opacity: 1; transform: scale(1) skewX(0deg); filter: blur(0px); }
-    }
-    @keyframes iconFromWordMorph {
-      0%, 34% { opacity: 0; transform: scale(0.2) rotate(-25deg); border-radius: 18px; }
-      48%     { opacity: 1; transform: scale(1.08) rotate(0deg); border-radius: 50%; }
-      72%     { opacity: 1; transform: scale(1) rotate(0deg); border-radius: 50%; }
-      86%, 100% { opacity: 0; transform: scale(0.2) rotate(25deg); border-radius: 18px; }
-    }
-    .s2-caption { font-size: clamp(1.5rem, 3.6vw, 2.5rem); font-weight: 800; max-width: 720px; }
-
-    .s3-stage { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
-    .s3-running-text { font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-weight: 900; text-align: center; }
-    .scene.active .s3-running-text { animation: diveInto15Card 1.1s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0.45s forwards; }
-    @keyframes diveInto15Card { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(90px) scale(0.18); } }
-    .card-15-15 {
-      position: relative; width: min(72vw, 310px); height: min(72vw, 310px); aspect-ratio: 15 / 15;
-      background: linear-gradient(145deg, #d1d5db 0%, #9ca3af 100%);
-      border: 3px solid var(--ink); border-radius: 20px; box-shadow: 9px 9px 0px var(--ink);
-      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 16px;
-      opacity: 0; transform: scale(0.55);
-    }
-    .scene.active .card-15-15 { animation: suddenCard15 0.35s cubic-bezier(0.16, 1, 0.3, 1) 1.25s forwards; }
-    @keyframes suddenCard15 { to { opacity: 1; transform: scale(1); } }
-    .card-15-header { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 900; letter-spacing: 0.06em; }
-    .card-15-tag { background: var(--yellow); border: 1.5px solid var(--ink); padding: 2px 8px; border-radius: 999px; }
-    .card-15-inner-label {
-      text-align: center; font-size: 15px; font-weight: 900; background: rgba(255, 255, 255, 0.92);
-      border: 2px solid var(--ink); padding: 6px 14px; border-radius: 999px; align-self: center;
-      opacity: 0; transform: scale(0.4);
-    }
-    .scene.active .card-15-inner-label { animation: innerChipPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s forwards; }
-    @keyframes innerChipPop { to { opacity: 1; transform: scale(1); } }
-
-    .s4-explainer { width: min(92vw, 760px); display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
-    .s4-stat { font-size: clamp(4.2rem, 12vw, 8.2rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; }
-    .s4-desc { font-size: clamp(1.35rem, 3vw, 2.1rem); font-weight: 800; color: var(--ink); }
-    .explainer-bars {
-      width: 100%; max-width: 560px; background: #ffffff; border: 2.5px solid var(--ink);
-      box-shadow: 6px 6px 0px var(--ink); border-radius: 14px; padding: 18px 20px;
-      display: flex; flex-direction: column; gap: 14px; text-align: left;
-    }
-    .bar-row { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800; }
-    .bar-track { width: 100%; height: 16px; background: #e5e7eb; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
-    .bar-fill-manual { height: 100%; width: 100%; background: #374151; }
-    .bar-fill-ai { height: 100%; width: 100%; background: var(--yellow); transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s; }
-    .scene.active .bar-fill-ai { width: 20%; }
-
-    .s5-round-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
-    .s5-workflow-header { position: relative; height: 68px; display: flex; align-items: center; justify-content: center; }
-    .s5-workflow-word { position: absolute; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900; white-space: nowrap; }
-    .s5-workflow-badge {
-      position: absolute; font-size: clamp(1.35rem, 2.8vw, 1.9rem); font-weight: 900; background: var(--yellow);
-      border: 2.5px solid var(--ink); box-shadow: 4px 4px 0px var(--ink); padding: 6px 18px; border-radius: 999px;
-      white-space: nowrap; opacity: 0; transform: scale(0.25);
-    }
-    .scene.active .s5-workflow-word { animation: wordToIconMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards; }
-    .scene.active .s5-workflow-badge { animation: badgeMorphIn 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards; }
-    @keyframes badgeMorphIn {
-      0%, 34% { opacity: 0; transform: scale(0.25) rotate(-10deg); }
-      48%     { opacity: 1; transform: scale(1.08) rotate(0deg); }
-      74%     { opacity: 1; transform: scale(1) rotate(0deg); }
-      88%, 100% { opacity: 0; transform: scale(0.25) rotate(10deg); }
-    }
-    .round-card-3-3 {
-      position: relative; width: min(74vw, 310px); height: min(74vw, 310px); aspect-ratio: 3 / 3;
-      border-radius: 50%; background: #1da1f2; border: 4px solid var(--ink); box-shadow: 9px 9px 0px var(--ink);
-      overflow: hidden; display: flex; align-items: center; justify-content: center; transform: scale(0.82); opacity: 0;
-    }
-    .scene.active .round-card-3-3 { animation: round33Pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s forwards; }
-    @keyframes round33Pop { to { opacity: 1; transform: scale(1); } }
-    .cycle-ref-video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .round-card-label {
-      position: absolute; top: 18px; font-size: 11px; font-weight: 900; letter-spacing: 0.08em;
-      text-transform: uppercase; background: var(--yellow); color: var(--ink);
-      border: 1.5px solid var(--ink); padding: 3px 10px; border-radius: 999px; z-index: 4;
-    }
-    .s5-sub { font-size: clamp(1.3rem, 3vw, 2.1rem); font-weight: 800; }
-
-    .s6-morph-stage { position: relative; width: min(88vw, 480px); height: min(88vw, 480px); display: flex; align-items: center; justify-content: center; }
-    .s6-initial-text { position: absolute; font-size: clamp(2.3rem, 6.5vw, 4.2rem); font-weight: 900; letter-spacing: -0.03em; text-align: center; color: var(--ink); z-index: 4; }
-    .scene.active .s6-initial-text { animation: textToCardOut 1.1s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0s forwards; }
-    @keyframes textToCardOut {
-      0%   { opacity: 1; transform: scale(1) skewX(0deg); filter: blur(0px); }
-      65%  { opacity: 1; transform: scale(1.12) skewX(-8deg); filter: blur(1px); }
-      100% { opacity: 0; transform: scale(0.25) skewX(14deg); filter: blur(8px); visibility: hidden; }
-    }
-    .s6-square-card {
-      position: relative; width: min(74vw, 330px); height: min(74vw, 330px); aspect-ratio: 1 / 1;
-      border-radius: 24px; border: 3.5px solid var(--ink); box-shadow: 9px 9px 0px var(--ink);
-      background: #1da1f2; overflow: hidden; opacity: 0; transform: scale(1.45); z-index: 3;
-    }
-    .scene.active .s6-square-card {
-      animation: cardShrinkIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards, cardMorphBackAt5s 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55) 5.0s forwards;
-    }
-    @keyframes cardShrinkIn { 0% { opacity: 0; transform: scale(1.45); } 100% { opacity: 1; transform: scale(1); } }
-    @keyframes cardMorphBackAt5s {
-      0%   { opacity: 1; transform: scale(1) rotate(0deg); border-radius: 24px; filter: blur(0px); }
-      100% { opacity: 0; transform: scale(0.25) rotate(-8deg); border-radius: 999px; filter: blur(8px); visibility: hidden; }
-    }
-    .s6-final-text {
-      position: absolute; font-size: clamp(2.2rem, 6.2vw, 3.8rem); font-weight: 900; letter-spacing: -0.03em;
-      text-align: center; color: var(--ink); opacity: 0; transform: scale(0.35); filter: blur(8px); z-index: 5;
-    }
-    .scene.active .s6-final-text { animation: cycleToTextIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 5.1s forwards; }
-    @keyframes cycleToTextIn { 0% { opacity: 0; transform: scale(0.35); filter: blur(8px); } 100% { opacity: 1; transform: scale(1); filter: blur(0px); } }
-
-    .s7-chip-stage { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
-    .cobalt-chip-card {
-      position: relative; width: min(74vw, 320px); height: min(74vw, 320px); aspect-ratio: 1 / 1;
-      border-radius: 28px; background: var(--cobalt); border: 3.5px solid var(--ink); box-shadow: 9px 9px 0px var(--ink);
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-    }
-    .circuit-bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.35; pointer-events: none; }
-    .chip-morph-core {
-      position: relative; z-index: 3; width: 126px; height: 126px; background: #f8fafc;
-      border-radius: 22px; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
-    }
-    .scene.active .chip-morph-core { animation: chipToMToDotMorph 5.6s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s infinite; }
-    @keyframes chipToMToDotMorph {
-      0%, 18%  { width: 126px; height: 126px; border-radius: 22px; transform: scale(1) rotate(0deg); }
-      32%, 48% { width: 112px; height: 112px; border-radius: 20px; transform: scale(1.06) rotate(0deg); }
-      60%, 74% { width: 68px;  height: 68px;  border-radius: 50%;  transform: scale(0.92) rotate(90deg); }
-      88%, 100%{ width: 126px; height: 126px; border-radius: 22px; transform: scale(1) rotate(0deg); }
-    }
-    .chip-pins { position: absolute; inset: -14px; pointer-events: none; }
-    .scene.active .chip-pins { animation: pinsFadeMorph 5.6s ease 0.2s infinite; }
-    @keyframes pinsFadeMorph {
-      0%, 16%  { opacity: 1; transform: scale(1); }
-      26%, 78% { opacity: 0; transform: scale(0.6); }
-      88%, 100%{ opacity: 1; transform: scale(1); }
-    }
-    .chip-m-glyph { position: absolute; font-size: 62px; font-weight: 900; color: var(--cobalt); line-height: 1; opacity: 0; transform: scale(0.3); }
-    .scene.active .chip-m-glyph { animation: mGlyphShow 5.6s ease 0.2s infinite; }
-    @keyframes mGlyphShow {
-      0%, 24%  { opacity: 0; transform: scale(0.3); }
-      32%, 48% { opacity: 1; transform: scale(1); }
-      56%, 100%{ opacity: 0; transform: scale(0.3); }
-    }
-    .chip-dot-hole { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--cobalt); opacity: 0; transform: scale(0); }
-    .scene.active .chip-dot-hole { animation: dotHoleShow 5.6s ease 0.2s infinite; }
-    @keyframes dotHoleShow {
-      0%, 54%  { opacity: 0; transform: scale(0); }
-      62%, 74% { opacity: 1; transform: scale(1); }
-      82%, 100%{ opacity: 0; transform: scale(0); }
-    }
-    .chip-inner-die { width: 74px; height: 74px; border-radius: 10px; background: #e2e8f0; border-top: 6px solid #cbd5e1; border-left: 6px solid #cbd5e1; }
-    .scene.active .chip-inner-die { animation: pinsFadeMorph 5.6s ease 0.2s infinite; }
-    .s7-title { font-size: clamp(1.6rem, 3.8vw, 2.6rem); font-weight: 900; line-height: 1.2; }
-
-    .s8-stage {
-      position: relative; width: min(94vw, 900px); height: min(68vh, 450px);
-      display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 52px;
-    }
-    .s8-ground-line { position: absolute; bottom: 38px; left: 0; width: 100%; height: 4px; background: var(--ink); border-radius: 999px; z-index: 2; }
-    .s8-ground-strip { position: absolute; bottom: 0; left: 0; width: 100%; height: 38px; background: linear-gradient(to bottom, rgba(17, 19, 24, 0.08), rgba(17, 19, 24, 0.02)); z-index: 1; }
-    .s8-content-row { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 24px; width: 100%; margin-bottom: 16px; }
-    .scene.active .s8-content-row { animation: shiftAsideAfterType 6.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
-    @keyframes shiftAsideAfterType {
-      0%, 34%  { transform: translateX(0); justify-content: center; }
-      48%, 74% { transform: translateX(-16vw); justify-content: flex-start; }
-      82%, 100%{ transform: translateX(0); justify-content: center; }
-    }
-    .s8-safe-box { position: relative; width: 112px; height: 112px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .safe-visual {
-      width: 104px; height: 104px; background: #ffffff; border: 3.5px solid var(--ink);
-      box-shadow: 6px 6px 0px var(--ink); border-radius: 18px; display: flex; align-items: center; justify-content: center;
-    }
-    .scene.active .safe-visual { animation: safeMorphDropAndReturn 6.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
-    @keyframes safeMorphDropAndReturn {
-      0%   { opacity: 1; transform: translateY(0) scale(1); }
-      14%  { opacity: 0; transform: translateY(-10px) scale(0.35) rotate(-12deg); }
-      46%  { opacity: 0; transform: translateY(-10px) scale(0.35); }
-      52%  { opacity: 1; transform: translateY(50px) scale(1.06); }
-      58%  { opacity: 1; transform: translateY(42px) scale(0.98); }
-      76%  { opacity: 1; transform: translateY(42px) scale(1); }
-      86%, 100% { opacity: 1; transform: translateY(0) scale(1.08); background: var(--yellow); }
-    }
-    .s8-text-wrap { position: relative; display: inline-flex; align-items: center; }
-    .s8-typed-text {
-      font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 900; letter-spacing: -0.03em;
-      white-space: nowrap; overflow: hidden; width: 0; border-right: 4px solid var(--ink);
-    }
-    .scene.active .s8-typed-text {
-      animation: s8TypeReveal 1.15s steps(11, end) 0.85s forwards, s8CursorBlink 0.6s step-end infinite, s8TextHideAtMorphBack 0.35s ease 5.05s forwards;
-    }
-    @keyframes s8TypeReveal { from { width: 0; } to { width: 11.2ch; } }
-    @keyframes s8CursorBlink { 50% { border-color: transparent; } }
-    @keyframes s8TextHideAtMorphBack { to { opacity: 0; transform: scale(0.6); } }
-    .s8-back-to-safe-label {
-      position: absolute; left: 0; font-size: clamp(1.35rem, 3vw, 2.1rem); font-weight: 900;
-      background: var(--yellow); border: 2px solid var(--ink); padding: 4px 14px; border-radius: 999px;
-      opacity: 0; transform: scale(0.4); pointer-events: none;
-    }
-    .scene.active .s8-back-to-safe-label { animation: backToSafeBadge 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) 5.05s forwards; }
-    @keyframes backToSafeBadge { 0% { opacity: 0; transform: scale(0.4); } 45% { opacity: 1; transform: scale(1.06); } 100% { opacity: 0; transform: scale(0.2); } }
-
-    .bot-headset-badge {
-      display: inline-flex; align-items: center; justify-content: center; width: 68px; height: 68px;
-      border-radius: 50%; background: #090d16; border: 3px solid var(--ink);
-      box-shadow: 4px 4px 0px rgba(17, 19, 24, 0.25); position: relative; vertical-align: middle;
-    }
-    .s9-stage { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
-    .s9-line { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: clamp(2.1rem, 5.2vw, 3.8rem); font-weight: 900; letter-spacing: -0.03em; }
-    .scene.active .s9-bot { animation: botPopBounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards; opacity: 0; transform: scale(0.2); }
-    @keyframes botPopBounce { to { opacity: 1; transform: scale(1); } }
-
-    .s10-stage { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
-    .s10-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: clamp(2.1rem, 5.2vw, 3.8rem); font-weight: 900; }
-    .call-pill-green {
-      display: inline-flex; align-items: center; gap: 10px; background: var(--green); color: #ffffff;
-      border: 3px solid var(--ink); box-shadow: 4px 4px 0px var(--ink); padding: 8px 20px; border-radius: 999px;
-      transform: scale(0.3); opacity: 0;
-    }
-    .scene.active .call-pill-green { animation: pillExpandIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s forwards; }
-    @keyframes pillExpandIn { to { opacity: 1; transform: scale(1); } }
-
-    .s11-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
-    .s11-heading { font-size: clamp(2rem, 4.8vw, 3.4rem); font-weight: 900; }
-    .phone-frame-card {
-      width: min(86vw, 340px); background: #111318; color: #ffffff; border-radius: 32px; padding: 16px;
-      border: 3px solid var(--ink); box-shadow: 8px 8px 0px rgba(17, 19, 24, 0.25); transform: translateY(28px); opacity: 0;
-    }
-    .scene.active .phone-frame-card { animation: phoneSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
-    @keyframes phoneSlideUp { to { opacity: 1; transform: translateY(0); } }
-    .dynamic-island-bar {
-      background: #000000; border: 1.5px solid rgba(255, 255, 255, 0.16); border-radius: 999px;
-      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
-    }
-    .di-title { font-size: 12px; font-weight: 800; line-height: 1.25; text-align: left; }
-    .di-sub { font-size: 11px; color: #86efac; }
-    .phone-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 8px; background: #1f2937; border-radius: 20px; }
-    .mini-app-tile { height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: #ffffff; background: #374151; }
-    .mini-app-tile.g { background: #16a34a; }
-    .mini-app-tile.b { background: #2563eb; }
-    .mini-app-tile.y { background: #eab308; color: #111318; }
-
-    .s12-stage { width: min(92vw, 720px); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-    .s12-title { font-size: clamp(1.9rem, 4.5vw, 3.2rem); font-weight: 900; }
-    .chat-preview-panel {
-      width: 100%; max-width: 520px; background: #ffffff; border: 2.5px solid var(--ink);
-      box-shadow: 7px 7px 0px var(--ink); border-radius: 20px; padding: 16px;
-      display: flex; flex-direction: column; gap: 10px; text-align: left;
-    }
-    .bubble-green { align-self: flex-start; background: var(--green); color: #ffffff; padding: 10px 14px; border-radius: 16px 16px 16px 4px; font-size: 13px; font-weight: 800; opacity: 0; transform: translateY(12px); }
-    .quote-card-box { background: #f8fafc; color: var(--ink); border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; margin-top: 6px; }
-    .quote-price { font-size: 22px; font-weight: 900; }
-    .bubble-gray { align-self: flex-start; background: #f3f4f6; color: var(--ink); border: 1.5px solid #d1d5db; padding: 9px 13px; border-radius: 14px; font-size: 12.5px; font-weight: 800; opacity: 0; transform: translateY(12px); }
-    .bubble-dark { align-self: flex-end; background: #111318; color: #ffffff; padding: 8px 13px; border-radius: 14px 14px 4px 14px; font-size: 12.5px; font-weight: 800; opacity: 0; transform: translateY(12px); }
-    .scene.active .b1 { animation: bubbleShow 0.45s ease 0.25s forwards; }
-    .scene.active .b2 { animation: bubbleShow 0.45s ease 0.65s forwards; }
-    .scene.active .b3 { animation: bubbleShow 0.45s ease 1.05s forwards; }
-    @keyframes bubbleShow { to { opacity: 1; transform: translateY(0); } }
-
-    .s13-stage {
-      display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
-      padding: 28px; border-radius: 28px; background: var(--dark-green); color: #ffffff;
-      border: 3.5px solid var(--ink); box-shadow: 10px 10px 0px rgba(17, 19, 24, 0.25); width: min(92vw, 760px);
-    }
-    .allo-badge {
-      display: inline-flex; align-items: center; gap: 10px; background: var(--yellow); color: var(--ink);
-      border: 2.5px solid var(--ink); padding: 8px 18px; border-radius: 16px;
-      font-size: clamp(1.5rem, 3.6vw, 2.3rem); font-weight: 900; transform: scale(0.5); opacity: 0;
-    }
-    .scene.active .allo-badge { animation: alloPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards; }
-    @keyframes alloPop { to { opacity: 1; transform: scale(1); } }
-    .s13-connect-line { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; font-size: clamp(1.7rem, 4.2vw, 3rem); font-weight: 900; }
-
-    /* Scenes 14-26 shared styles */
     .new-anim-card {
       background: #ffffff; border: 3px solid var(--ink); box-shadow: 8px 8px 0px var(--ink);
-      border-radius: 24px; padding: clamp(20px, 4vw, 36px); width: min(92vw, 760px);
-      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;
+      border-radius: 24px; padding: clamp(18px, 3.5vw, 32px); width: min(92vw, 760px);
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;
     }
-    .new-anim-title { font-size: clamp(1.8rem, 4.5vw, 3.2rem); font-weight: 900; letter-spacing: -0.03em; }
-    .new-anim-sub { font-size: clamp(1.1rem, 2.4vw, 1.5rem); font-weight: 700; color: var(--muted); }
-
-    .orbit-ring { position: relative; width: 140px; height: 140px; border: 2.5px dashed var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-    .orbit-core { width: 54px; height: 54px; border-radius: 50%; background: var(--yellow); border: 2.5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 900; }
-    .orbit-dot { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--cobalt); border: 2px solid var(--ink); top: -11px; left: 50%; transform-origin: 0 81px; }
+    .new-anim-title { font-size: clamp(1.7rem, 4.2vw, 3rem); font-weight: 900; letter-spacing: -0.03em; }
+    .new-anim-sub { font-size: clamp(1.05rem, 2.2vw, 1.45rem); font-weight: 700; color: var(--muted); }
+    .orbit-ring { position: relative; width: 132px; height: 132px; border: 2.5px dashed var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .orbit-core { width: 52px; height: 52px; border-radius: 50%; background: var(--yellow); border: 2.5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 900; }
+    .orbit-dot { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--cobalt); border: 2px solid var(--ink); top: -10px; left: 50%; transform-origin: 0 76px; }
     .scene.active .orbit-dot { animation: orbitSpin 2.4s linear infinite; }
     @keyframes orbitSpin { to { transform: rotate(360deg); } }
 
-    .wave-bars { display: flex; align-items: flex-end; gap: 10px; height: 96px; }
-    .wave-bar { width: 22px; height: 26px; background: var(--violet); border: 2px solid var(--ink); border-radius: 8px 8px 4px 4px; }
+    .wave-bars { display: flex; align-items: flex-end; gap: 10px; height: 92px; }
+    .wave-bar { width: 22px; height: 24px; background: var(--violet); border: 2px solid var(--ink); border-radius: 8px 8px 4px 4px; }
     .scene.active .wave-bar:nth-child(1) { animation: wavePulse 1.1s ease-in-out 0.0s infinite alternate; }
     .scene.active .wave-bar:nth-child(2) { animation: wavePulse 1.1s ease-in-out 0.15s infinite alternate; background: var(--yellow); }
     .scene.active .wave-bar:nth-child(3) { animation: wavePulse 1.1s ease-in-out 0.3s infinite alternate; background: var(--green); }
     .scene.active .wave-bar:nth-child(4) { animation: wavePulse 1.1s ease-in-out 0.45s infinite alternate; background: var(--coral); }
     .scene.active .wave-bar:nth-child(5) { animation: wavePulse 1.1s ease-in-out 0.6s infinite alternate; background: var(--cobalt); }
-    @keyframes wavePulse { from { height: 24px; } to { height: 92px; } }
+    @keyframes wavePulse { from { height: 24px; } to { height: 90px; } }
 
-    .counter-box { font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 900; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 5px 5px 0px var(--ink); padding: 10px 28px; border-radius: 18px; }
+    .counter-box { font-size: clamp(2.4rem, 6.5vw, 4.2rem); font-weight: 900; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 5px 5px 0px var(--ink); padding: 10px 26px; border-radius: 18px; }
     .scene.active .counter-box { animation: popScaleLoop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards; }
     @keyframes popScaleLoop { 0% { transform: scale(0.5) rotate(-6deg); } 100% { transform: scale(1) rotate(0deg); } }
 
@@ -635,12 +225,12 @@
     .scene.active .ticker-track { animation: tickerScroll 6s linear infinite; }
     @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-    .radar-wrap { position: relative; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; }
-    .radar-ring { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--green); opacity: 0; }
+    .radar-wrap { position: relative; width: 116px; height: 116px; display: flex; align-items: center; justify-content: center; }
+    .radar-ring { position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--green); opacity: 0; }
     .scene.active .radar-ring { animation: radarExpand 1.8s ease-out infinite; }
     .scene.active .radar-ring.r2 { animation-delay: 0.6s; }
     .scene.active .radar-ring.r3 { animation-delay: 1.2s; }
-    @keyframes radarExpand { 0% { width: 48px; height: 48px; opacity: 0.9; } 100% { width: 120px; height: 120px; opacity: 0; } }
+    @keyframes radarExpand { 0% { width: 46px; height: 46px; opacity: 0.9; } 100% { width: 116px; height: 116px; opacity: 0; } }
 
     .steps-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
     .step-node { padding: 8px 14px; border-radius: 999px; border: 2px solid var(--ink); background: #f3f4f6; font-weight: 800; font-size: 13px; opacity: 0.45; }
@@ -665,17 +255,6 @@
     .scene.active .tilt-box { animation: tiltRock 2.2s ease-in-out infinite alternate; }
     @keyframes tiltRock { from { transform: rotate(-5deg) translateY(-4px); } to { transform: rotate(5deg) translateY(4px); } }
 
-    .tags-cloud { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    .float-tag { padding: 7px 14px; border-radius: 999px; border: 2px solid var(--ink); background: #ffffff; font-weight: 800; font-size: 13px; }
-    .scene.active .float-tag { animation: floatBob 2s ease-in-out infinite alternate; }
-    .scene.active .float-tag:nth-child(2) { animation-delay: 0.3s; background: #dcfce7; }
-    .scene.active .float-tag:nth-child(3) { animation-delay: 0.6s; background: #fef08a; }
-    @keyframes floatBob { from { transform: translateY(0); } to { transform: translateY(-9px); } }
-
-    .flip-badge-card { padding: 14px 26px; border-radius: 16px; background: var(--green); color: #ffffff; border: 2.5px solid var(--ink); box-shadow: 5px 5px 0px var(--ink); font-weight: 900; font-size: 22px; transform: rotateX(80deg); opacity: 0; }
-    .scene.active .flip-badge-card { animation: flipDownBadge 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
-    @keyframes flipDownBadge { to { transform: rotateX(0deg); opacity: 1; } }
-
     .rubber-pill { padding: 12px 28px; border-radius: 999px; background: var(--coral); color: #ffffff; border: 2.5px solid var(--ink); font-weight: 900; font-size: 22px; }
     .scene.active .rubber-pill { animation: rubberStretch 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards; }
     @keyframes rubberStretch { 0% { transform: scaleX(0.5) scaleY(1.3); } 50% { transform: scaleX(1.2) scaleY(0.85); } 100% { transform: scaleX(1) scaleY(1); } }
@@ -683,236 +262,111 @@
     .finale-banner {
       background: var(--ink); color: #ffffff; padding: 24px 32px; border-radius: 24px;
       border: 3px solid var(--yellow); box-shadow: 8px 8px 0px var(--yellow);
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
     }
 
-    /* =====================================================================
-       NEW SCENES 27-31 STYLES (FROM REFERENCE video_1.mp4)
-       ===================================================================== */
-    /* Scene 27: Soft Glass Pill "this is how ..." */
     .glass-pill-box {
-      padding: 20px 44px;
-      border-radius: 999px;
-      background: linear-gradient(145deg, #f3f4f6 0%, #e5e7eb 100%);
-      border: 1.5px solid rgba(17, 24, 39, 0.14);
-      box-shadow: 0 22px 45px rgba(17, 24, 39, 0.14), inset 0 2px 4px #ffffff;
-      font-size: clamp(1.9rem, 4.5vw, 3.1rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: #374151;
-      opacity: 0;
-      transform: scale(0.86);
+      padding: 20px 44px; border-radius: 999px; background: linear-gradient(145deg, #f3f4f6 0%, #e5e7eb 100%);
+      border: 1.5px solid rgba(17, 24, 39, 0.14); box-shadow: 0 22px 45px rgba(17, 24, 39, 0.14), inset 0 2px 4px #ffffff;
+      font-size: clamp(1.9rem, 4.5vw, 3.1rem); font-weight: 600; letter-spacing: -0.02em; color: #374151;
+      opacity: 0; transform: scale(0.86);
     }
-    .scene.active .glass-pill-box {
-      animation: glassPillReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
-    }
-    @keyframes glassPillReveal {
-      to { opacity: 1; transform: scale(1); }
-    }
+    .scene.active .glass-pill-box { animation: glassPillReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
+    @keyframes glassPillReveal { to { opacity: 1; transform: scale(1); } }
 
-    /* Scene 28: Blue Capsule "shape morphing" */
     .blue-capsule-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      padding: 20px 40px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #1d8cf8 0%, #0f6fec 100%);
-      color: #ffffff;
-      box-shadow: 0 20px 40px rgba(22, 132, 252, 0.32);
-      font-size: clamp(1.7rem, 4.2vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      transform: scaleX(0.6);
-      opacity: 0;
+      display: inline-flex; align-items: center; gap: 16px; padding: 20px 40px; border-radius: 999px;
+      background: linear-gradient(135deg, #1d8cf8 0%, #0f6fec 100%); color: #ffffff;
+      box-shadow: 0 20px 40px rgba(22, 132, 252, 0.32); font-size: clamp(1.7rem, 4.2vw, 2.8rem);
+      font-weight: 700; letter-spacing: -0.02em; transform: scaleX(0.6); opacity: 0;
     }
-    .scene.active .blue-capsule-pill {
-      animation: blueCapsuleMorph 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
-    }
-    @keyframes blueCapsuleMorph {
-      to { opacity: 1; transform: scaleX(1); }
-    }
+    .scene.active .blue-capsule-pill { animation: blueCapsuleMorph 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards; }
+    @keyframes blueCapsuleMorph { to { opacity: 1; transform: scaleX(1); } }
 
-    /* Scene 29: HopEdits 7500 Subscribers Profile Card */
     .channel-profile-card {
-      width: min(90vw, 480px);
-      background: #ffffff;
-      border-radius: 28px;
-      padding: 28px;
-      border: 2px solid rgba(17, 24, 39, 0.1);
-      box-shadow: 0 24px 55px rgba(17, 24, 39, 0.12);
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      transform: translateY(24px) scale(0.92);
-      opacity: 0;
+      width: min(90vw, 480px); background: #ffffff; border-radius: 28px; padding: 28px;
+      border: 2px solid rgba(17, 24, 39, 0.1); box-shadow: 0 24px 55px rgba(17, 24, 39, 0.12);
+      display: flex; flex-direction: column; gap: 20px; transform: translateY(24px) scale(0.92); opacity: 0;
     }
-    .scene.active .channel-profile-card {
-      animation: profileCardPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
-    }
-    @keyframes profileCardPop {
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .channel-header-row {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
+    .scene.active .channel-profile-card { animation: profileCardPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
+    @keyframes profileCardPop { to { opacity: 1; transform: translateY(0) scale(1); } }
+    .channel-header-row { display: flex; align-items: center; gap: 18px; }
     .hope-circle-logo {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: #0a0a0c;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.32em;
-      flex-shrink: 0;
+      width: 78px; height: 78px; border-radius: 50%; background: #0a0a0c; color: #ffffff;
+      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; letter-spacing: 0.32em; flex-shrink: 0;
     }
 
-    /* Scene 30: Shape Morphing Card + Cartoon Hand Cursor Tap */
     .tutorial-canvas-card {
-      position: relative;
-      width: min(92vw, 560px);
-      background: #ffffff;
-      background-image:
-        linear-gradient(to right, rgba(17, 24, 39, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17, 24, 39, 0.05) 1px, transparent 1px);
-      background-size: 22px 22px;
-      border-radius: 28px;
-      padding: 26px 24px 32px;
-      border: 2px solid rgba(17, 24, 39, 0.12);
-      box-shadow: 0 25px 60px rgba(17, 24, 39, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
+      position: relative; width: min(92vw, 560px); background: #ffffff;
+      background-image: linear-gradient(to right, rgba(17, 24, 39, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(17, 24, 39, 0.05) 1px, transparent 1px);
+      background-size: 22px 22px; border-radius: 28px; padding: 26px 24px 32px;
+      border: 2px solid rgba(17, 24, 39, 0.12); box-shadow: 0 25px 60px rgba(17, 24, 39, 0.14);
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
     }
-    .mini-nodes-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
+    .mini-nodes-row { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; flex-wrap: wrap; }
+    .mini-blue-pill { background: #1684fc; color: #ffffff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; transform: rotate(-7deg); box-shadow: 0 8px 18px rgba(22, 132, 252, 0.28); }
+    .mini-soft-pill { background: #93c5fd; color: #ffffff; padding: 12px 20px; border-radius: 16px; font-size: 13px; font-weight: 700; }
+    .cartoon-hand-pointer { width: 64px; height: 64px; transform-origin: top left; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.2)); }
+    .scene.active .cartoon-hand-pointer { animation: handCursorTap 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s infinite alternate; }
+    @keyframes handCursorTap { 0% { transform: translate(16px, 16px) scale(1.06); } 100% { transform: translate(0px, 0px) scale(0.94); } }
+
+    .svg-badge-circle {
+      width: 92px; height: 92px; border-radius: 50%;
+      background: #f8fafc; border: 3px solid var(--ink); box-shadow: 5px 5px 0px var(--ink);
+      display: flex; align-items: center; justify-content: center;
     }
-    .mini-blue-pill {
-      background: #1684fc;
-      color: #ffffff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      transform: rotate(-7deg);
-      box-shadow: 0 8px 18px rgba(22, 132, 252, 0.28);
+    .scene.active .anim-rocket-launch { animation: rocketLift 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s infinite alternate; }
+    @keyframes rocketLift { 0% { transform: translateY(10px) rotate(-6deg) scale(0.94); } 100% { transform: translateY(-12px) rotate(6deg) scale(1.06); } }
+    .anim-shape-morph-box {
+      width: 92px; height: 92px; background: var(--cobalt); color: #ffffff;
+      border: 3px solid var(--ink); box-shadow: 5px 5px 0px var(--ink);
+      display: flex; align-items: center; justify-content: center;
     }
-    .mini-soft-pill {
-      background: #93c5fd;
-      color: #ffffff;
-      padding: 12px 20px;
-      border-radius: 16px;
-      font-size: 13px;
-      font-weight: 700;
+    .scene.active .anim-shape-morph-box { animation: morphGeoLoop 3s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite; }
+    @keyframes morphGeoLoop {
+      0%, 100% { border-radius: 18px; transform: rotate(0deg) scale(1); background: var(--cobalt); }
+      50% { border-radius: 50%; transform: rotate(180deg) scale(1.12); background: var(--violet); }
     }
-    .cartoon-hand-pointer {
-      position: absolute;
-      right: 18%;
-      bottom: 8px;
-      width: 78px;
-      height: 78px;
-      transform-origin: top left;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.2));
-    }
-    .scene.active .cartoon-hand-pointer {
-      animation: handCursorTap 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s infinite alternate;
-    }
-    @keyframes handCursorTap {
-      0%   { transform: translate(24px, 24px) scale(1.06); }
-      100% { transform: translate(0px, 0px) scale(0.94); }
+    .scene.active .anim-wiggle-trophy { animation: wiggleBounce 0.9s ease-in-out infinite; }
+    @keyframes wiggleBounce {
+      0%, 100% { transform: rotate(-8deg) translateY(0); }
+      25% { transform: rotate(8deg) translateY(-10px); }
+      50% { transform: rotate(-6deg) translateY(0); }
+      75% { transform: rotate(6deg) translateY(-6px); }
     }
 
-    /* Scene 31: Zoom & Red-Coral Flash Finale */
-    .flash-finale-card {
-      position: relative;
-      width: min(92vw, 580px);
-      background: #ffffff;
-      border-radius: 28px;
-      padding: 28px;
-      border: 3px solid var(--ink);
-      box-shadow: 0 26px 65px rgba(239, 68, 68, 0.22);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
-    .scene.active .flash-finale-card {
-      animation: finaleColorPulse 3.6s ease-in-out 0.3s forwards;
-    }
-    @keyframes finaleColorPulse {
-      0%, 62% { filter: hue-rotate(0deg) saturate(1); transform: scale(1); }
-      82%     { filter: hue-rotate(155deg) saturate(2.2); transform: scale(1.04); }
-      100%    { filter: hue-rotate(140deg) saturate(1.8); transform: scale(1.02); }
-    }
-
-    /* =====================================================================
-       BOTTOM NAVIGATION CONTROLS (1-31)
-       ===================================================================== */
     .hud-controls {
-      position: fixed;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 2.5px;
-      max-width: 98vw;
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid var(--ink);
-      box-shadow: 4px 4px 0px var(--ink);
-      padding: 4px 8px;
-      border-radius: 999px;
+      position: fixed; bottom: 6px; left: 50%; transform: translateX(-50%); z-index: 50;
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px;
+      max-width: 98vw; background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--ink); box-shadow: 4px 4px 0px var(--ink);
+      padding: 4px 7px; border-radius: 18px;
     }
-
     .dot-btn {
-      border: 1.5px solid var(--ink);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 2px 5.5px;
-      border-radius: 999px;
-      cursor: pointer;
+      border: 1.5px solid var(--ink); background: #ffffff; color: var(--ink);
+      font-size: 9px; font-weight: 800; padding: 1.5px 5px; border-radius: 999px; cursor: pointer;
     }
-
     .dot-btn.active { background: var(--yellow); }
   </style>
 </head>
 <body>
   <div class="grid-canvas"></div>
-
   <div class="motion-tile-flash" id="motion-tile-flash" aria-hidden="true">
     <div></div><div></div><div></div><div></div>
     <div></div><div></div><div></div><div></div>
     <div></div><div></div><div></div><div></div>
   </div>
 
-  <!-- TOP TELEMETRY HUD -->
-  <header class="top-telemetry" aria-label="Scene Telemetry and 12 Motion Tiles">
+  <header class="top-telemetry" aria-label="Scene Telemetry">
     <div class="tele-row">
-      <div class="tele-chip scene-pill" id="tele-scene">SCENE 1 / 31</div>
+      <div class="tele-chip scene-pill" id="tele-scene">SCENE 1 / 46</div>
       <div class="tele-chip" id="tele-time">TIME: 0.0s / 3.8s</div>
-      <div class="tele-chip" id="tele-total-time">TOTAL TIME: 0.0s / 138.2s</div>
+      <div class="tele-chip" id="tele-total-time">TOTAL TIME: 0.0s</div>
       <div class="tele-chip type-pill" id="tele-type">ANIMATION: KINETIC TYPOGRAPHY</div>
-      <div class="tele-chip tile-active-pill" id="tele-active-tile">MOTION TILE: 1. SLIDE &amp; MIRROR</div>
+      <div class="tele-chip tile-active-pill" id="tele-active-tile">TRANSITION: TILE 1. SLIDE &amp; MIRROR</div>
     </div>
-
     <div class="tile-catalog" id="tile-catalog">
-      <span class="tile-catalog-title">12 MOTION TILE TYPES:</span>
+      <span class="tile-catalog-title">12 MOTION TILES:</span>
       <span class="tile-badge" data-tile="tile-slide-mirror">1. Slide &amp; Mirror</span>
       <span class="tile-badge" data-tile="tile-whip-pan">2. Whip Pan</span>
       <span class="tile-badge" data-tile="tile-zoom-in">3. Zoom-In</span>
@@ -926,644 +380,166 @@
       <span class="tile-badge" data-tile="tile-pendulum">11. Pendulum Swing</span>
       <span class="tile-badge" data-tile="tile-glitch-slice">12. Glitch Slice</span>
     </div>
+    <div class="tile-catalog" id="new-tr-catalog">
+      <span class="tile-catalog-title">7 NEW TRANSITIONS:</span>
+      <span class="tile-badge" data-tile="tr-cross-fade">T1. Cross-Fade</span>
+      <span class="tile-badge" data-tile="tr-blur-dissolve">T2. Blur Dissolve</span>
+      <span class="tile-badge" data-tile="tr-clip-reveal">T3. Clip-Path Reveal</span>
+      <span class="tile-badge" data-tile="tr-slide-push">T4. Slide &amp; Push</span>
+      <span class="tile-badge" data-tile="tr-dive-zoom">T5. Scale / Dive-In</span>
+      <span class="tile-badge" data-tile="tr-color-flash">T6. Color Flash</span>
+      <span class="tile-badge" data-tile="tr-bubble-cascade">T7. Bubble Cascade</span>
+    </div>
   </header>
 
-  <main class="stage">
-    <!-- SCENES 1-26 (UNCHANGED) -->
-    <section class="scene active tile-slide-mirror" id="scene-1">
-      <div class="s1-box">
-        <div class="s1-welcome">Welcome to</div>
-        <h1 class="s1-main">AI in Industries</h1>
-        <div class="s1-sub">Episode 02: <span class="hl-wrap">Marketing</span></div>
-      </div>
-    </section>
+  <main class="stage" id="scenes-container"></main>
 
-    <section class="scene" id="scene-2">
-      <div class="s2-morph-stage">
-        <div class="morph-box">
-          <div class="morph-word">person</div>
-          <div class="morph-icon" aria-label="Person Icon">
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-              <circle cx="32" cy="21" r="11" fill="#111318" />
-              <path d="M13 54C13 42.5 21.5 35 32 35C42.5 35 51 42.5 51 54" stroke="#111318" stroke-width="6" stroke-linecap="round" />
-            </svg>
-          </div>
-        </div>
-        <div class="s2-caption">AI marketers ko <span class="hl-wrap">replace nahi karta</span></div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-3">
-      <div class="s3-stage">
-        <div class="s3-running-text">Aaj dekhte hain kaise <span class="hl-wrap">AI ne campaign</span></div>
-        <div class="card-15-15">
-          <div class="card-15-header"><span>CARD 15/15</span><span class="card-15-tag">INSET MOTION</span></div>
-          <div class="card-15-inner-label">AI Campaign Flow</div>
-          <div class="card-15-header"><span>REPORTING TIME</span><span>80% LESS</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-4">
-      <div class="s4-explainer">
-        <div class="s4-stat"><span class="hl-wrap">80%</span></div>
-        <div class="s4-desc">reporting time tak reduce kiya</div>
-        <div class="explainer-bars">
-          <div class="bar-row">
-            <span>Manual Reporting (Before) — 100% Hours</span>
-            <div class="bar-track"><div class="bar-fill-manual"></div></div>
-          </div>
-          <div class="bar-row">
-            <span>AI Automated Workflow (Now) — 20% Time</span>
-            <div class="bar-track"><div class="bar-fill-ai"></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-5">
-      <div class="s5-round-stage">
-        <div class="s5-workflow-header">
-          <div class="s5-workflow-word">AI Workflow</div>
-          <div class="s5-workflow-badge">Auto Cycle Flow</div>
-        </div>
-        <div class="round-card-3-3">
-          <div class="round-card-label">ROUND 3/3</div>
-          <video class="cycle-ref-video" id="cycle-video-5" autoplay loop muted playsinline>
-            <source src="./cycleanimation.mp4" type="video/mp4" />
-            <source src="https://surveyor-saroar.github.io/textanimation/cycleanimation.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="s5-sub">Faster Decisions &amp; <span class="hl-wrap">Better Strategy</span></div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-6">
-      <div class="s6-morph-stage">
-        <div class="s6-initial-text"><span class="hl-wrap">AI Workflow</span></div>
-        <div class="s6-square-card">
-          <video class="cycle-ref-video" id="cycle-video-6" autoplay loop muted playsinline>
-            <source src="./cycleanimation.mp4" type="video/mp4" />
-            <source src="https://surveyor-saroar.github.io/textanimation/cycleanimation.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="s6-final-text">80% <span class="hl-wrap">Faster</span></div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-7">
-      <div class="s7-chip-stage">
-        <div class="cobalt-chip-card">
-          <svg class="circuit-bg-svg" viewBox="0 0 320 320" fill="none">
-            <path d="M0 70 H75 L105 100 H220 L250 70 H320" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
-            <path d="M0 245 H85 L115 215 H210 L245 250 H320" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
-            <path d="M75 0 V65 L105 95" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
-            <path d="M245 320 V255 L215 225" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
-            <line x1="255" y1="145" x2="305" y2="145" stroke="#DBEAFE" stroke-width="6" stroke-linecap="round"/>
-            <line x1="265" y1="172" x2="315" y2="172" stroke="#DBEAFE" stroke-width="6" stroke-linecap="round"/>
-            <line x1="15" y1="155" x2="60" y2="155" stroke="#DBEAFE" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-          <div class="chip-morph-core">
-            <svg class="chip-pins" viewBox="0 0 154 154" fill="none">
-              <g fill="#F8FAFC">
-                <rect x="34" y="0" width="8" height="14" rx="4"/><rect x="54" y="0" width="8" height="14" rx="4"/><rect x="74" y="0" width="8" height="14" rx="4"/><rect x="94" y="0" width="8" height="14" rx="4"/><rect x="114" y="0" width="8" height="14" rx="4"/>
-                <rect x="34" y="140" width="8" height="14" rx="4"/><rect x="54" y="140" width="8" height="14" rx="4"/><rect x="74" y="140" width="8" height="14" rx="4"/><rect x="94" y="140" width="8" height="14" rx="4"/><rect x="114" y="140" width="8" height="14" rx="4"/>
-                <rect x="0" y="34" width="14" height="8" rx="4"/><rect x="0" y="54" width="14" height="8" rx="4"/><rect x="0" y="74" width="14" height="8" rx="4"/><rect x="0" y="94" width="14" height="8" rx="4"/><rect x="0" y="114" width="14" height="8" rx="4"/>
-                <rect x="140" y="34" width="14" height="8" rx="4"/><rect x="140" y="54" width="14" height="8" rx="4"/><rect x="140" y="74" width="14" height="8" rx="4"/><rect x="140" y="94" width="14" height="8" rx="4"/><rect x="140" y="114" width="14" height="8" rx="4"/>
-              </g>
-            </svg>
-            <div class="chip-inner-die"></div>
-            <div class="chip-m-glyph">m</div>
-            <div class="chip-dot-hole"></div>
-          </div>
-        </div>
-        <div class="s7-title">AI Engine &bull; <span class="hl-wrap">Marketing Morph</span></div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-8">
-      <div class="s8-stage">
-        <div class="s8-content-row">
-          <div class="s8-safe-box">
-            <div class="safe-visual" aria-label="Safe Icon">
-              <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
-                <rect x="10" y="10" width="44" height="44" rx="7" stroke="#111318" stroke-width="4" fill="#F8FAFC"/>
-                <rect x="18" y="17" width="24" height="30" rx="4" stroke="#111318" stroke-width="3" fill="#E2E8F0"/>
-                <circle cx="30" cy="32" r="7" stroke="#111318" stroke-width="3" fill="#FACC15"/>
-                <line x1="30" y1="27" x2="30" y2="37" stroke="#111318" stroke-width="2.5"/>
-                <line x1="25" y1="32" x2="35" y2="32" stroke="#111318" stroke-width="2.5"/>
-                <rect x="15" y="54" width="6" height="5" rx="2" fill="#111318"/>
-                <rect x="43" y="54" width="6" height="5" rx="2" fill="#111318"/>
-              </svg>
-            </div>
-          </div>
-          <div class="s8-text-wrap">
-            <div class="s8-typed-text">Saroar alam</div>
-            <div class="s8-back-to-safe-label">Text &rarr; Safe Morph</div>
-          </div>
-        </div>
-        <div class="s8-ground-line"></div>
-        <div class="s8-ground-strip"></div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-9">
-      <div class="s9-stage">
-        <div class="s9-line">
-          <span>Give your</span>
-          <span class="bot-headset-badge s9-bot" aria-label="Bot Mascot">
-            <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
-              <path d="M12 34C12 20 20 12 32 12C44 12 52 20 52 34" stroke="#22C55E" stroke-width="6" stroke-linecap="round"/>
-              <circle cx="32" cy="36" r="16" fill="#090D16"/>
-              <ellipse cx="27" cy="34" rx="3" ry="6" fill="#FFFFFF"/>
-              <ellipse cx="38" cy="34" rx="3" ry="6" fill="#FFFFFF"/>
-              <path d="M14 34V44C14 47 17 49 20 49H30" stroke="#22C55E" stroke-width="4.5" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span><span class="hl-wrap">a phone</span></span>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-10">
-      <div class="s10-stage">
-        <div class="s10-row">
-          <span>Its own</span>
-          <span class="call-pill-green">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M6.6 10.8C8 13.6 10.4 16 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 14.9C17.6 15.3 18.8 15.5 20 15.5C20.6 15.5 21 15.9 21 16.5V20C21 20.6 20.6 21 20 21C10.6 21 3 13.4 3 4C3 3.4 3.4 3 4 3H7.5C8.1 3 8.5 3.4 8.5 4C8.5 5.2 8.7 6.4 9.1 7.5C9.2 7.9 9.1 8.3 8.8 8.6L6.6 10.8Z" fill="#FFFFFF"/>
-            </svg>
-            <span>&bull;&bull;&bull;&bull;&bull;</span>
-          </span>
-          <span><span class="hl-wrap">number</span></span>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-11">
-      <div class="s11-stage">
-        <div class="s11-heading"><span class="hl-wrap">Answers your calls</span></div>
-        <div class="phone-frame-card">
-          <div class="dynamic-island-bar">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span class="bot-headset-badge" style="width:36px;height:36px;box-shadow:none;border-width:2px;">
-                <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
-                  <circle cx="32" cy="36" r="16" fill="#090D16"/>
-                  <ellipse cx="27" cy="34" rx="3" ry="6" fill="#FFFFFF"/>
-                  <ellipse cx="38" cy="34" rx="3" ry="6" fill="#FFFFFF"/>
-                </svg>
-              </span>
-              <div>
-                <div class="di-title">Grok Bot</div>
-                <div class="di-sub">Forwarding Call</div>
-              </div>
-            </div>
-            <span style="background:#ef4444;color:#fff;font-size:11px;font-weight:900;padding:5px 10px;border-radius:999px;">LIVE</span>
-          </div>
-          <div class="phone-mini-grid">
-            <div class="mini-app-tile g">Call</div>
-            <div class="mini-app-tile b">Mail</div>
-            <div class="mini-app-tile y">Notes</div>
-            <div class="mini-app-tile b">Maps</div>
-            <div class="mini-app-tile g">Chat</div>
-            <div class="mini-app-tile">Clock</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-12">
-      <div class="s12-stage">
-        <div class="s12-title"><span class="hl-wrap">Text your customers</span> &amp; callback list</div>
-        <div class="chat-preview-panel">
-          <div class="bubble-green b1">
-            Hi Gonzalo! Here's your quote:
-            <div class="quote-card-box">
-              <div style="font-size:11px;font-weight:800;color:#4b5563;">PROJECT QUOTE</div>
-              <div class="quote-price">$1,000.00</div>
-            </div>
-          </div>
-          <div class="bubble-gray b2">14 missed calls today. Your callback list is ready.</div>
-          <div class="bubble-dark b3">Let's go, I'll call them now.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-13">
-      <div class="s13-stage">
-        <div class="allo-badge">
-          <span>&#9742;&#10024;</span>
-          <span>allo</span>
-        </div>
-        <div class="s13-connect-line">
-          <span>Connect Allo to</span>
-          <span class="bot-headset-badge" style="background:#ffffff;">
-            <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
-              <path d="M12 34C12 20 20 12 32 12C44 12 52 20 52 34" stroke="#16A34A" stroke-width="6" stroke-linecap="round"/>
-              <circle cx="32" cy="36" r="16" fill="#090D16"/>
-              <ellipse cx="27" cy="34" rx="3" ry="6" fill="#FFFFFF"/>
-              <ellipse cx="38" cy="34" rx="3" ry="6" fill="#FFFFFF"/>
-            </svg>
-          </span>
-          <span style="color:var(--yellow);">Grok Bot</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-14">
-      <div class="new-anim-card">
-        <div class="orbit-ring"><div class="orbit-dot"></div><div class="orbit-core">AI</div></div>
-        <div class="new-anim-title">Orbiting <span class="hl-wrap">Node Motion</span></div>
-        <div class="new-anim-sub">Continuous circular node rotation around core</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-15">
-      <div class="new-anim-card">
-        <div class="wave-bars">
-          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
-        </div>
-        <div class="new-anim-title">Staggered <span class="hl-wrap">Equalizer Wave</span></div>
-        <div class="new-anim-sub">Phase-delayed vertical bars animation</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-16">
-      <div class="new-anim-card">
-        <div class="counter-box">3.5x ROI</div>
-        <div class="new-anim-title">Pop Counter <span class="hl-wrap">Impact</span></div>
-        <div class="new-anim-sub">Spring scale punch for campaign metrics</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-17">
-      <div class="new-anim-card">
-        <div class="ticker-window">
-          <div class="ticker-track">
-            &bull; AUTO LEADS &bull; SMART REPLIES &bull; INSTANT CALLS &bull; LIVE ANALYTICS &bull; AUTO LEADS &bull; SMART REPLIES &bull; INSTANT CALLS &bull; LIVE ANALYTICS &nbsp;
-          </div>
-        </div>
-        <div class="new-anim-title">Infinite <span class="hl-wrap">Marquee Ticker</span></div>
-        <div class="new-anim-sub">Seamless horizontal news/promo ribbon</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-18">
-      <div class="new-anim-card">
-        <div class="radar-wrap">
-          <div class="radar-ring"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div>
-          <span style="font-weight:900;font-size:15px;">LIVE</span>
-        </div>
-        <div class="new-anim-title">Radar <span class="hl-wrap">Pulse Ripple</span></div>
-        <div class="new-anim-sub">Expanding signal rings for active calls</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-19">
-      <div class="new-anim-card">
-        <div class="steps-row">
-          <div class="step-node s-a">1. Capture Lead</div>
-          <div class="step-node s-b">2. AI Follow-Up</div>
-          <div class="step-node s-c">3. Book Meeting</div>
-        </div>
-        <div class="new-anim-title">Sequential <span class="hl-wrap">Stepper Glow</span></div>
-        <div class="new-anim-sub">Step-by-step highlight progression</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-20">
-      <div class="new-anim-card">
-        <div class="converge-row">
-          <div class="conv-left">CRM Data</div>
-          <div class="conv-right">Voice Bot</div>
-        </div>
-        <div class="new-anim-title">Converging <span class="hl-wrap">Split Cards</span></div>
-        <div class="new-anim-sub">Left and right elements meet at center</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-21">
-      <div class="new-anim-card">
-        <div class="glow-pill">AI Engine Active</div>
-        <div class="new-anim-title">Neon Glow <span class="hl-wrap">Breathing</span></div>
-        <div class="new-anim-sub">Soft ambient aura pulse animation</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-22">
-      <div class="new-anim-card">
-        <div class="tilt-box">Smart Call Routing</div>
-        <div class="new-anim-title">Pendulum <span class="hl-wrap">Tilt Motion</span></div>
-        <div class="new-anim-sub">Gentle angular sway and lift</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-23">
-      <div class="new-anim-card">
-        <div class="tags-cloud">
-          <span class="float-tag">#Automation</span>
-          <span class="float-tag">#VoiceAI</span>
-          <span class="float-tag">#Conversion</span>
-        </div>
-        <div class="new-anim-title">Floating <span class="hl-wrap">Tag Cloud</span></div>
-        <div class="new-anim-sub">Staggered vertical bobbing chips</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-24">
-      <div class="new-anim-card">
-        <div class="flip-badge-card">24/7 Instant Response</div>
-        <div class="new-anim-title">3D Flip <span class="hl-wrap">Badge Reveal</span></div>
-        <div class="new-anim-sub">Perspective X-axis badge flip</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-25">
-      <div class="new-anim-card">
-        <div class="rubber-pill">Zero Missed Leads!</div>
-        <div class="new-anim-title">Elastic <span class="hl-wrap">Rubber Stretch</span></div>
-        <div class="new-anim-sub">Squash-and-stretch spring motion</div>
-      </div>
-    </section>
-
-    <section class="scene" id="scene-26">
-      <div class="finale-banner">
-        <div style="font-size:12px;letter-spacing:0.08em;color:var(--yellow);font-weight:900;">26-SCENE MILESTONE</div>
-        <div style="font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;">Next: Reference Shape Morphing</div>
-        <div style="font-size:13px;opacity:0.85;">Scenes 27–31 inspired by HopEdits Shape Morphing</div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         NEW SCENES 27-31 (FROM REFERENCE VIDEO video_1.mp4)
-         ===================================================================== -->
-    <!-- SCENE 27: Soft Glass Pill "this is how ..." -->
-    <section class="scene" id="scene-27">
-      <div class="glass-pill-box">
-        <strong style="color:#111318;">this is</strong> how ...
-      </div>
-    </section>
-
-    <!-- SCENE 28: Blue Capsule "shape morphing" -->
-    <section class="scene" id="scene-28">
-      <div class="blue-capsule-pill">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
-          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/>
-        </svg>
-        <span>shape <span style="opacity:0.85;font-weight:500;">morphing</span></span>
-      </div>
-    </section>
-
-    <!-- SCENE 29: HopEdits 7500 Subscribers Profile Card -->
-    <section class="scene" id="scene-29">
-      <div class="channel-profile-card">
-        <div class="channel-header-row">
-          <div class="hope-circle-logo">HOPE</div>
-          <div style="text-align:left;">
-            <div style="font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:700;color:#111318;line-height:1.15;">HopEdits</div>
-            <div style="font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:600;color:#6b7280;">7500 Subscribers</div>
-          </div>
-        </div>
-        <div style="background:#f8fafc;border:1.5px solid #e5e7eb;border-radius:18px;padding:14px;text-align:center;font-weight:800;font-size:14px;color:#111318;">
-          Featured Tutorial: Shape Morphing UI
-        </div>
-      </div>
-    </section>
-
-    <!-- SCENE 30: Shape Morphing Card + Cartoon Hand Cursor Tap -->
-    <section class="scene" id="scene-30">
-      <div class="tutorial-canvas-card">
-        <div style="font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;color:#111318;">Shape Morphing</div>
-        <div class="mini-nodes-row">
-          <div class="mini-blue-pill">&#63743; shape morphing</div>
-          <div class="mini-soft-pill">shape morph</div>
-          <div style="background:#ffffff;border:1.5px solid #d1d5db;border-radius:14px;padding:8px 12px;font-size:11px;font-weight:800;">
-            HopEdits<br><span style="color:#6b7280;font-weight:600;">7500 Subscribers</span>
-          </div>
-        </div>
-
-        <!-- Cartoon Glove Hand Cursor -->
-        <svg class="cartoon-hand-pointer" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <path d="M28 10C28 6.5 34 6.5 34 10V34H37V24C37 20.5 43 20.5 43 24V34H46V26C46 22.5 52 22.5 52 26V35H55V30C55 26.5 61 26.5 61 30V48C61 60 51 68 39 68H31C21 68 15 60 13 49L10 38C9 34.5 14 32 17 35L24 42V10H28Z" fill="#FFFFFF" stroke="#111318" stroke-width="4" stroke-linejoin="round"/>
-          <line x1="34" y1="45" x2="34" y2="56" stroke="#111318" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="42" y1="45" x2="42" y2="56" stroke="#111318" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="50" y1="45" x2="50" y2="56" stroke="#111318" stroke-width="3.2" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </section>
-
-    <!-- SCENE 31: Zoom & Vibrant Red-Coral Flash Finale -->
-    <section class="scene" id="scene-31">
-      <div class="flash-finale-card">
-        <div style="font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;color:#111318;">Shape Morphing</div>
-        <div class="mini-nodes-row">
-          <div class="mini-blue-pill" style="transform:rotate(-5deg);">&#63743; shape morphing</div>
-          <div class="mini-soft-pill">Morph Keyframe</div>
-        </div>
-        <div style="font-size:13px;font-weight:800;color:#4b5563;">
-          Complete 31-Scene Master Sequence &bull; HopEdits Style Finale
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="hud-controls" aria-label="Scene navigation 1 to 31">
-    <button class="dot-btn active" data-idx="0">1</button>
-    <button class="dot-btn" data-idx="1">2</button>
-    <button class="dot-btn" data-idx="2">3</button>
-    <button class="dot-btn" data-idx="3">4</button>
-    <button class="dot-btn" data-idx="4">5</button>
-    <button class="dot-btn" data-idx="5">6</button>
-    <button class="dot-btn" data-idx="6">7</button>
-    <button class="dot-btn" data-idx="7">8</button>
-    <button class="dot-btn" data-idx="8">9</button>
-    <button class="dot-btn" data-idx="9">10</button>
-    <button class="dot-btn" data-idx="10">11</button>
-    <button class="dot-btn" data-idx="11">12</button>
-    <button class="dot-btn" data-idx="12">13</button>
-    <button class="dot-btn" data-idx="13">14</button>
-    <button class="dot-btn" data-idx="14">15</button>
-    <button class="dot-btn" data-idx="15">16</button>
-    <button class="dot-btn" data-idx="16">17</button>
-    <button class="dot-btn" data-idx="17">18</button>
-    <button class="dot-btn" data-idx="18">19</button>
-    <button class="dot-btn" data-idx="19">20</button>
-    <button class="dot-btn" data-idx="20">21</button>
-    <button class="dot-btn" data-idx="21">22</button>
-    <button class="dot-btn" data-idx="22">23</button>
-    <button class="dot-btn" data-idx="23">24</button>
-    <button class="dot-btn" data-idx="24">25</button>
-    <button class="dot-btn" data-idx="25">26</button>
-    <button class="dot-btn" data-idx="26">27</button>
-    <button class="dot-btn" data-idx="27">28</button>
-    <button class="dot-btn" data-idx="28">29</button>
-    <button class="dot-btn" data-idx="29">30</button>
-    <button class="dot-btn" data-idx="30">31</button>
+  <nav class="hud-controls" id="hud-nav" aria-label="Scene navigation 1 to 46">
     <button class="dot-btn" id="toggle-play">Pause</button>
   </nav>
 
   <script>
+    const totalScenes = 46;
+    const container = document.getElementById('scenes-container');
+    const nav = document.getElementById('hud-nav');
+    const toggleBtn = document.getElementById('toggle-play');
+
+    const tileClasses = [
+      'tile-slide-mirror', 'tile-whip-pan', 'tile-zoom-in', 'tile-zoom-out',
+      'tile-flip-3d', 'tile-diagonal', 'tile-split-shutter', 'tile-elastic-bounce',
+      'tile-skew-warp', 'tile-iris-mask', 'tile-pendulum', 'tile-glitch-slice'
+    ];
+    const newTrClasses = [
+      'tr-cross-fade', 'tr-blur-dissolve', 'tr-clip-reveal', 'tr-slide-push',
+      'tr-dive-zoom', 'tr-color-flash', 'tr-bubble-cascade'
+    ];
+    const allTransitionClasses = [...tileClasses, ...newTrClasses];
+
+    const customSceneHTML = {
+      1: `<div class="s1-box"><div class="s1-welcome">Welcome to</div><h1 class="s1-main">AI in Industries</h1><div class="s1-sub">Episode 02: <span class="hl-wrap">Marketing</span></div></div>`,
+      27: `<div class="glass-pill-box"><strong style="color:#111318;">this is</strong> how ...</div>`,
+      28: `<div class="blue-capsule-pill"><span>&#63743; shape <span style="opacity:0.85;font-weight:500;">morphing</span></span></div>`,
+      29: `<div class="channel-profile-card"><div class="channel-header-row"><div class="hope-circle-logo">HOPE</div><div style="text-align:left;"><div style="font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:700;">HopEdits</div><div style="font-size:clamp(1.05rem,2.4vw,1.35rem);color:#6b7280;">7500 Subscribers</div></div></div><div style="background:#f8fafc;border:1.5px solid #e5e7eb;border-radius:18px;padding:14px;font-weight:800;">Featured Tutorial: Shape Morphing UI</div></div>`,
+      30: `<div class="tutorial-canvas-card"><div style="font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;">Shape Morphing</div><div class="mini-nodes-row"><div class="mini-blue-pill">&#63743; shape morphing</div><div class="mini-soft-pill">shape morph</div></div><svg class="cartoon-hand-pointer" viewBox="0 0 80 80" fill="none"><path d="M28 10C28 6.5 34 6.5 34 10V34H37V24C37 20.5 43 20.5 43 24V34H46V26C46 22.5 52 22.5 52 26V35H55V30C55 26.5 61 26.5 61 30V48C61 60 51 68 39 68H31C21 68 15 60 13 49L10 38C9 34.5 14 32 17 35L24 42V10H28Z" fill="#FFFFFF" stroke="#111318" stroke-width="4" stroke-linejoin="round"/></svg></div>`,
+      32: `<div class="new-anim-card"><div class="svg-badge-circle anim-rocket-launch" style="background:#fef08a;"><svg width="48" height="48" viewBox="0 0 64 64" fill="none"><path d="M32 6C22 18 20 32 22 44H42C44 32 42 18 32 6Z" fill="#3B5BFD" stroke="#111318" stroke-width="3.5"/><circle cx="32" cy="26" r="5.5" fill="#FFFFFF" stroke="#111318" stroke-width="3"/></svg></div><div class="new-anim-title">Scale Your <span class="hl-wrap">Creative Brand</span></div><div class="new-anim-sub">A01: Kinetic Typography &bull; Cross-Fade</div></div>`,
+      33: `<div class="new-anim-card"><div class="anim-shape-morph-box"><svg width="44" height="44" viewBox="0 0 64 64" fill="none"><polygon points="32,8 39,24 56,26 43,38 47,55 32,46 17,55 21,38 8,26 25,24" fill="#FACC15" stroke="#111318" stroke-width="3.5"/></svg></div><div class="new-anim-title">Smart <span class="hl-wrap">Geometry Morph</span></div><div class="new-anim-sub">A02: Shape &amp; Icon Morph &bull; Blur Dissolve</div></div>`,
+      34: `<div class="new-anim-card"><div class="svg-badge-circle" style="background:#dcfce7;"><svg width="44" height="44" viewBox="0 0 64 64" fill="none"><path d="M14 50L20 34L44 10L54 20L30 44L14 50Z" fill="#FACC15" stroke="#111318" stroke-width="3.5"/></svg></div><div class="new-anim-title">Precision <span class="hl-wrap">Marker Highlight</span></div><div class="new-anim-sub">A03: Highlight Sweep &bull; Clip-Path Reveal</div></div>`,
+      35: `<div class="new-anim-card"><div class="orbit-ring"><div class="orbit-dot" style="background:#16a34a;"></div><div class="orbit-core">AI</div></div><div class="new-anim-title">Global <span class="hl-wrap">Cloud Sync</span></div><div class="new-anim-sub">A04: Orbiting Motion &bull; Slide &amp; Push</div></div>`,
+      36: `<div class="new-anim-card"><div class="wave-bars"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div><div class="new-anim-title">Studio <span class="hl-wrap">Voice Clarity</span></div><div class="new-anim-sub">A05: Wave Equalizer &bull; Scale / Dive-In</div></div>`,
+      37: `<div class="new-anim-card"><div class="counter-box">+240%</div><div class="new-anim-title">Conversion <span class="hl-wrap">Growth Surge</span></div><div class="new-anim-sub">A06: Metric Pop &bull; Color Flash</div></div>`,
+      38: `<div class="new-anim-card"><div class="ticker-window"><div class="ticker-track">&bull; FAST RENDER &bull; VECTOR SVG &bull; 60FPS SMOOTH &bull; ZERO LAG &bull; FAST RENDER &bull; VECTOR SVG &bull; 60FPS SMOOTH &bull; ZERO LAG &nbsp;</div></div><div class="new-anim-title">Real-Time <span class="hl-wrap">Data Stream</span></div><div class="new-anim-sub">A07: Marquee Ticker &bull; Bubble Cascade</div></div>`,
+      39: `<div class="new-anim-card"><div class="radar-wrap"><div class="radar-ring"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><span style="font-weight:900;">LIVE</span></div><div class="new-anim-title">Active <span class="hl-wrap">Signal Broadcast</span></div><div class="new-anim-sub">A08: Radar Pulse &bull; Cross-Fade</div></div>`,
+      40: `<div class="new-anim-card"><div class="steps-row"><div class="step-node s-a">1. Verify</div><div class="step-node s-b">2. Encrypt</div><div class="step-node s-c">3. Deploy</div></div><div class="new-anim-title">Verified <span class="hl-wrap">Pipeline Flow</span></div><div class="new-anim-sub">A09: Stepper Glow &bull; Blur Dissolve</div></div>`,
+      41: `<div class="new-anim-card"><div class="converge-row"><div class="conv-left">Design SVG</div><div class="conv-right">Motion Code</div></div><div class="new-anim-title">Unified <span class="hl-wrap">System Bridge</span></div><div class="new-anim-sub">A10: Converging Motion &bull; Clip-Path Reveal</div></div>`,
+      42: `<div class="new-anim-card"><div class="glow-pill">Neural Core Online</div><div class="new-anim-title">Ambient <span class="hl-wrap">Pulse Aura</span></div><div class="new-anim-sub">A11: Neon Glow Breathing &bull; Slide &amp; Push</div></div>`,
+      43: `<div class="new-anim-card"><div class="tilt-box">Instant Lead Alert</div><div class="new-anim-title">Dynamic <span class="hl-wrap">Sway Notification</span></div><div class="new-anim-sub">A12: Pendulum Tilt &bull; Scale / Dive-In</div></div>`,
+      44: `<div class="new-anim-card"><div class="rubber-pill">Elastic UI Snap!</div><div class="new-anim-title">Spring <span class="hl-wrap">Squash &amp; Stretch</span></div><div class="new-anim-sub">A14: Rubber Stretch &bull; Color Flash</div></div>`,
+      45: `<div class="new-anim-card"><div class="mini-blue-pill" style="transform:none;font-size:18px;padding:12px 24px;">Launch Campaign</div><svg class="cartoon-hand-pointer" viewBox="0 0 80 80" fill="none"><path d="M28 10C28 6.5 34 6.5 34 10V34H37V24C37 20.5 43 20.5 43 24V34H46V26C46 22.5 52 22.5 52 26V35H55V30C55 26.5 61 26.5 61 30V48C61 60 51 68 39 68H31C21 68 15 60 13 49L10 38C9 34.5 14 32 17 35L24 42V10H28Z" fill="#FFFFFF" stroke="#111318" stroke-width="4" stroke-linejoin="round"/></svg><div class="new-anim-title">Interactive <span class="hl-wrap">Tap Action</span></div><div class="new-anim-sub">A13: Hand Cursor Tap &bull; Bubble Cascade</div></div>`,
+      46: `<div class="finale-banner"><div class="svg-badge-circle anim-wiggle-trophy" style="background:var(--yellow);"><svg width="48" height="48" viewBox="0 0 64 64" fill="none"><path d="M20 12H44V26C44 34 38 40 32 40C26 40 20 34 20 26V12Z" fill="#F97316" stroke="#111318" stroke-width="3.5"/></svg></div><div style="font-size:12px;color:var(--yellow);font-weight:900;">ALL 46 SCENES COMPLETE</div><div style="font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;">Master Motion Showreel</div></div>`
+    };
+
+    const sceneMeta = [];
+    for (let i = 1; i <= totalScenes; i++) {
+      const sec = document.createElement('section');
+      sec.className = 'scene';
+      sec.id = `scene-${i}`;
+      sec.innerHTML = customSceneHTML[i] || `<div class="new-anim-card"><div class="new-anim-title">Scene ${i} &bull; <span class="hl-wrap">Motion Active</span></div><div class="new-anim-sub">Combined Showreel Sequence (${i} / 46)</div></div>`;
+      container.appendChild(sec);
+
+      const btn = document.createElement('button');
+      btn.className = 'dot-btn';
+      btn.dataset.idx = String(i - 1);
+      btn.textContent = String(i);
+      nav.insertBefore(btn, toggleBtn);
+
+      const isNewTr = i >= 32;
+      const trClass = isNewTr ? newTrClasses[(i - 32) % newTrClasses.length] : tileClasses[(i - 1) % tileClasses.length];
+      sceneMeta.push({
+        type: i <= 31 ? `SCENE ${i} MOTION` : `CUSTOM ANIM A${i - 31}`,
+        duration: 3800,
+        tileClass: trClass,
+        tileLabel: trClass.toUpperCase(),
+        useTileFlash: !isNewTr
+      });
+    }
+
     const scenes = Array.from(document.querySelectorAll('.scene'));
     const buttons = Array.from(document.querySelectorAll('.dot-btn[data-idx]'));
     const tileBadges = Array.from(document.querySelectorAll('.tile-badge'));
     const tileFlash = document.getElementById('motion-tile-flash');
-    const toggleBtn = document.getElementById('toggle-play');
-    const vid5 = document.getElementById('cycle-video-5');
-    const vid6 = document.getElementById('cycle-video-6');
-
     const teleScene = document.getElementById('tele-scene');
     const teleTime = document.getElementById('tele-time');
     const teleTotalTime = document.getElementById('tele-total-time');
     const teleType = document.getElementById('tele-type');
     const teleActiveTile = document.getElementById('tele-active-tile');
 
-    const allTileClasses = [
-      'tile-slide-mirror', 'tile-whip-pan', 'tile-zoom-in', 'tile-zoom-out',
-      'tile-flip-3d', 'tile-diagonal', 'tile-split-shutter', 'tile-elastic-bounce',
-      'tile-skew-warp', 'tile-iris-mask', 'tile-pendulum', 'tile-glitch-slice'
-    ];
-
-    const sceneMeta = [
-      // Scenes 1-13
-      { type: 'KINETIC TYPOGRAPHY', duration: 3800, tileClass: 'tile-slide-mirror', tileLabel: '1. SLIDE & MIRROR' },
-      { type: 'SHAPE / ICON MORPHING', duration: 4800, tileClass: 'tile-whip-pan', tileLabel: '2. WHIP PAN' },
-      { type: '15/15 CARD INSET MOTION', duration: 4200, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN' },
-      { type: 'EXPLAINER BAR MOTION', duration: 4200, tileClass: 'tile-zoom-out', tileLabel: '4. ZOOM-OUT' },
-      { type: 'WORKFLOW + ROUND 3/3 CYCLE', duration: 5000, tileClass: 'tile-flip-3d', tileLabel: '5. 3D FLIP' },
-      { type: 'SQUARE CYCLE MORPH (5S)', duration: 6500, tileClass: 'tile-diagonal', tileLabel: '6. DIAGONAL WIPE' },
-      { type: 'CHIP -> M -> DOT MORPH', duration: 5800, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN' },
-      { type: 'SAFE -> SAROAR ALAM -> GROUND', duration: 6800, tileClass: 'tile-slide-mirror', tileLabel: '1. SLIDE & MIRROR' },
-      { type: 'BOT MASCOT MORPH', duration: 4000, tileClass: 'tile-whip-pan', tileLabel: '2. WHIP PAN' },
-      { type: 'CALL PILL NUMBER MORPH', duration: 4000, tileClass: 'tile-flip-3d', tileLabel: '5. 3D FLIP' },
-      { type: 'CALL FORWARDING UI MOTION', duration: 4800, tileClass: 'tile-zoom-out', tileLabel: '4. ZOOM-OUT' },
-      { type: 'QUOTE CHAT & CALLBACK UI', duration: 5400, tileClass: 'tile-diagonal', tileLabel: '6. DIAGONAL WIPE' },
-      { type: 'ALLO + GROK BOT MORPH', duration: 5000, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN' },
-      // Scenes 14-26
-      { type: 'ORBITING NODES RING', duration: 4200, tileClass: 'tile-split-shutter', tileLabel: '7. SPLIT SHUTTER' },
-      { type: 'STAGGERED EQUALIZER WAVE', duration: 4200, tileClass: 'tile-elastic-bounce', tileLabel: '8. ELASTIC BOUNCE' },
-      { type: 'POP COUNTER IMPACT', duration: 4000, tileClass: 'tile-skew-warp', tileLabel: '9. SKEW WARP' },
-      { type: 'INFINITE MARQUEE TICKER', duration: 4500, tileClass: 'tile-iris-mask', tileLabel: '10. IRIS MASK' },
-      { type: 'RADAR PULSE RIPPLE', duration: 4200, tileClass: 'tile-pendulum', tileLabel: '11. PENDULUM SWING' },
-      { type: 'SEQUENTIAL STEPPER GLOW', duration: 4200, tileClass: 'tile-glitch-slice', tileLabel: '12. GLITCH SLICE' },
-      { type: 'CONVERGING SPLIT CARDS', duration: 4000, tileClass: 'tile-split-shutter', tileLabel: '7. SPLIT SHUTTER' },
-      { type: 'NEON GLOW BREATHING', duration: 4000, tileClass: 'tile-elastic-bounce', tileLabel: '8. ELASTIC BOUNCE' },
-      { type: 'PENDULUM TILT MOTION', duration: 4000, tileClass: 'tile-skew-warp', tileLabel: '9. SKEW WARP' },
-      { type: 'FLOATING TAG CLOUD', duration: 4000, tileClass: 'tile-iris-mask', tileLabel: '10. IRIS MASK' },
-      { type: '3D FLIP BADGE REVEAL', duration: 4000, tileClass: 'tile-pendulum', tileLabel: '11. PENDULUM SWING' },
-      { type: 'ELASTIC RUBBER STRETCH', duration: 4000, tileClass: 'tile-glitch-slice', tileLabel: '12. GLITCH SLICE' },
-      { type: '26-SCENE MILESTONE', duration: 3800, tileClass: 'tile-iris-mask', tileLabel: '10. IRIS MASK' },
-      // New Scenes 27-31 (Reference Video video_1.mp4)
-      { type: 'GLASS PILL REVEAL (THIS IS HOW)', duration: 3600, tileClass: 'tile-iris-mask', tileLabel: '10. IRIS MASK' },
-      { type: 'BLUE CAPSULE SHAPE MORPH', duration: 3800, tileClass: 'tile-elastic-bounce', tileLabel: '8. ELASTIC BOUNCE' },
-      { type: 'HOPEDITS PROFILE CARD POP', duration: 4000, tileClass: 'tile-flip-3d', tileLabel: '5. 3D FLIP' },
-      { type: 'HAND CURSOR CLICK MORPH', duration: 4400, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN' },
-      { type: 'COLOR FLASH ZOOM FINALE', duration: 4200, tileClass: 'tile-glitch-slice', tileLabel: '12. GLITCH SLICE' }
-    ];
-
-    const totalDurationMs = sceneMeta.reduce((acc, s) => acc + s.duration, 0);
-    const startOffsetsMs = sceneMeta.map((_, idx) =>
-      sceneMeta.slice(0, idx).reduce((acc, s) => acc + s.duration, 0)
-    );
-
     let currentIdx = 0;
     let sceneElapsedMs = 0;
+    let totalElapsedMs = 0;
     let isPlaying = true;
     let nextSceneTimer = null;
-    let lastTickTime = performance.now();
-
-    function formatSec(ms) {
-      return `${(ms / 1000).toFixed(1)}s`;
-    }
+    let lastTick = performance.now();
 
     function updateTelemetry() {
       const meta = sceneMeta[currentIdx];
-      const clampedSceneMs = Math.min(sceneElapsedMs, meta.duration);
-      const totalElapsedMs = Math.min(startOffsetsMs[currentIdx] + clampedSceneMs, totalDurationMs);
-
-      teleScene.textContent = `SCENE ${currentIdx + 1} / ${scenes.length}`;
-      teleTime.textContent = `TIME: ${formatSec(clampedSceneMs)} / ${formatSec(meta.duration)}`;
-      teleTotalTime.textContent = `TOTAL TIME: ${formatSec(totalElapsedMs)} / ${formatSec(totalDurationMs)}`;
+      teleScene.textContent = `SCENE ${currentIdx + 1} / ${totalScenes}`;
+      teleTime.textContent = `TIME: ${(Math.min(sceneElapsedMs, meta.duration) / 1000).toFixed(1)}s / ${(meta.duration / 1000).toFixed(1)}s`;
+      teleTotalTime.textContent = `TOTAL TIME: ${(totalElapsedMs / 1000).toFixed(1)}s`;
       teleType.textContent = `ANIMATION: ${meta.type}`;
-      teleActiveTile.textContent = `MOTION TILE: ${meta.tileLabel}`;
-
-      tileBadges.forEach((badge) => {
-        badge.classList.toggle('current', badge.dataset.tile === meta.tileClass);
-      });
-    }
-
-    function triggerTileGridFlash() {
-      tileFlash.classList.remove('run');
-      void tileFlash.offsetWidth;
-      tileFlash.classList.add('run');
+      teleActiveTile.textContent = `TRANSITION: ${meta.tileLabel}`;
+      tileBadges.forEach(b => b.classList.toggle('current', b.dataset.tile === meta.tileClass));
     }
 
     function showScene(index) {
-      currentIdx = (index + scenes.length) % scenes.length;
+      currentIdx = (index + totalScenes) % totalScenes;
       sceneElapsedMs = 0;
-      lastTickTime = performance.now();
+      lastTick = performance.now();
+      const meta = sceneMeta[currentIdx];
 
-      const activeTileClass = sceneMeta[currentIdx].tileClass;
-      triggerTileGridFlash();
+      tileFlash.classList.remove('run');
+      if (meta.useTileFlash) {
+        void tileFlash.offsetWidth;
+        tileFlash.classList.add('run');
+      }
 
       scenes.forEach((sc, i) => {
-        sc.classList.remove('active', ...allTileClasses);
+        sc.classList.remove('active', ...allTransitionClasses);
         if (i === currentIdx) {
           void sc.offsetWidth;
-          sc.classList.add('active', activeTileClass);
+          sc.classList.add('active', meta.tileClass);
         }
       });
 
-      if (currentIdx === 4 && vid5) {
-        vid5.currentTime = 0;
-        vid5.play().catch(() => {});
-      }
-      if (currentIdx === 5 && vid6) {
-        vid6.currentTime = 0;
-        vid6.play().catch(() => {});
-      }
-
-      buttons.forEach((btn, i) => {
-        btn.classList.toggle('active', i === currentIdx);
-      });
-
+      buttons.forEach((b, i) => b.classList.toggle('active', i === currentIdx));
       updateTelemetry();
-      scheduleNext();
-    }
 
-    function scheduleNext() {
       clearTimeout(nextSceneTimer);
-      if (!isPlaying) return;
-      nextSceneTimer = setTimeout(() => {
-        showScene(currentIdx + 1);
-      }, sceneMeta[currentIdx].duration);
+      if (isPlaying) {
+        nextSceneTimer = setTimeout(() => showScene(currentIdx + 1), meta.duration);
+      }
     }
 
     setInterval(() => {
       const now = performance.now();
       if (isPlaying) {
-        sceneElapsedMs += now - lastTickTime;
+        const dt = now - lastTick;
+        sceneElapsedMs += dt;
+        totalElapsedMs += dt;
       }
-      lastTickTime = now;
+      lastTick = now;
       updateTelemetry();
     }, 100);
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        showScene(Number(btn.dataset.idx));
-      });
-    });
-
+    buttons.forEach(btn => btn.addEventListener('click', () => showScene(Number(btn.dataset.idx))));
     toggleBtn.addEventListener('click', () => {
       isPlaying = !isPlaying;
-      lastTickTime = performance.now();
+      lastTick = performance.now();
       toggleBtn.textContent = isPlaying ? 'Pause' : 'Play';
       if (isPlaying) {
-        if (currentIdx === 4 && vid5) vid5.play().catch(() => {});
-        if (currentIdx === 5 && vid6) vid6.play().catch(() => {});
-        scheduleNext();
+        const rem = Math.max(200, sceneMeta[currentIdx].duration - sceneElapsedMs);
+        clearTimeout(nextSceneTimer);
+        nextSceneTimer = setTimeout(() => showScene(currentIdx + 1), rem);
       } else {
-        if (vid5) vid5.pause();
-        if (vid6) vid6.pause();
         clearTimeout(nextSceneTimer);
       }
     });
