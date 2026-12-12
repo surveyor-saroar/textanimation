@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI in Industries - 13 Scenes + 6 Motion Tile Transitions</title>
+  <title>AI in Industries - 26 Combined Motion Scenes (12 Motion Tile Types)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -24,6 +24,8 @@
       --cobalt: #3b5bfd;
       --green: #16a34a;
       --dark-green: #06281e;
+      --coral: #f97316;
+      --violet: #7c3aed;
     }
 
     html, body {
@@ -65,25 +67,25 @@
     }
 
     /* =====================================================================
-       TOP TELEMETRY HUD (Scene Number, Time, Total Time, Animation Type & Motion Tile Info)
+       TOP TELEMETRY HUD
        ===================================================================== */
     .top-telemetry {
       position: fixed;
-      top: 10px;
+      top: 8px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 50;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      width: min(96vw, 1060px);
+      gap: 4px;
+      width: min(97vw, 1140px);
       background: rgba(255, 255, 255, 0.96);
       border: 2px solid var(--ink);
       box-shadow: 4px 4px 0px var(--ink);
-      padding: 8px 12px;
-      border-radius: 16px;
-      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      font-size: 10.5px;
       font-weight: 800;
     }
 
@@ -92,64 +94,47 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       width: 100%;
     }
 
     .tele-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
+      gap: 4px;
+      padding: 2px 8px;
       border-radius: 999px;
       border: 1.5px solid var(--ink);
       background: #f9fafb;
       white-space: nowrap;
     }
 
-    .tele-chip.scene-pill {
-      background: var(--yellow);
-      font-weight: 900;
-    }
+    .tele-chip.scene-pill { background: var(--yellow); font-weight: 900; }
+    .tele-chip.type-pill { background: #eef2ff; font-weight: 900; }
+    .tele-chip.tile-active-pill { background: #dcfce7; color: #14532d; font-weight: 900; }
 
-    .tele-chip.type-pill {
-      background: #eef2ff;
-      font-weight: 900;
-    }
-
-    .tele-chip.tile-active-pill {
-      background: #dcfce7;
-      color: #14532d;
-      font-weight: 900;
-    }
-
-    /* 6 Motion Tile Types Strip */
     .tile-catalog {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding-top: 4px;
+      gap: 3px;
+      padding-top: 3px;
       border-top: 1px dashed rgba(17, 24, 39, 0.25);
       width: 100%;
-      font-size: 10.5px;
+      font-size: 9.5px;
     }
 
-    .tile-catalog-title {
-      font-weight: 900;
-      color: var(--ink);
-      margin-right: 4px;
-    }
+    .tile-catalog-title { font-weight: 900; color: var(--ink); margin-right: 3px; }
 
     .tile-badge {
-      padding: 2px 7px;
+      padding: 1.5px 6px;
       border-radius: 999px;
       border: 1px solid rgba(17, 24, 39, 0.35);
       background: #ffffff;
       color: var(--muted);
       font-weight: 700;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
 
     .tile-badge.current {
@@ -157,11 +142,10 @@
       color: var(--yellow);
       border-color: var(--ink);
       font-weight: 900;
-      transform: scale(1.04);
     }
 
     /* =====================================================================
-       STAGE & 6 MOTION TILE TRANSITION CLASSES
+       STAGE & 12 MOTION TILE TRANSITION CLASSES (1-6 Original + 7-12 New)
        ===================================================================== */
     .stage {
       position: relative;
@@ -175,7 +159,6 @@
       overflow: hidden;
     }
 
-    /* Motion Tile Mirror Grid Flash Overlay during scene transition */
     .motion-tile-flash {
       position: fixed;
       inset: 0;
@@ -183,24 +166,24 @@
       pointer-events: none;
       opacity: 0;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       grid-template-rows: repeat(3, 1fr);
     }
 
     .motion-tile-flash div {
-      border: 1.5px solid rgba(17, 24, 39, 0.16);
-      background: rgba(250, 204, 21, 0.12);
-      backdrop-filter: blur(2px);
+      border: 1.5px solid rgba(17, 24, 39, 0.14);
+      background: rgba(250, 204, 21, 0.11);
+      backdrop-filter: blur(1.5px);
     }
 
     .motion-tile-flash.run {
-      animation: tileGridPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: tileGridPulse 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes tileGridPulse {
-      0%   { opacity: 0; transform: scale(1.18); }
+      0%   { opacity: 0; transform: scale(1.15); }
       35%  { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(0.96); }
+      100% { opacity: 0; transform: scale(0.97); }
     }
 
     .scene {
@@ -210,72 +193,91 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(95px, 14vh, 130px) clamp(20px, 5vw, 60px) clamp(64px, 10vh, 90px);
+      padding: clamp(102px, 15vh, 136px) clamp(20px, 5vw, 60px) clamp(64px, 10vh, 88px);
       opacity: 0;
       visibility: hidden;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity, filter, clip-path;
     }
 
-    .scene.active {
-      opacity: 1;
-      visibility: visible;
-    }
+    .scene.active { opacity: 1; visibility: visible; }
 
-    /* 1. Slide & Mirror Tile Transition */
-    .scene.active.tile-slide-mirror {
-      animation: tileSlideMirrorIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    /* Original Tiles 1-6 */
+    .scene.active.tile-slide-mirror { animation: tileSlideMirrorIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileSlideMirrorIn {
       0%   { opacity: 0; transform: translateX(100%) scaleX(-0.85); filter: blur(6px); }
       60%  { opacity: 1; transform: translateX(-2%) scaleX(1.02); filter: blur(0px); }
       100% { opacity: 1; transform: translateX(0) scaleX(1); filter: blur(0px); }
     }
 
-    /* 2. Whip Pan Tile Transition */
-    .scene.active.tile-whip-pan {
-      animation: tileWhipPanIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .scene.active.tile-whip-pan { animation: tileWhipPanIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes tileWhipPanIn {
       0%   { opacity: 0; transform: translateX(-110%) skewX(-18deg); filter: blur(12px); }
       70%  { opacity: 1; transform: translateX(1.5%) skewX(3deg); filter: blur(1px); }
       100% { opacity: 1; transform: translateX(0) skewX(0deg); filter: blur(0px); }
     }
 
-    /* 3. Zoom-In Tile Transition */
-    .scene.active.tile-zoom-in {
-      animation: tileZoomIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .scene.active.tile-zoom-in { animation: tileZoomIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileZoomIn {
       0%   { opacity: 0; transform: scale(0.32); filter: blur(8px); }
       75%  { opacity: 1; transform: scale(1.03); filter: blur(0px); }
       100% { opacity: 1; transform: scale(1); filter: blur(0px); }
     }
 
-    /* 4. Zoom-Out Tile Transition */
-    .scene.active.tile-zoom-out {
-      animation: tileZoomOut 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .scene.active.tile-zoom-out { animation: tileZoomOut 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileZoomOut {
       0%   { opacity: 0; transform: scale(1.75); filter: blur(8px); }
       100% { opacity: 1; transform: scale(1); filter: blur(0px); }
     }
 
-    /* 5. 3D Flip Tile Transition */
-    .scene.active.tile-flip-3d {
-      animation: tileFlip3d 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .scene.active.tile-flip-3d { animation: tileFlip3d 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileFlip3d {
       0%   { opacity: 0; transform: rotateY(-85deg) scale(0.82); }
       100% { opacity: 1; transform: rotateY(0deg) scale(1); }
     }
 
-    /* 6. Diagonal Wipe Tile Transition */
-    .scene.active.tile-diagonal {
-      animation: tileDiagonalIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .scene.active.tile-diagonal { animation: tileDiagonalIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes tileDiagonalIn {
       0%   { opacity: 0; transform: translate(65%, -65%) rotate(6deg) scale(0.8); filter: blur(6px); }
       100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); filter: blur(0px); }
+    }
+
+    /* New Motion Tiles 7-12 for Scenes 14-26 */
+    .scene.active.tile-split-shutter { animation: tileSplitShutterIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes tileSplitShutterIn {
+      0%   { opacity: 0; clip-path: inset(0 48% 0 48%); transform: scale(1.08); }
+      100% { opacity: 1; clip-path: inset(0 0% 0 0%); transform: scale(1); }
+    }
+
+    .scene.active.tile-elastic-bounce { animation: tileElasticBounceIn 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes tileElasticBounceIn {
+      0%   { opacity: 0; transform: translateY(-75%) scale(0.75); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .scene.active.tile-skew-warp { animation: tileSkewWarpIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes tileSkewWarpIn {
+      0%   { opacity: 0; transform: translateX(80%) skewY(12deg) scale(0.86); filter: blur(5px); }
+      100% { opacity: 1; transform: translateX(0) skewY(0deg) scale(1); filter: blur(0px); }
+    }
+
+    .scene.active.tile-iris-mask { animation: tileIrisMaskIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes tileIrisMaskIn {
+      0%   { opacity: 0; clip-path: circle(8% at 50% 50%); transform: scale(0.9); }
+      100% { opacity: 1; clip-path: circle(85% at 50% 50%); transform: scale(1); }
+    }
+
+    .scene.active.tile-pendulum { animation: tilePendulumIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform-origin: top center; }
+    @keyframes tilePendulumIn {
+      0%   { opacity: 0; transform: rotate(-22deg) translateY(-20%); }
+      65%  { opacity: 1; transform: rotate(6deg) translateY(0); }
+      100% { opacity: 1; transform: rotate(0deg) translateY(0); }
+    }
+
+    .scene.active.tile-glitch-slice { animation: tileGlitchSliceIn 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes tileGlitchSliceIn {
+      0%   { opacity: 0; transform: translateX(-35%) scaleX(1.15); filter: contrast(1.4) blur(4px); }
+      45%  { opacity: 1; transform: translateX(12%) scaleX(0.96); }
+      100% { opacity: 1; transform: translateX(0) scaleX(1); filter: contrast(1) blur(0px); }
     }
 
     .hl-wrap {
@@ -300,12 +302,10 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
     }
 
-    .scene.active .hl-wrap::before {
-      transform: scaleX(1);
-    }
+    .scene.active .hl-wrap::before { transform: scaleX(1); }
 
     /* =====================================================================
-       SCENE 1: Kinetic Typography
+       SCENES 1-13 STYLES (UNCHANGED)
        ===================================================================== */
     .s1-box { text-align: center; max-width: 860px; }
     .s1-welcome { font-family: 'Caveat', cursive; font-size: clamp(2.5rem, 5vw, 4rem); color: var(--muted); opacity: 0; transform: translateX(-40px); }
@@ -314,14 +314,10 @@
     .scene.active .s1-welcome { animation: kineticSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
     .scene.active .s1-main { animation: kineticPopScale 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards; }
     .scene.active .s1-sub { animation: kineticRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards; }
-
     @keyframes kineticSlideIn { to { opacity: 1; transform: translateX(0); } }
     @keyframes kineticPopScale { to { opacity: 1; transform: scale(1); } }
     @keyframes kineticRise { to { opacity: 1; transform: translateY(0); } }
 
-    /* =====================================================================
-       SCENE 2: Shape / Icon Morphing ("person" -> Person Icon)
-       ===================================================================== */
     .s2-morph-stage { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
     .morph-box { position: relative; width: 280px; height: 150px; display: flex; align-items: center; justify-content: center; }
     .morph-word { position: absolute; font-size: clamp(3.2rem, 6.5vw, 4.8rem); font-weight: 900; letter-spacing: -0.04em; color: var(--ink); }
@@ -332,7 +328,6 @@
     }
     .scene.active .morph-word { animation: wordToIconMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards; }
     .scene.active .morph-icon { animation: iconFromWordMorph 4.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.2s forwards; }
-
     @keyframes wordToIconMorph {
       0%   { opacity: 1; transform: scale(1) skewX(0deg); filter: blur(0px); }
       28%  { opacity: 1; transform: scale(1.12) skewX(-8deg); filter: blur(0px); }
@@ -341,7 +336,6 @@
       92%  { opacity: 1; transform: scale(1.06) skewX(0deg); filter: blur(0px); }
       100% { opacity: 1; transform: scale(1) skewX(0deg); filter: blur(0px); }
     }
-
     @keyframes iconFromWordMorph {
       0%, 34% { opacity: 0; transform: scale(0.2) rotate(-25deg); border-radius: 18px; }
       48%     { opacity: 1; transform: scale(1.08) rotate(0deg); border-radius: 50%; }
@@ -350,9 +344,6 @@
     }
     .s2-caption { font-size: clamp(1.5rem, 3.6vw, 2.5rem); font-weight: 800; max-width: 720px; }
 
-    /* =====================================================================
-       SCENE 3: 15/15 Grey Card Inset
-       ===================================================================== */
     .s3-stage { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
     .s3-running-text { font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-weight: 900; text-align: center; }
     .scene.active .s3-running-text { animation: diveInto15Card 1.1s cubic-bezier(0.55, 0.06, 0.68, 0.19) 0.45s forwards; }
@@ -376,9 +367,6 @@
     .scene.active .card-15-inner-label { animation: innerChipPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s forwards; }
     @keyframes innerChipPop { to { opacity: 1; transform: scale(1); } }
 
-    /* =====================================================================
-       SCENE 4: Explainer Motion Graphics
-       ===================================================================== */
     .s4-explainer { width: min(92vw, 760px); display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
     .s4-stat { font-size: clamp(4.2rem, 12vw, 8.2rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.04em; }
     .s4-desc { font-size: clamp(1.35rem, 3vw, 2.1rem); font-weight: 800; color: var(--ink); }
@@ -393,9 +381,6 @@
     .bar-fill-ai { height: 100%; width: 100%; background: var(--yellow); transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s; }
     .scene.active .bar-fill-ai { width: 20%; }
 
-    /* =====================================================================
-       SCENE 5: Workflow + Round 3/3 Card
-       ===================================================================== */
     .s5-round-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
     .s5-workflow-header { position: relative; height: 68px; display: flex; align-items: center; justify-content: center; }
     .s5-workflow-word { position: absolute; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900; white-space: nowrap; }
@@ -427,9 +412,6 @@
     }
     .s5-sub { font-size: clamp(1.3rem, 3vw, 2.1rem); font-weight: 800; }
 
-    /* =====================================================================
-       SCENE 6: Square Cycle Card Morph
-       ===================================================================== */
     .s6-morph-stage { position: relative; width: min(88vw, 480px); height: min(88vw, 480px); display: flex; align-items: center; justify-content: center; }
     .s6-initial-text { position: absolute; font-size: clamp(2.3rem, 6.5vw, 4.2rem); font-weight: 900; letter-spacing: -0.03em; text-align: center; color: var(--ink); z-index: 4; }
     .scene.active .s6-initial-text { animation: textToCardOut 1.1s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0s forwards; }
@@ -444,9 +426,7 @@
       background: #1da1f2; overflow: hidden; opacity: 0; transform: scale(1.45); z-index: 3;
     }
     .scene.active .s6-square-card {
-      animation:
-        cardShrinkIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards,
-        cardMorphBackAt5s 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55) 5.0s forwards;
+      animation: cardShrinkIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards, cardMorphBackAt5s 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55) 5.0s forwards;
     }
     @keyframes cardShrinkIn { 0% { opacity: 0; transform: scale(1.45); } 100% { opacity: 1; transform: scale(1); } }
     @keyframes cardMorphBackAt5s {
@@ -460,9 +440,6 @@
     .scene.active .s6-final-text { animation: cycleToTextIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 5.1s forwards; }
     @keyframes cycleToTextIn { 0% { opacity: 0; transform: scale(0.35); filter: blur(8px); } 100% { opacity: 1; transform: scale(1); filter: blur(0px); } }
 
-    /* =====================================================================
-       SCENE 7: Cobalt Chip -> "m" -> Dot Morph
-       ===================================================================== */
     .s7-chip-stage { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
     .cobalt-chip-card {
       position: relative; width: min(74vw, 320px); height: min(74vw, 320px); aspect-ratio: 1 / 1;
@@ -507,16 +484,13 @@
     .scene.active .chip-inner-die { animation: pinsFadeMorph 5.6s ease 0.2s infinite; }
     .s7-title { font-size: clamp(1.6rem, 3.8vw, 2.6rem); font-weight: 900; line-height: 1.2; }
 
-    /* =====================================================================
-       SCENE 8: Safe Morph -> "Saroar alam" Type -> Stand Aside + Safe Drops to Ground -> 3s Later Safe Morph Back
-       ===================================================================== */
     .s8-stage {
-      position: relative; width: min(94vw, 900px); height: min(72vh, 490px);
-      display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 56px;
+      position: relative; width: min(94vw, 900px); height: min(68vh, 450px);
+      display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 52px;
     }
-    .s8-ground-line { position: absolute; bottom: 42px; left: 0; width: 100%; height: 4px; background: var(--ink); border-radius: 999px; z-index: 2; }
-    .s8-ground-strip { position: absolute; bottom: 0; left: 0; width: 100%; height: 42px; background: linear-gradient(to bottom, rgba(17, 19, 24, 0.08), rgba(17, 19, 24, 0.02)); z-index: 1; }
-    .s8-content-row { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 24px; width: 100%; margin-bottom: 18px; }
+    .s8-ground-line { position: absolute; bottom: 38px; left: 0; width: 100%; height: 4px; background: var(--ink); border-radius: 999px; z-index: 2; }
+    .s8-ground-strip { position: absolute; bottom: 0; left: 0; width: 100%; height: 38px; background: linear-gradient(to bottom, rgba(17, 19, 24, 0.08), rgba(17, 19, 24, 0.02)); z-index: 1; }
+    .s8-content-row { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 24px; width: 100%; margin-bottom: 16px; }
     .scene.active .s8-content-row { animation: shiftAsideAfterType 6.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
     @keyframes shiftAsideAfterType {
       0%, 34%  { transform: translateX(0); justify-content: center; }
@@ -533,9 +507,9 @@
       0%   { opacity: 1; transform: translateY(0) scale(1); }
       14%  { opacity: 0; transform: translateY(-10px) scale(0.35) rotate(-12deg); }
       46%  { opacity: 0; transform: translateY(-10px) scale(0.35); }
-      52%  { opacity: 1; transform: translateY(52px) scale(1.06); }
-      58%  { opacity: 1; transform: translateY(44px) scale(0.98); }
-      76%  { opacity: 1; transform: translateY(44px) scale(1); }
+      52%  { opacity: 1; transform: translateY(50px) scale(1.06); }
+      58%  { opacity: 1; transform: translateY(42px) scale(0.98); }
+      76%  { opacity: 1; transform: translateY(42px) scale(1); }
       86%, 100% { opacity: 1; transform: translateY(0) scale(1.08); background: var(--yellow); }
     }
     .s8-text-wrap { position: relative; display: inline-flex; align-items: center; }
@@ -544,10 +518,7 @@
       white-space: nowrap; overflow: hidden; width: 0; border-right: 4px solid var(--ink);
     }
     .scene.active .s8-typed-text {
-      animation:
-        s8TypeReveal 1.15s steps(11, end) 0.85s forwards,
-        s8CursorBlink 0.6s step-end infinite,
-        s8TextHideAtMorphBack 0.35s ease 5.05s forwards;
+      animation: s8TypeReveal 1.15s steps(11, end) 0.85s forwards, s8CursorBlink 0.6s step-end infinite, s8TextHideAtMorphBack 0.35s ease 5.05s forwards;
     }
     @keyframes s8TypeReveal { from { width: 0; } to { width: 11.2ch; } }
     @keyframes s8CursorBlink { 50% { border-color: transparent; } }
@@ -560,9 +531,6 @@
     .scene.active .s8-back-to-safe-label { animation: backToSafeBadge 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) 5.05s forwards; }
     @keyframes backToSafeBadge { 0% { opacity: 0; transform: scale(0.4); } 45% { opacity: 1; transform: scale(1.06); } 100% { opacity: 0; transform: scale(0.2); } }
 
-    /* =====================================================================
-       SHARED BOT MASCOT BADGE & SCENES 9-13
-       ===================================================================== */
     .bot-headset-badge {
       display: inline-flex; align-items: center; justify-content: center; width: 68px; height: 68px;
       border-radius: 50%; background: #090d16; border: 3px solid var(--ink);
@@ -634,10 +602,194 @@
     @keyframes alloPop { to { opacity: 1; transform: scale(1); } }
     .s13-connect-line { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; font-size: clamp(1.7rem, 4.2vw, 3rem); font-weight: 900; }
 
-    /* Bottom Controls */
+    /* =====================================================================
+       NEW SCENES 14-26 STYLES (NEW ANIMATIONS)
+       ===================================================================== */
+    .new-anim-card {
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0px var(--ink);
+      border-radius: 24px;
+      padding: clamp(20px, 4vw, 36px);
+      width: min(92vw, 760px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .new-anim-title {
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .new-anim-sub {
+      font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Scene 14: Orbiting Nodes Ring */
+    .orbit-ring {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      border: 2.5px dashed var(--ink);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbit-core {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--yellow); border: 2.5px solid var(--ink);
+      display: flex; align-items: center; justify-content: center; font-weight: 900;
+    }
+    .orbit-dot {
+      position: absolute; width: 22px; height: 22px; border-radius: 50%;
+      background: var(--cobalt); border: 2px solid var(--ink); top: -11px; left: 50%;
+      transform-origin: 0 81px;
+    }
+    .scene.active .orbit-dot { animation: orbitSpin 2.4s linear infinite; }
+    @keyframes orbitSpin { to { transform: rotate(360deg); } }
+
+    /* Scene 15: Wave Stagger Bars */
+    .wave-bars { display: flex; align-items: flex-end; gap: 10px; height: 96px; }
+    .wave-bar {
+      width: 22px; height: 26px; background: var(--violet);
+      border: 2px solid var(--ink); border-radius: 8px 8px 4px 4px;
+    }
+    .scene.active .wave-bar:nth-child(1) { animation: wavePulse 1.1s ease-in-out 0.0s infinite alternate; }
+    .scene.active .wave-bar:nth-child(2) { animation: wavePulse 1.1s ease-in-out 0.15s infinite alternate; background: var(--yellow); }
+    .scene.active .wave-bar:nth-child(3) { animation: wavePulse 1.1s ease-in-out 0.3s infinite alternate; background: var(--green); }
+    .scene.active .wave-bar:nth-child(4) { animation: wavePulse 1.1s ease-in-out 0.45s infinite alternate; background: var(--coral); }
+    .scene.active .wave-bar:nth-child(5) { animation: wavePulse 1.1s ease-in-out 0.6s infinite alternate; background: var(--cobalt); }
+    @keyframes wavePulse { from { height: 24px; } to { height: 92px; } }
+
+    /* Scene 16: Countdown Flip Counter */
+    .counter-box {
+      font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 900;
+      background: var(--yellow); border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0px var(--ink); padding: 10px 28px; border-radius: 18px;
+    }
+    .scene.active .counter-box { animation: popScaleLoop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards; }
+    @keyframes popScaleLoop { 0% { transform: scale(0.5) rotate(-6deg); } 100% { transform: scale(1) rotate(0deg); } }
+
+    /* Scene 17: Marquee Ticker Strip */
+    .ticker-window {
+      width: 100%; overflow: hidden; background: var(--ink); color: #ffffff;
+      border-radius: 14px; padding: 12px 0; border: 2px solid var(--ink);
+    }
+    .ticker-track { display: inline-block; white-space: nowrap; font-weight: 800; font-size: 15px; }
+    .scene.active .ticker-track { animation: tickerScroll 6s linear infinite; }
+    @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* Scene 18: Radar Pulse Ripple */
+    .radar-wrap { position: relative; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; }
+    .radar-ring {
+      position: absolute; width: 48px; height: 48px; border-radius: 50%;
+      border: 3px solid var(--green); opacity: 0;
+    }
+    .scene.active .radar-ring { animation: radarExpand 1.8s ease-out infinite; }
+    .scene.active .radar-ring.r2 { animation-delay: 0.6s; }
+    .scene.active .radar-ring.r3 { animation-delay: 1.2s; }
+    @keyframes radarExpand {
+      0% { width: 48px; height: 48px; opacity: 0.9; }
+      100% { width: 120px; height: 120px; opacity: 0; }
+    }
+
+    /* Scene 19: Stepper Progress Timeline */
+    .steps-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .step-node {
+      padding: 8px 14px; border-radius: 999px; border: 2px solid var(--ink);
+      background: #f3f4f6; font-weight: 800; font-size: 13px; opacity: 0.45;
+    }
+    .scene.active .step-node.s-a { animation: stepGlow 0.4s ease 0.2s forwards; }
+    .scene.active .step-node.s-b { animation: stepGlow 0.4s ease 0.7s forwards; }
+    .scene.active .step-node.s-c { animation: stepGlow 0.4s ease 1.2s forwards; }
+    @keyframes stepGlow { to { opacity: 1; background: var(--yellow); transform: scale(1.06); } }
+
+    /* Scene 20: Split Cards Converge */
+    .converge-row { display: flex; gap: 16px; align-items: center; justify-content: center; }
+    .conv-left, .conv-right {
+      padding: 14px 20px; border-radius: 16px; border: 2.5px solid var(--ink);
+      font-weight: 900; font-size: 16px;
+    }
+    .conv-left { background: #dbeafe; transform: translateX(-50px); opacity: 0; }
+    .conv-right { background: #fef08a; transform: translateX(50px); opacity: 0; }
+    .scene.active .conv-left { animation: slideCenter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
+    .scene.active .conv-right { animation: slideCenter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
+    @keyframes slideCenter { to { transform: translateX(0); opacity: 1; } }
+
+    /* Scene 21: Neon Glow Breathe */
+    .glow-pill {
+      padding: 12px 26px; border-radius: 999px; background: var(--cobalt); color: #ffffff;
+      border: 2.5px solid var(--ink); font-weight: 900; font-size: 20px;
+    }
+    .scene.active .glow-pill { animation: glowBreathe 1.6s ease-in-out infinite alternate; }
+    @keyframes glowBreathe {
+      from { box-shadow: 0 0 0 0 rgba(59, 91, 253, 0.45); transform: scale(1); }
+      to   { box-shadow: 0 0 24px 6px rgba(59, 91, 253, 0.45); transform: scale(1.05); }
+    }
+
+    /* Scene 22: Tilt Card Parallax */
+    .tilt-box {
+      padding: 18px 28px; border-radius: 20px; background: #fef3c7;
+      border: 2.5px solid var(--ink); box-shadow: 6px 6px 0px var(--ink); font-weight: 900; font-size: 20px;
+    }
+    .scene.active .tilt-box { animation: tiltRock 2.2s ease-in-out infinite alternate; }
+    @keyframes tiltRock {
+      from { transform: rotate(-5deg) translateY(-4px); }
+      to   { transform: rotate(5deg) translateY(4px); }
+    }
+
+    /* Scene 23: Floating Tags Cloud */
+    .tags-cloud { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .float-tag {
+      padding: 7px 14px; border-radius: 999px; border: 2px solid var(--ink);
+      background: #ffffff; font-weight: 800; font-size: 13px;
+    }
+    .scene.active .float-tag { animation: floatBob 2s ease-in-out infinite alternate; }
+    .scene.active .float-tag:nth-child(2) { animation-delay: 0.3s; background: #dcfce7; }
+    .scene.active .float-tag:nth-child(3) { animation-delay: 0.6s; background: #fef08a; }
+    @keyframes floatBob { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+
+    /* Scene 24: Flip Badge Reveal */
+    .flip-badge-card {
+      padding: 14px 26px; border-radius: 16px; background: var(--green); color: #ffffff;
+      border: 2.5px solid var(--ink); box-shadow: 5px 5px 0px var(--ink); font-weight: 900; font-size: 22px;
+      transform: rotateX(80deg); opacity: 0;
+    }
+    .scene.active .flip-badge-card { animation: flipDownBadge 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+    @keyframes flipDownBadge { to { transform: rotateX(0deg); opacity: 1; } }
+
+    /* Scene 25: Elastic Rubber Stretch */
+    .rubber-pill {
+      padding: 12px 28px; border-radius: 999px; background: var(--coral); color: #ffffff;
+      border: 2.5px solid var(--ink); font-weight: 900; font-size: 22px;
+    }
+    .scene.active .rubber-pill { animation: rubberStretch 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards; }
+    @keyframes rubberStretch {
+      0% { transform: scaleX(0.5) scaleY(1.3); }
+      50% { transform: scaleX(1.2) scaleY(0.85); }
+      100% { transform: scaleX(1) scaleY(1); }
+    }
+
+    /* Scene 26: Grand Finale Summary */
+    .finale-banner {
+      background: var(--ink); color: #ffffff; padding: 24px 32px; border-radius: 24px;
+      border: 3px solid var(--yellow); box-shadow: 8px 8px 0px var(--yellow);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+
+    /* =====================================================================
+       BOTTOM NAVIGATION CONTROLS (1-26)
+       ===================================================================== */
     .hud-controls {
       position: fixed;
-      bottom: 12px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 50;
@@ -645,12 +797,12 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 4px;
-      max-width: 96vw;
+      gap: 3px;
+      max-width: 97vw;
       background: rgba(255, 255, 255, 0.96);
       border: 2px solid var(--ink);
       box-shadow: 4px 4px 0px var(--ink);
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
     }
 
@@ -658,51 +810,54 @@
       border: 1.5px solid var(--ink);
       background: #ffffff;
       color: var(--ink);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2.5px 6.5px;
       border-radius: 999px;
       cursor: pointer;
     }
 
-    .dot-btn.active {
-      background: var(--yellow);
-    }
+    .dot-btn.active { background: var(--yellow); }
   </style>
 </head>
 <body>
   <div class="grid-canvas"></div>
 
-  <!-- Motion Tile Grid Overlay (Pulses between scenes) -->
   <div class="motion-tile-flash" id="motion-tile-flash" aria-hidden="true">
-    <div></div><div></div><div></div>
-    <div></div><div></div><div></div>
-    <div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div>
   </div>
 
   <!-- TOP TELEMETRY HUD -->
-  <header class="top-telemetry" aria-label="Scene Telemetry and Motion Tiles">
+  <header class="top-telemetry" aria-label="Scene Telemetry and 12 Motion Tiles">
     <div class="tele-row">
-      <div class="tele-chip scene-pill" id="tele-scene">SCENE 1 / 13</div>
+      <div class="tele-chip scene-pill" id="tele-scene">SCENE 1 / 26</div>
       <div class="tele-chip" id="tele-time">TIME: 0.0s / 3.8s</div>
-      <div class="tele-chip" id="tele-total-time">TOTAL TIME: 0.0s / 64.6s</div>
+      <div class="tele-chip" id="tele-total-time">TOTAL TIME: 0.0s / 118.2s</div>
       <div class="tele-chip type-pill" id="tele-type">ANIMATION: KINETIC TYPOGRAPHY</div>
-      <div class="tele-chip tile-active-pill" id="tele-active-tile">MOTION TILE: 1. SLIDE &amp; MIRROR TILE</div>
+      <div class="tele-chip tile-active-pill" id="tele-active-tile">MOTION TILE: 1. SLIDE &amp; MIRROR</div>
     </div>
 
     <div class="tile-catalog" id="tile-catalog">
-      <span class="tile-catalog-title">TOTAL 6 MOTION TILE TYPES:</span>
+      <span class="tile-catalog-title">12 MOTION TILE TYPES:</span>
       <span class="tile-badge" data-tile="tile-slide-mirror">1. Slide &amp; Mirror</span>
       <span class="tile-badge" data-tile="tile-whip-pan">2. Whip Pan</span>
       <span class="tile-badge" data-tile="tile-zoom-in">3. Zoom-In</span>
       <span class="tile-badge" data-tile="tile-zoom-out">4. Zoom-Out</span>
       <span class="tile-badge" data-tile="tile-flip-3d">5. 3D Flip</span>
       <span class="tile-badge" data-tile="tile-diagonal">6. Diagonal Wipe</span>
+      <span class="tile-badge" data-tile="tile-split-shutter">7. Split Shutter</span>
+      <span class="tile-badge" data-tile="tile-elastic-bounce">8. Elastic Bounce</span>
+      <span class="tile-badge" data-tile="tile-skew-warp">9. Skew Warp</span>
+      <span class="tile-badge" data-tile="tile-iris-mask">10. Iris Mask</span>
+      <span class="tile-badge" data-tile="tile-pendulum">11. Pendulum Swing</span>
+      <span class="tile-badge" data-tile="tile-glitch-slice">12. Glitch Slice</span>
     </div>
   </header>
 
   <main class="stage">
-    <!-- SCENE 1 -->
+    <!-- SCENES 1-13 (UNCHANGED) -->
     <section class="scene active tile-slide-mirror" id="scene-1">
       <div class="s1-box">
         <div class="s1-welcome">Welcome to</div>
@@ -711,7 +866,6 @@
       </div>
     </section>
 
-    <!-- SCENE 2 -->
     <section class="scene" id="scene-2">
       <div class="s2-morph-stage">
         <div class="morph-box">
@@ -727,7 +881,6 @@
       </div>
     </section>
 
-    <!-- SCENE 3 -->
     <section class="scene" id="scene-3">
       <div class="s3-stage">
         <div class="s3-running-text">Aaj dekhte hain kaise <span class="hl-wrap">AI ne campaign</span></div>
@@ -739,7 +892,6 @@
       </div>
     </section>
 
-    <!-- SCENE 4 -->
     <section class="scene" id="scene-4">
       <div class="s4-explainer">
         <div class="s4-stat"><span class="hl-wrap">80%</span></div>
@@ -757,7 +909,6 @@
       </div>
     </section>
 
-    <!-- SCENE 5 -->
     <section class="scene" id="scene-5">
       <div class="s5-round-stage">
         <div class="s5-workflow-header">
@@ -775,7 +926,6 @@
       </div>
     </section>
 
-    <!-- SCENE 6 -->
     <section class="scene" id="scene-6">
       <div class="s6-morph-stage">
         <div class="s6-initial-text"><span class="hl-wrap">AI Workflow</span></div>
@@ -789,7 +939,6 @@
       </div>
     </section>
 
-    <!-- SCENE 7 -->
     <section class="scene" id="scene-7">
       <div class="s7-chip-stage">
         <div class="cobalt-chip-card">
@@ -820,7 +969,6 @@
       </div>
     </section>
 
-    <!-- SCENE 8 -->
     <section class="scene" id="scene-8">
       <div class="s8-stage">
         <div class="s8-content-row">
@@ -847,7 +995,6 @@
       </div>
     </section>
 
-    <!-- SCENE 9 -->
     <section class="scene" id="scene-9">
       <div class="s9-stage">
         <div class="s9-line">
@@ -866,7 +1013,6 @@
       </div>
     </section>
 
-    <!-- SCENE 10 -->
     <section class="scene" id="scene-10">
       <div class="s10-stage">
         <div class="s10-row">
@@ -882,7 +1028,6 @@
       </div>
     </section>
 
-    <!-- SCENE 11 -->
     <section class="scene" id="scene-11">
       <div class="s11-stage">
         <div class="s11-heading"><span class="hl-wrap">Answers your calls</span></div>
@@ -915,7 +1060,6 @@
       </div>
     </section>
 
-    <!-- SCENE 12 -->
     <section class="scene" id="scene-12">
       <div class="s12-stage">
         <div class="s12-title"><span class="hl-wrap">Text your customers</span> &amp; callback list</div>
@@ -927,17 +1071,12 @@
               <div class="quote-price">$1,000.00</div>
             </div>
           </div>
-          <div class="bubble-gray b2">
-            14 missed calls today. Your callback list is ready.
-          </div>
-          <div class="bubble-dark b3">
-            Let's go, I'll call them now.
-          </div>
+          <div class="bubble-gray b2">14 missed calls today. Your callback list is ready.</div>
+          <div class="bubble-dark b3">Let's go, I'll call them now.</div>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 13 -->
     <section class="scene" id="scene-13">
       <div class="s13-stage">
         <div class="allo-badge">
@@ -958,9 +1097,143 @@
         </div>
       </div>
     </section>
+
+    <!-- NEW SCENES 14-26 (NEW ANIMATIONS & NEW MOTION TILES 7-12) -->
+    <section class="scene" id="scene-14">
+      <div class="new-anim-card">
+        <div class="orbit-ring">
+          <div class="orbit-dot"></div>
+          <div class="orbit-core">AI</div>
+        </div>
+        <div class="new-anim-title">Orbiting <span class="hl-wrap">Node Motion</span></div>
+        <div class="new-anim-sub">Continuous circular node rotation around core</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-15">
+      <div class="new-anim-card">
+        <div class="wave-bars">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+        <div class="new-anim-title">Staggered <span class="hl-wrap">Equalizer Wave</span></div>
+        <div class="new-anim-sub">Phase-delayed vertical bars animation</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-16">
+      <div class="new-anim-card">
+        <div class="counter-box">3.5x ROI</div>
+        <div class="new-anim-title">Pop Counter <span class="hl-wrap">Impact</span></div>
+        <div class="new-anim-sub">Spring scale punch for campaign metrics</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-17">
+      <div class="new-anim-card">
+        <div class="ticker-window">
+          <div class="ticker-track">
+            &bull; AUTO LEADS &bull; SMART REPLIES &bull; INSTANT CALLS &bull; LIVE ANALYTICS &bull; AUTO LEADS &bull; SMART REPLIES &bull; INSTANT CALLS &bull; LIVE ANALYTICS &nbsp;
+          </div>
+        </div>
+        <div class="new-anim-title">Infinite <span class="hl-wrap">Marquee Ticker</span></div>
+        <div class="new-anim-sub">Seamless horizontal news/promo ribbon</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-18">
+      <div class="new-anim-card">
+        <div class="radar-wrap">
+          <div class="radar-ring"></div>
+          <div class="radar-ring r2"></div>
+          <div class="radar-ring r3"></div>
+          <span style="font-weight:900;font-size:15px;">LIVE</span>
+        </div>
+        <div class="new-anim-title">Radar <span class="hl-wrap">Pulse Ripple</span></div>
+        <div class="new-anim-sub">Expanding signal rings for active calls</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-19">
+      <div class="new-anim-card">
+        <div class="steps-row">
+          <div class="step-node s-a">1. Capture Lead</div>
+          <div class="step-node s-b">2. AI Follow-Up</div>
+          <div class="step-node s-c">3. Book Meeting</div>
+        </div>
+        <div class="new-anim-title">Sequential <span class="hl-wrap">Stepper Glow</span></div>
+        <div class="new-anim-sub">Step-by-step highlight progression</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-20">
+      <div class="new-anim-card">
+        <div class="converge-row">
+          <div class="conv-left">CRM Data</div>
+          <div class="conv-right">Voice Bot</div>
+        </div>
+        <div class="new-anim-title">Converging <span class="hl-wrap">Split Cards</span></div>
+        <div class="new-anim-sub">Left and right elements meet at center</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-21">
+      <div class="new-anim-card">
+        <div class="glow-pill">AI Engine Active</div>
+        <div class="new-anim-title">Neon Glow <span class="hl-wrap">Breathing</span></div>
+        <div class="new-anim-sub">Soft ambient aura pulse animation</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-22">
+      <div class="new-anim-card">
+        <div class="tilt-box">Smart Call Routing</div>
+        <div class="new-anim-title">Pendulum <span class="hl-wrap">Tilt Motion</span></div>
+        <div class="new-anim-sub">Gentle angular sway and lift</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-23">
+      <div class="new-anim-card">
+        <div class="tags-cloud">
+          <span class="float-tag">#Automation</span>
+          <span class="float-tag">#VoiceAI</span>
+          <span class="float-tag">#Conversion</span>
+        </div>
+        <div class="new-anim-title">Floating <span class="hl-wrap">Tag Cloud</span></div>
+        <div class="new-anim-sub">Staggered vertical bobbing chips</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-24">
+      <div class="new-anim-card">
+        <div class="flip-badge-card">24/7 Instant Response</div>
+        <div class="new-anim-title">3D Flip <span class="hl-wrap">Badge Reveal</span></div>
+        <div class="new-anim-sub">Perspective X-axis badge flip</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-25">
+      <div class="new-anim-card">
+        <div class="rubber-pill">Zero Missed Leads!</div>
+        <div class="new-anim-title">Elastic <span class="hl-wrap">Rubber Stretch</span></div>
+        <div class="new-anim-sub">Squash-and-stretch spring motion</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-26">
+      <div class="finale-banner">
+        <div style="font-size:12px;letter-spacing:0.08em;color:var(--yellow);font-weight:900;">COMPLETE 26-SCENE SHOWCASE</div>
+        <div style="font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;">13 Classic + 13 New Scenes</div>
+        <div style="font-size:13px;opacity:0.85;">12 Motion Tile Transitions &bull; Full Telemetry HUD</div>
+      </div>
+    </section>
   </main>
 
-  <nav class="hud-controls" aria-label="Scene navigation">
+  <nav class="hud-controls" aria-label="Scene navigation 1 to 26">
     <button class="dot-btn active" data-idx="0">1</button>
     <button class="dot-btn" data-idx="1">2</button>
     <button class="dot-btn" data-idx="2">3</button>
@@ -974,6 +1247,19 @@
     <button class="dot-btn" data-idx="10">11</button>
     <button class="dot-btn" data-idx="11">12</button>
     <button class="dot-btn" data-idx="12">13</button>
+    <button class="dot-btn" data-idx="13">14</button>
+    <button class="dot-btn" data-idx="14">15</button>
+    <button class="dot-btn" data-idx="15">16</button>
+    <button class="dot-btn" data-idx="16">17</button>
+    <button class="dot-btn" data-idx="17">18</button>
+    <button class="dot-btn" data-idx="18">19</button>
+    <button class="dot-btn" data-idx="19">20</button>
+    <button class="dot-btn" data-idx="20">21</button>
+    <button class="dot-btn" data-idx="21">22</button>
+    <button class="dot-btn" data-idx="22">23</button>
+    <button class="dot-btn" data-idx="23">24</button>
+    <button class="dot-btn" data-idx="24">25</button>
+    <button class="dot-btn" data-idx="25">26</button>
     <button class="dot-btn" id="toggle-play">Pause</button>
   </nav>
 
@@ -993,28 +1279,40 @@
     const teleActiveTile = document.getElementById('tele-active-tile');
 
     const allTileClasses = [
-      'tile-slide-mirror',
-      'tile-whip-pan',
-      'tile-zoom-in',
-      'tile-zoom-out',
-      'tile-flip-3d',
-      'tile-diagonal'
+      'tile-slide-mirror', 'tile-whip-pan', 'tile-zoom-in', 'tile-zoom-out',
+      'tile-flip-3d', 'tile-diagonal', 'tile-split-shutter', 'tile-elastic-bounce',
+      'tile-skew-warp', 'tile-iris-mask', 'tile-pendulum', 'tile-glitch-slice'
     ];
 
     const sceneMeta = [
-      { type: 'KINETIC TYPOGRAPHY', duration: 3800, tileClass: 'tile-slide-mirror', tileLabel: '1. SLIDE & MIRROR TILE' },
-      { type: 'SHAPE / ICON MORPHING', duration: 4800, tileClass: 'tile-whip-pan', tileLabel: '2. WHIP PAN TILE' },
-      { type: '15/15 CARD INSET MOTION', duration: 4200, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN TILE' },
-      { type: 'EXPLAINER BAR MOTION', duration: 4200, tileClass: 'tile-zoom-out', tileLabel: '4. ZOOM-OUT TILE' },
-      { type: 'WORKFLOW + ROUND 3/3 CYCLE', duration: 5000, tileClass: 'tile-flip-3d', tileLabel: '5. 3D FLIP TILE' },
-      { type: 'SQUARE CYCLE MORPH (5S)', duration: 6500, tileClass: 'tile-diagonal', tileLabel: '6. DIAGONAL WIPE TILE' },
-      { type: 'CHIP -> M -> DOT MORPH', duration: 5800, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN TILE' },
-      { type: 'SAFE -> SAROAR ALAM -> GROUND', duration: 6800, tileClass: 'tile-slide-mirror', tileLabel: '1. SLIDE & MIRROR TILE' },
-      { type: 'BOT MASCOT MORPH', duration: 4000, tileClass: 'tile-whip-pan', tileLabel: '2. WHIP PAN TILE' },
-      { type: 'CALL PILL NUMBER MORPH', duration: 4000, tileClass: 'tile-flip-3d', tileLabel: '5. 3D FLIP TILE' },
-      { type: 'CALL FORWARDING UI MOTION', duration: 4800, tileClass: 'tile-zoom-out', tileLabel: '4. ZOOM-OUT TILE' },
-      { type: 'QUOTE CHAT & CALLBACK UI', duration: 5400, tileClass: 'tile-diagonal', tileLabel: '6. DIAGONAL WIPE TILE' },
-      { type: 'ALLO + GROK BOT MORPH', duration: 5000, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN TILE' }
+      // Scenes 1-13 (Original)
+      { type: 'KINETIC TYPOGRAPHY', duration: 3800, tileClass: 'tile-slide-mirror', tileLabel: '1. SLIDE & MIRROR' },
+      { type: 'SHAPE / ICON MORPHING', duration: 4800, tileClass: 'tile-whip-pan', tileLabel: '2. WHIP PAN' },
+      { type: '15/15 CARD INSET MOTION', duration: 4200, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN' },
+      { type: 'EXPLAINER BAR MOTION', duration: 4200, tileClass: 'tile-zoom-out', tileLabel: '4. ZOOM-OUT' },
+      { type: 'WORKFLOW + ROUND 3/3 CYCLE', duration: 5000, tileClass: 'tile-flip-3d', tileLabel: '5. 3D FLIP' },
+      { type: 'SQUARE CYCLE MORPH (5S)', duration: 6500, tileClass: 'tile-diagonal', tileLabel: '6. DIAGONAL WIPE' },
+      { type: 'CHIP -> M -> DOT MORPH', duration: 5800, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN' },
+      { type: 'SAFE -> SAROAR ALAM -> GROUND', duration: 6800, tileClass: 'tile-slide-mirror', tileLabel: '1. SLIDE & MIRROR' },
+      { type: 'BOT MASCOT MORPH', duration: 4000, tileClass: 'tile-whip-pan', tileLabel: '2. WHIP PAN' },
+      { type: 'CALL PILL NUMBER MORPH', duration: 4000, tileClass: 'tile-flip-3d', tileLabel: '5. 3D FLIP' },
+      { type: 'CALL FORWARDING UI MOTION', duration: 4800, tileClass: 'tile-zoom-out', tileLabel: '4. ZOOM-OUT' },
+      { type: 'QUOTE CHAT & CALLBACK UI', duration: 5400, tileClass: 'tile-diagonal', tileLabel: '6. DIAGONAL WIPE' },
+      { type: 'ALLO + GROK BOT MORPH', duration: 5000, tileClass: 'tile-zoom-in', tileLabel: '3. ZOOM-IN' },
+      // Scenes 14-26 (New Animations + New Motion Tiles 7-12)
+      { type: 'ORBITING NODES RING', duration: 4200, tileClass: 'tile-split-shutter', tileLabel: '7. SPLIT SHUTTER' },
+      { type: 'STAGGERED EQUALIZER WAVE', duration: 4200, tileClass: 'tile-elastic-bounce', tileLabel: '8. ELASTIC BOUNCE' },
+      { type: 'POP COUNTER IMPACT', duration: 4000, tileClass: 'tile-skew-warp', tileLabel: '9. SKEW WARP' },
+      { type: 'INFINITE MARQUEE TICKER', duration: 4500, tileClass: 'tile-iris-mask', tileLabel: '10. IRIS MASK' },
+      { type: 'RADAR PULSE RIPPLE', duration: 4200, tileClass: 'tile-pendulum', tileLabel: '11. PENDULUM SWING' },
+      { type: 'SEQUENTIAL STEPPER GLOW', duration: 4200, tileClass: 'tile-glitch-slice', tileLabel: '12. GLITCH SLICE' },
+      { type: 'CONVERGING SPLIT CARDS', duration: 4000, tileClass: 'tile-split-shutter', tileLabel: '7. SPLIT SHUTTER' },
+      { type: 'NEON GLOW BREATHING', duration: 4000, tileClass: 'tile-elastic-bounce', tileLabel: '8. ELASTIC BOUNCE' },
+      { type: 'PENDULUM TILT MOTION', duration: 4000, tileClass: 'tile-skew-warp', tileLabel: '9. SKEW WARP' },
+      { type: 'FLOATING TAG CLOUD', duration: 4000, tileClass: 'tile-iris-mask', tileLabel: '10. IRIS MASK' },
+      { type: '3D FLIP BADGE REVEAL', duration: 4000, tileClass: 'tile-pendulum', tileLabel: '11. PENDULUM SWING' },
+      { type: 'ELASTIC RUBBER STRETCH', duration: 4000, tileClass: 'tile-glitch-slice', tileLabel: '12. GLITCH SLICE' },
+      { type: 'GRAND FINALE SUMMARY', duration: 4500, tileClass: 'tile-iris-mask', tileLabel: '10. IRIS MASK' }
     ];
 
     const totalDurationMs = sceneMeta.reduce((acc, s) => acc + s.duration, 0);
