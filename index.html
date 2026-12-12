@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Text Animation & Morphing Cards</title>
+  <title>Text Animation, Morphing Cards &amp; Export</title>
   <style>
     * {
       box-sizing: border-box;
@@ -24,11 +24,87 @@
 
     .scene-wrapper {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
+    }
+
+    /* সিন কন্ট্রোল ও এক্সপোর্ট বার (কোনো শ্যাডো নেই) */
+    .top-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #131c31;
+      border: 1px solid #263554;
+      border-radius: 10px;
+      padding: 8px 10px;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: none !important;
+      filter: none !important;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background-color: #283548;
+    }
+
+    .ctrl-btn.active {
+      background-color: #ffd24c;
+      color: #0b1120;
+      border-color: #ffd24c;
+    }
+
+    .export-btn {
+      background-color: rgba(255, 210, 76, 0.16);
+      color: #ffd24c;
+      border: 1px solid #ffd24c;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+
+    .export-btn:hover {
+      background-color: #ffd24c;
+      color: #0b1120;
+    }
+
+    .scene-panel {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .scene-panel.active {
+      display: flex;
     }
 
     /* টেক্সট অ্যানিমেশন হেডার */
@@ -66,7 +142,7 @@
       height: 185px;
       background-color: #131c31;
       border: 1.5px solid #263554;
-      border-radius: 12px; /* হালকা রেডিয়াস */
+      border-radius: 12px;
       box-shadow: none !important;
       filter: none !important;
       display: flex;
@@ -121,7 +197,7 @@
       height: 185px;
       background-color: #131c31;
       border: 1.5px solid #263554;
-      border-radius: 12px; /* হালকা রেডিয়াস */
+      border-radius: 12px;
       box-shadow: none !important;
       filter: none !important;
       display: flex;
@@ -159,6 +235,37 @@
       color: #e2e8f0;
     }
 
+    /* নতুন সিন ২: হাইলাইট ও প্রিভিউ কার্ড (কোনো শ্যাডো নেই) */
+    .new-scene-card {
+      width: 100%;
+      background-color: #131c31;
+      border: 1.5px solid #263554;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+
+    .highlight-word {
+      display: inline-block;
+      background-color: #ffd24c;
+      color: #0b1120;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      box-shadow: none !important;
+    }
+
+    .scene-note {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
     /* নিচের ডট ইন্ডিকেটর: কোনো শ্যাডো নেই */
     .dots-bar {
       display: flex;
@@ -182,49 +289,86 @@
       transform: scale(1.2);
       box-shadow: none !important;
     }
+
+    .status-msg {
+      font-size: 12px;
+      color: #ffd24c;
+      min-height: 18px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
   <div class="scene-wrapper">
-    <!-- টেক্সট অ্যানিমেশন -->
-    <div class="title-box">
-      <div class="typing-text" id="typingText"></div>
-      <div class="sub-text">Morphing &amp; Identity Scene</div>
+    <!-- সিন সুইচার ও এক্সপোর্ট কন্ট্রোল -->
+    <div class="top-bar">
+      <div class="btn-group">
+        <button type="button" class="ctrl-btn active" id="btnScene1" onclick="switchScene(1)">Scene 1</button>
+        <button type="button" class="ctrl-btn" id="btnScene2" onclick="switchScene(2)">Scene 2 (নতুন)</button>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="export-btn" onclick="exportHTML()">Export HTML</button>
+        <button type="button" class="export-btn" onclick="exportJSON()">Export JSON</button>
+      </div>
     </div>
 
-    <!-- কার্ড সেকশন -->
-    <div class="cards-row">
-      <!-- 10/10 কার্ড (ভেতরে মর্ফিং অ্যানিমেশন, শ্যাডো ছাড়া) -->
-      <div class="card-10">
-        <span class="card-tag">10/10</span>
-        <span class="status-dot"></span>
-        <svg class="morph-box" viewBox="0 0 120 120" aria-label="Morphing Animation">
-          <path id="morphShape" fill="#ffd24c" d="M 60 16 L 102 60 L 60 104 L 18 60 Z"></path>
-        </svg>
-        <div class="card-caption">Morphing Card</div>
+    <!-- সিন ১: পূর্বের মূল সিন (১০/১০ মর্ফিং কার্ড + ৫/৫ মানুষের লোগো কার্ড) -->
+    <div class="scene-panel active" id="scene1">
+      <div class="title-box">
+        <div class="typing-text" id="typingText"></div>
+        <div class="sub-text">Morphing &amp; Identity Scene</div>
       </div>
 
-      <!-- 5/5 কার্ড (মানুষের লোগো সম্বলিত কার্ড, শ্যাডো ছাড়া) -->
-      <div class="card-5">
-        <span class="card-tag">5/5</span>
-        <span class="status-dot"></span>
-        <div class="human-logo-card">
-          <svg viewBox="0 0 24 24" aria-label="মানুষের লোগো">
-            <circle cx="12" cy="7.5" r="4"></circle>
-            <path d="M4.5 19.5c0-3.6 3.35-6 7.5-6s7.5 2.4 7.5 6v1h-15v-1z"></path>
+      <div class="cards-row">
+        <div class="card-10">
+          <span class="card-tag">10/10</span>
+          <span class="status-dot"></span>
+          <svg class="morph-box" viewBox="0 0 120 120" aria-label="Morphing Animation">
+            <path id="morphShape" fill="#ffd24c" d="M 60 16 L 102 60 L 60 104 L 18 60 Z"></path>
           </svg>
+          <div class="card-caption">Morphing Card</div>
         </div>
-        <div class="card-caption">মানুষের লোগো</div>
+
+        <div class="card-5">
+          <span class="card-tag">5/5</span>
+          <span class="status-dot"></span>
+          <div class="human-logo-card">
+            <svg viewBox="0 0 24 24" aria-label="মানুষের লোগো">
+              <circle cx="12" cy="7.5" r="4"></circle>
+              <path d="M4.5 19.5c0-3.6 3.35-6 7.5-6s7.5 2.4 7.5 6v1h-15v-1z"></path>
+            </svg>
+          </div>
+          <div class="card-caption">মানুষের লোগো</div>
+        </div>
+      </div>
+
+      <div class="dots-bar" id="dotsBar">
+        <span class="dot-item active"></span>
+        <span class="dot-item"></span>
+        <span class="dot-item"></span>
+        <span class="dot-item"></span>
       </div>
     </div>
 
-    <!-- ডট ইন্ডিকেটর (কোনো শ্যাডো ছাড়া) -->
-    <div class="dots-bar" id="dotsBar">
-      <span class="dot-item active"></span>
-      <span class="dot-item"></span>
-      <span class="dot-item"></span>
-      <span class="dot-item"></span>
+    <!-- সিন ২: নতুন যুক্ত হওয়া সিন -->
+    <div class="scene-panel" id="scene2">
+      <div class="title-box">
+        <div class="typing-text" id="scene2Title">New Scene Added</div>
+        <div class="sub-text">All Previous Scenes Preserved</div>
+      </div>
+
+      <div class="new-scene-card">
+        <span class="status-dot"></span>
+        <div>
+          <span class="highlight-word">Scene 02</span>
+        </div>
+        <p class="scene-note">
+          পূর্বের সব সিন ও উপাদান অপরিবর্তিত রেখে এই নতুন সিন যুক্ত করা হয়েছে। এখান থেকে সরাসরি <strong>Export HTML</strong> বা <strong>Export JSON</strong> ব্যবহার করে ফাইল সংরক্ষণ করা যাবে।
+        </p>
+      </div>
     </div>
+
+    <div class="status-msg" id="statusMsg"></div>
   </div>
 
   <script>
@@ -252,13 +396,9 @@
     const dots = document.querySelectorAll(".dot-item");
 
     const keyframes = [
-      // ডায়মন্ড শেপ
       [[60, 16], [102, 60], [60, 104], [18, 60]],
-      // স্কয়ার শেপ
       [[24, 24], [96, 24], [96, 96], [24, 96]],
-      // পিরামিড / ট্রায়াঙ্গেল শেপ
       [[60, 16], [102, 94], [60, 94], [18, 94]],
-      // ট্রাপিজয়েড / ব্যাজ শেপ
       [[34, 22], [86, 22], [100, 96], [20, 96]]
     ];
 
@@ -299,6 +439,75 @@
     }
 
     requestAnimationFrame(runMorph);
+
+    // ৩. সিন সুইচার
+    function switchScene(sceneNum) {
+      const s1 = document.getElementById("scene1");
+      const s2 = document.getElementById("scene2");
+      const b1 = document.getElementById("btnScene1");
+      const b2 = document.getElementById("btnScene2");
+
+      if (sceneNum === 1) {
+        s1.classList.add("active");
+        s2.classList.remove("active");
+        b1.classList.add("active");
+        b2.classList.remove("active");
+      } else {
+        s1.classList.remove("active");
+        s2.classList.add("active");
+        b1.classList.remove("active");
+        b2.classList.add("active");
+      }
+    }
+
+    // ৪. Export অপশন (HTML ডাউনলোড ও JSON এক্সপোর্ট)
+    function showStatus(msg) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      setTimeout(() => {
+        el.textContent = "";
+      }, 3000);
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportHTML() {
+      const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      downloadFile("index.html", fullHTML, "text/html;charset=utf-8");
+      showStatus("index.html ফাইল এক্সপোর্ট (ডাউনলোড) হয়েছে।");
+    }
+
+    function exportJSON() {
+      const sceneData = {
+        project: "textanimation",
+        updatedAt: new Date().toISOString(),
+        scenes: [
+          {
+            id: 1,
+            name: "Morphing & Identity Scene",
+            cards: ["10/10 Morphing Card", "5/5 Human Logo Card"],
+            shadows: false
+          },
+          {
+            id: 2,
+            name: "New Scene Added",
+            highlight: "Scene 02"
+          }
+        ]
+      };
+      downloadFile("scenes-export.json", JSON.stringify(sceneData, null, 2), "application/json");
+      showStatus("scenes-export.json ফাইল এক্সপোর্ট হয়েছে।");
+    }
   </script>
 </body>
 </html>
